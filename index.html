@@ -46,12 +46,6 @@
   @media(min-width:820px){[data-splitgrid]{grid-template-columns:1fr 1fr;}}
   @media(min-width:900px){[data-locrow]{grid-template-columns:1.15fr 1fr;}}
   @media(min-width:1200px){[data-el=desknav]{display:flex !important;}[data-el=deskcta]{display:flex !important;}[data-el=burger]{display:none !important;}}
-  @media(max-width:640px){
-    .offset-pic{right:-4% !important;bottom:-10% !important;width:46% !important;border-width:6px !important;}
-    .story-pics{margin-bottom:12% !important;}
-    .mq span{font-size:20px !important;}
-    h1{line-height:1.02;}
-  }
 </style>
 </helmet>
 
@@ -67,49 +61,49 @@
 <!-- ============ HEADER ============ -->
 <header style="position:fixed;top:0;left:0;right:0;z-index:120;padding:16px clamp(18px,4vw,54px);display:flex;align-items:center;gap:20px;">
   <div aria-hidden="true" style="position:absolute;inset:0;z-index:-1;transition:background .4s,box-shadow .4s;background:{{ hdrBg }};box-shadow:{{ hdrShadow }};"></div>
-  <a href="/" onClick="{{ closeAll }}" style="flex:0 0 auto;display:block;line-height:0;">
+  <a href="#/home" onClick="{{ closeAll }}" style="flex:0 0 auto;display:block;line-height:0;">
     <img src="assets/logo-white.png" alt="Via Sposito" style="height:clamp(36px,4vw,50px);width:auto;">
   </a>
   <nav aria-label="Primary" style="flex:1;align-items:center;justify-content:center;gap:clamp(16px,1.6vw,26px);white-space:nowrap;" data-el="desknav">
-    <a href="/our-story" class="navln" style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#EDE6D6;font-weight:400;">Our Story</a>
+    <a href="#/our-story" class="navln" style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#EDE6D6;font-weight:400;">Our Story</a>
     <div style="position:relative;display:flex;align-items:center;" onMouseEnter="{{ openLocations }}" onMouseLeave="{{ closeDrop }}">
-      <a href="/locations" class="navln" style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#EDE6D6;font-weight:400;">Locations</a>
+      <a href="#/locations" class="navln" style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#EDE6D6;font-weight:400;">Locations</a>
       <div style="position:absolute;top:100%;left:50%;transform:translateX(-50%);min-width:200px;padding-top:15px;background:#1C1813;border:1px solid rgba(198,161,91,.28);padding:8px;box-shadow:0 24px 50px rgba(0,0,0,.55);display:{{ ddLocations }};">
-        <a href="/locations/colts-neck" class="lift" style="display:block;padding:11px 14px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#D6CDBA;">Colts Neck</a>
-        <a href="/locations/old-bridge" class="lift" style="display:block;padding:11px 14px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#D6CDBA;">Old Bridge</a>
-        <a href="/locations/red-bank" class="lift" style="display:block;padding:11px 14px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#D6CDBA;">Red Bank</a>
+        <a href="#/locations/colts-neck" class="lift" style="display:block;padding:11px 14px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#D6CDBA;">Colts Neck</a>
+        <a href="#/locations/old-bridge" class="lift" style="display:block;padding:11px 14px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#D6CDBA;">Old Bridge</a>
+        <a href="#/locations/red-bank" class="lift" style="display:block;padding:11px 14px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#D6CDBA;">Red Bank</a>
       </div>
     </div>
     <div style="position:relative;display:flex;align-items:center;" onMouseEnter="{{ openMenus }}" onMouseLeave="{{ closeDrop }}">
-      <a href="/menus" class="navln" style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#EDE6D6;font-weight:400;">Menus</a>
+      <a href="#/menus" class="navln" style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#EDE6D6;font-weight:400;">Menus</a>
       <div style="position:absolute;top:100%;left:50%;transform:translateX(-50%);min-width:200px;padding-top:15px;background:#1C1813;border:1px solid rgba(198,161,91,.28);padding:8px;box-shadow:0 24px 50px rgba(0,0,0,.55);display:{{ ddMenus }};">
-        <a href="/menus/colts-neck" class="lift" style="display:block;padding:11px 14px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#D6CDBA;">Colts Neck</a>
-        <a href="/menus/old-bridge" class="lift" style="display:block;padding:11px 14px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#D6CDBA;">Old Bridge</a>
-        <a href="/menus/red-bank" class="lift" style="display:block;padding:11px 14px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#D6CDBA;">Red Bank</a>
+        <a href="#/menus/colts-neck" class="lift" style="display:block;padding:11px 14px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#D6CDBA;">Colts Neck</a>
+        <a href="#/menus/old-bridge" class="lift" style="display:block;padding:11px 14px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#D6CDBA;">Old Bridge</a>
+        <a href="#/menus/red-bank" class="lift" style="display:block;padding:11px 14px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#D6CDBA;">Red Bank</a>
       </div>
     </div>
     <div style="position:relative;display:flex;align-items:center;" onMouseEnter="{{ openCatering }}" onMouseLeave="{{ closeDrop }}">
-      <a href="/catering-private-events" class="navln" style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#EDE6D6;font-weight:400;">Private Events</a>
+      <a href="#/catering-private-events" class="navln" style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#EDE6D6;font-weight:400;">Private Events</a>
       <div style="position:absolute;top:100%;left:50%;transform:translateX(-50%);min-width:200px;padding-top:15px;background:#1C1813;border:1px solid rgba(198,161,91,.28);padding:8px;box-shadow:0 24px 50px rgba(0,0,0,.55);display:{{ ddCatering }};">
-        <a href="/catering-private-events/colts-neck" class="lift" style="display:block;padding:11px 14px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#D6CDBA;">Colts Neck</a>
-        <a href="/catering-private-events/old-bridge" class="lift" style="display:block;padding:11px 14px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#D6CDBA;">Old Bridge</a>
-        <a href="/catering-private-events/red-bank" class="lift" style="display:block;padding:11px 14px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#D6CDBA;">Red Bank</a>
+        <a href="#/catering-private-events/colts-neck" class="lift" style="display:block;padding:11px 14px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#D6CDBA;">Colts Neck</a>
+        <a href="#/catering-private-events/old-bridge" class="lift" style="display:block;padding:11px 14px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#D6CDBA;">Old Bridge</a>
+        <a href="#/catering-private-events/red-bank" class="lift" style="display:block;padding:11px 14px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#D6CDBA;">Red Bank</a>
       </div>
     </div>
-    <a href="/events" class="navln" style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#EDE6D6;font-weight:400;">Events</a>
-    <a href="/gift-cards-awards" class="navln" style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#EDE6D6;font-weight:400;">Gift Cards</a>
+    <a href="#/events" class="navln" style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#EDE6D6;font-weight:400;">Events</a>
+    <a href="#/gift-cards-awards" class="navln" style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#EDE6D6;font-weight:400;">Gift Cards</a>
     <div style="position:relative;display:flex;align-items:center;" onMouseEnter="{{ openContact }}" onMouseLeave="{{ closeDrop }}">
-      <a href="/contact" class="navln" style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#EDE6D6;font-weight:400;">Contact</a>
+      <a href="#/contact" class="navln" style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#EDE6D6;font-weight:400;">Contact</a>
       <div style="position:absolute;top:100%;left:50%;transform:translateX(-50%);min-width:200px;padding-top:15px;background:#1C1813;border:1px solid rgba(198,161,91,.28);padding:8px;box-shadow:0 24px 50px rgba(0,0,0,.55);display:{{ ddContact }};">
-        <a href="/contact/colts-neck" class="lift" style="display:block;padding:11px 14px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#D6CDBA;">Colts Neck</a>
-        <a href="/contact/old-bridge" class="lift" style="display:block;padding:11px 14px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#D6CDBA;">Old Bridge</a>
-        <a href="/contact/red-bank" class="lift" style="display:block;padding:11px 14px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#D6CDBA;">Red Bank</a>
+        <a href="#/contact/colts-neck" class="lift" style="display:block;padding:11px 14px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#D6CDBA;">Colts Neck</a>
+        <a href="#/contact/old-bridge" class="lift" style="display:block;padding:11px 14px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#D6CDBA;">Old Bridge</a>
+        <a href="#/contact/red-bank" class="lift" style="display:block;padding:11px 14px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#D6CDBA;">Red Bank</a>
       </div>
     </div>
   </nav>
   <div style="flex:0 0 auto;align-items:center;gap:10px;" data-el="deskcta">
-    <a href="/reservations" class="lift" style="padding:11px 20px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;color:#fff;border:1px solid rgba(255,255,255,.55);" style-hover="background:#fff;color:#14110D !important;">Reserve</a>
-    <a href="/order-online" class="lift" style="padding:11px 20px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;color:#14110D;background:#C6A15B;" style-hover="background:#d5b473;">Order Online</a>
+    <a href="#/reservations" class="lift" style="padding:11px 20px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;color:#fff;border:1px solid rgba(255,255,255,.55);" style-hover="background:#fff;color:#14110D !important;">Reserve</a>
+    <a href="#/order-online" class="lift" style="padding:11px 20px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;color:#14110D;background:#C6A15B;" style-hover="background:#d5b473;">Order Online</a>
   </div>
   <button aria-label="Open menu" onClick="{{ toggleMobile }}" data-el="burger" style="margin-left:auto;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:8px;">
     <span style="width:26px;height:2px;background:#fff;display:block;"></span>
@@ -126,7 +120,7 @@
     <button aria-label="Close menu" onClick="{{ closeMobile }}" style="background:none;border:none;color:#fff;font-size:26px;line-height:1;cursor:pointer;">×</button>
   </div>
   <div style="flex:1;overflow-y:auto;padding:8px 0 20px;">
-    <a href="/our-story" onClick="{{ closeMobile }}" style="display:block;padding:15px 24px;color:#EDE6D6;font-size:14px;letter-spacing:.14em;text-transform:uppercase;">Our Story</a>
+    <a href="#/our-story" onClick="{{ closeMobile }}" style="display:block;padding:15px 24px;color:#EDE6D6;font-size:14px;letter-spacing:.14em;text-transform:uppercase;">Our Story</a>
     <sc-for list="{{ mobileGroups }}" as="g" hint-placeholder-count="5">
       <div style="border-top:1px solid rgba(255,255,255,.06);">
         <button onClick="{{ g.toggle }}" style="width:100%;display:flex;align-items:center;justify-content:space-between;padding:15px 24px;background:none;border:none;color:#EDE6D6;font-size:14px;letter-spacing:.14em;text-transform:uppercase;font-family:'Jost';cursor:pointer;">
@@ -139,14 +133,14 @@
         </div>
       </div>
     </sc-for>
-    <a href="/events" onClick="{{ closeMobile }}" style="display:block;padding:15px 24px;color:#EDE6D6;font-size:14px;letter-spacing:.14em;text-transform:uppercase;border-top:1px solid rgba(255,255,255,.06);">Events</a>
-    <a href="/gift-cards-awards" onClick="{{ closeMobile }}" style="display:block;padding:15px 24px;color:#EDE6D6;font-size:14px;letter-spacing:.14em;text-transform:uppercase;border-top:1px solid rgba(255,255,255,.06);">Gift Cards &amp; Awards</a>
+    <a href="#/events" onClick="{{ closeMobile }}" style="display:block;padding:15px 24px;color:#EDE6D6;font-size:14px;letter-spacing:.14em;text-transform:uppercase;border-top:1px solid rgba(255,255,255,.06);">Events</a>
+    <a href="#/gift-cards-awards" onClick="{{ closeMobile }}" style="display:block;padding:15px 24px;color:#EDE6D6;font-size:14px;letter-spacing:.14em;text-transform:uppercase;border-top:1px solid rgba(255,255,255,.06);">Gift Cards &amp; Awards</a>
   </div>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:16px 20px;border-top:1px solid rgba(255,255,255,.08);">
-    <a href="/reservations" onClick="{{ closeMobile }}" style="text-align:center;padding:13px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#14110D;background:#C6A15B;font-weight:500;">Reserve</a>
-    <a href="/order-online" onClick="{{ closeMobile }}" style="text-align:center;padding:13px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:#4E6A43;font-weight:500;">Order Online</a>
+    <a href="#/reservations" onClick="{{ closeMobile }}" style="text-align:center;padding:13px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#14110D;background:#C6A15B;font-weight:500;">Reserve</a>
+    <a href="#/order-online" onClick="{{ closeMobile }}" style="text-align:center;padding:13px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:#4E6A43;font-weight:500;">Order Online</a>
     <a href="tel:+17328075700" style="text-align:center;padding:13px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#EDE6D6;border:1px solid rgba(255,255,255,.25);">Call</a>
-    <a href="/locations" onClick="{{ closeMobile }}" style="text-align:center;padding:13px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#EDE6D6;border:1px solid rgba(255,255,255,.25);">Directions</a>
+    <a href="#/locations" onClick="{{ closeMobile }}" style="text-align:center;padding:13px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#EDE6D6;border:1px solid rgba(255,255,255,.25);">Directions</a>
   </div>
 </aside>
 
@@ -172,7 +166,7 @@
       </div>
       <div style="display:flex;gap:10px;">
         <a href="https://tables.toasttab.com/restaurants/b9334974-750a-4875-a274-af3c2fb11c47/findTime" target="_blank" rel="noopener" onClick="{{ dismissPopup }}" class="lift" style="flex:1;padding:14px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:#4E6A43;font-weight:500;">Reserve Colts Neck</a>
-        <a href="/events" onClick="{{ dismissPopup }}" class="lift" style="flex:1;padding:14px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#14110D;border:1px solid #C6A15B;font-weight:500;">View Events</a>
+        <a href="#/events" onClick="{{ dismissPopup }}" class="lift" style="flex:1;padding:14px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#14110D;border:1px solid #C6A15B;font-weight:500;">View Events</a>
       </div>
       <div style="margin-top:18px;font-size:11.5px;color:#8a8067;">323 NJ-34, Colts Neck · <a href="tel:+17328075700" style="color:#B23A2E;">732.807.5700</a></div>
     </div>
@@ -201,9 +195,9 @@
         <h1 style="font-size:clamp(42px,7.6vw,104px);color:#fff;font-weight:500;line-height:.98;">Old-World Tradition,<br><span style="font-style:italic;font-weight:400;color:#F1E9D8;">A Modern Table.</span></h1>
         <p style="color:#E4DCCC;font-size:clamp(15px,1.7vw,19px);max-width:600px;margin:28px 0 0;font-weight:300;">Scratch-made Italian cooking, homemade mozzarella, coal-fired pizza, hand-rolled pasta, dry-aged steaks and seafood, across three New Jersey kitchens.</p>
         <div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:38px;">
-          <a href="/reservations" class="lift" style="padding:17px 36px;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;color:#fff;background:#4E6A43;" style-hover="background:#5a7a4d;">Reserve a Table</a>
-          <a href="/order-online" class="lift" style="padding:17px 36px;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;color:#fff;border:1px solid rgba(255,255,255,.55);" style-hover="background:rgba(255,255,255,.12);">Order Online</a>
-          <a href="/locations" class="navln" style="font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:#F1E9D8;">Explore Locations →</a>
+          <a href="#/reservations" class="lift" style="padding:17px 36px;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;color:#fff;background:#4E6A43;" style-hover="background:#5a7a4d;">Reserve a Table</a>
+          <a href="#/order-online" class="lift" style="padding:17px 36px;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;color:#fff;border:1px solid rgba(255,255,255,.55);" style-hover="background:rgba(255,255,255,.12);">Order Online</a>
+          <a href="#/locations" class="navln" style="font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:#F1E9D8;">Explore Locations →</a>
         </div>
       </div>
     </div>
@@ -223,18 +217,18 @@
   </div>
 
   <!-- STATEMENT / STORY -->
-  <section style="background:#F4EDE0;color:#14110D;padding:clamp(64px,9vw,140px) clamp(20px,5vw,64px);position:relative;overflow:hidden;">
+  <section style="background:#F4EDE0;color:#14110D;padding:clamp(70px,9vw,140px) clamp(20px,5vw,64px) clamp(120px,15vw,240px);position:relative;overflow:hidden;">
     <div style="max-width:1240px;margin:0 auto;display:grid;gap:clamp(30px,5vw,64px);align-items:center;" data-splitgrid>
-      <div class="rv story-pics" style="position:relative;">
+      <div class="rv" style="position:relative;">
         <div class="zoomwrap" style="overflow:hidden;box-shadow:0 40px 80px rgba(20,17,13,.22);"><img src="assets/home/imgi_20_6P2A7837-819x1024.jpg" alt="A chef hand-shaping fresh dough in the kitchen" loading="lazy" style="width:100%;aspect-ratio:4/5;object-fit:cover;"></div>
-        <div class="zoomwrap offset-pic" style="position:absolute;right:-6%;bottom:-14%;width:52%;overflow:hidden;border:8px solid #F4EDE0;box-shadow:0 30px 60px rgba(20,17,13,.25);"><img src="assets/story/imgi_31_R6_L0617.jpg" alt="Imported olive oil and fresh tomatoes" loading="lazy" style="width:100%;aspect-ratio:1/1;object-fit:cover;"></div>
+        <div class="zoomwrap" style="position:absolute;right:-6%;bottom:-14%;width:52%;overflow:hidden;border:8px solid #F4EDE0;box-shadow:0 30px 60px rgba(20,17,13,.25);"><img src="assets/story/imgi_31_R6_L0617.jpg" alt="Imported olive oil and fresh tomatoes" loading="lazy" style="width:100%;aspect-ratio:1/1;object-fit:cover;"></div>
       </div>
       <div class="rv">
         <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;"><span style="width:30px;height:1px;background:#4E6A43;"></span><span style="font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:#4E6A43;">Family-Owned Since Day One</span></div>
         <h2 style="font-size:clamp(32px,4.8vw,62px);">A Kitchen That Still<br><span style="font-style:italic;color:#4E6A43;">Does It by Hand.</span></h2>
         <p style="color:#544e40;font-size:16.5px;margin-top:24px;max-width:520px;">We knead our own bread, pull mozzarella fresh each morning, and roll pasta to order. Sauces simmer from imported tomatoes and first-cold-pressed Sicilian olive oil, the same pantry our family has always trusted.</p>
         <p style="color:#544e40;font-size:16.5px;margin-top:16px;max-width:520px;">Pizza is fired the old-world way in blazing coal ovens. It's slower and harder, and it's the only way we know how to cook.</p>
-        <a href="/our-story" class="navln" style="display:inline-block;margin-top:28px;font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:#14110D;background-image:linear-gradient(#4E6A43,#4E6A43);">Read Our Story →</a>
+        <a href="#/our-story" class="navln" style="display:inline-block;margin-top:28px;font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:#14110D;background-image:linear-gradient(#4E6A43,#4E6A43);">Read Our Story →</a>
       </div>
     </div>
   </section>
@@ -247,7 +241,7 @@
           <div style="font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:#C6A15B;margin-bottom:14px;">Three Kitchens</div>
           <h2 style="font-size:clamp(32px,4.8vw,60px);color:#fff;">Find Your Via Sposito</h2>
         </div>
-        <a href="/locations" class="navln" style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#EDE6D6;">All Locations →</a>
+        <a href="#/locations" class="navln" style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#EDE6D6;">All Locations →</a>
       </div>
       <sc-for list="{{ hub }}" as="c" hint-placeholder-count="3">
         <div class="rv" style="border-top:1px solid rgba(255,255,255,.12);padding:clamp(26px,4vw,48px) 0;display:grid;gap:clamp(22px,4vw,54px);align-items:center;" data-locrow>
@@ -298,7 +292,7 @@
     <div class="rv" style="position:relative;z-index:2;padding:0 22px;max-width:820px;">
       <div style="font-size:11.5px;letter-spacing:.32em;text-transform:uppercase;color:#C6A15B;margin-bottom:16px;">The Coal Oven</div>
       <h2 style="font-size:clamp(32px,5.4vw,72px);color:#fff;">Blistered, Smoky,<br><span style="font-style:italic;">Unmistakably Ours.</span></h2>
-      <a href="/menus/colts-neck" class="lift" style="display:inline-block;margin-top:30px;padding:15px 32px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#14110D;background:#C6A15B;" style-hover="background:#d5b473;">See the Pizza Menu</a>
+      <a href="#/menus/colts-neck" class="lift" style="display:inline-block;margin-top:30px;padding:15px 32px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#14110D;background:#C6A15B;" style-hover="background:#d5b473;">See the Pizza Menu</a>
     </div>
   </section>
 
@@ -311,7 +305,7 @@
         <p class="rv" style="color:#B0A890;font-size:16px;margin-top:22px;max-width:500px;">A full bar of craft cocktails, Italian-forward wine and spirits, the perfect companion to USDA Prime dry-aged steaks. Join us for happy hour and Thursday Night Vibes with live music on the patio.</p>
         <div class="rv" style="display:flex;flex-wrap:wrap;gap:14px;margin-top:30px;">
           <a href="https://tables.toasttab.com/restaurants/b9334974-750a-4875-a274-af3c2fb11c47/findTime" target="_blank" rel="noopener" class="lift" style="padding:15px 28px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:#4E6A43;" style-hover="background:#5a7a4d;">Reserve Colts Neck</a>
-          <a href="/menus/colts-neck" class="navln" style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#EDE6D6;align-self:center;">Bar &amp; Wine Menu →</a>
+          <a href="#/menus/colts-neck" class="navln" style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#EDE6D6;align-self:center;">Bar &amp; Wine Menu →</a>
         </div>
       </div>
       <div class="zoomwrap" style="overflow:hidden;min-height:400px;"><img src="assets/home/imgi_57_6P2A1500-2-Large-e1716084390316.jpg" alt="The full bar at Via Sposito Colts Neck with a map of Italy mural" loading="lazy" style="width:100%;height:100%;object-fit:cover;min-height:400px;"></div>
@@ -325,7 +319,7 @@
       <div style="font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:#C6A15B;margin-bottom:16px;">Catering &amp; Private Events</div>
       <h2 style="font-size:clamp(32px,5vw,64px);color:#fff;">Every Occasion,<br><span style="font-style:italic;">Beautifully Fed.</span></h2>
       <p style="color:#D6CDBA;font-size:16.5px;margin-top:22px;max-width:560px;font-weight:300;">From family celebrations to corporate gatherings, we bring scratch-made Italian cooking and warm hospitality to every occasion, at any of our three locations.</p>
-      <a href="/catering-private-events" class="lift" style="display:inline-block;margin-top:30px;padding:16px 34px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#14110D;background:#C6A15B;" style-hover="background:#d5b473;">Plan Your Event →</a>
+      <a href="#/catering-private-events" class="lift" style="display:inline-block;margin-top:30px;padding:16px 34px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#14110D;background:#C6A15B;" style-hover="background:#d5b473;">Plan Your Event →</a>
     </div>
   </section>
 
@@ -334,11 +328,11 @@
     <div style="max-width:1240px;margin:0 auto;">
       <div class="rv" style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:40px;">
         <div><div style="font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:#C6A15B;margin-bottom:14px;">What's Happening</div><h2 style="font-size:clamp(32px,4.8vw,60px);color:#fff;">Events at Via</h2></div>
-        <a href="/events" class="navln" style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#EDE6D6;">All Events →</a>
+        <a href="#/events" class="navln" style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#EDE6D6;">All Events →</a>
       </div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;">
         <sc-for list="{{ eventCards }}" as="e" hint-placeholder-count="3">
-          <a href="/events" class="rv zoomwrap lift" style="display:block;position:relative;overflow:hidden;aspect-ratio:4/5;">
+          <a href="#/events" class="rv zoomwrap lift" style="display:block;position:relative;overflow:hidden;aspect-ratio:4/5;">
             <img src="{{ e.img }}" alt="{{ e.alt }}" loading="lazy" style="width:100%;height:100%;object-fit:cover;">
             <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(12,10,7,.9),rgba(12,10,7,0) 60%);"></div>
             <div style="position:absolute;left:0;right:0;bottom:0;padding:26px;">
@@ -401,7 +395,7 @@
       <div class="rv" style="display:flex;flex-wrap:wrap;gap:12px;">
         <a href="https://www.toasttab.com/viasposito-redbank/giftcards" target="_blank" rel="noopener" class="lift" style="padding:15px 26px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#14110D;background:#fff;font-weight:500;">Buy a Gift Card</a>
         <a href="https://www.toasttab.com/viasposito-redbank/rewardsSignup" target="_blank" rel="noopener" class="lift" style="padding:15px 26px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#fff;border:1px solid rgba(255,255,255,.7);font-weight:500;">Join Rewards</a>
-        <a href="/gift-cards-awards" class="lift" style="padding:15px 26px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#fff;border:1px solid rgba(255,255,255,.7);font-weight:500;">Learn More</a>
+        <a href="#/gift-cards-awards" class="lift" style="padding:15px 26px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#fff;border:1px solid rgba(255,255,255,.7);font-weight:500;">Learn More</a>
       </div>
     </div>
   </section>
@@ -413,9 +407,9 @@
       <h2 style="font-size:clamp(34px,5.6vw,76px);color:#fff;">Come Sit at Our Table</h2>
       <p style="color:#D6CDBA;font-size:17px;margin:22px auto 40px;font-weight:300;">Reserve, order for tonight, or plan your private event with Via Sposito.</p>
       <div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center;">
-        <a href="/reservations" class="lift" style="padding:16px 32px;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:#4E6A43;" style-hover="background:#5a7a4d;">Reserve a Table</a>
-        <a href="/order-online" class="lift" style="padding:16px 32px;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#14110D;background:#C6A15B;" style-hover="background:#d5b473;">Order Online</a>
-        <a href="/catering-private-events" class="lift" style="padding:16px 32px;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#fff;border:1px solid rgba(255,255,255,.55);" style-hover="background:rgba(255,255,255,.12);">Book a Private Event</a>
+        <a href="#/reservations" class="lift" style="padding:16px 32px;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:#4E6A43;" style-hover="background:#5a7a4d;">Reserve a Table</a>
+        <a href="#/order-online" class="lift" style="padding:16px 32px;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#14110D;background:#C6A15B;" style-hover="background:#d5b473;">Order Online</a>
+        <a href="#/catering-private-events" class="lift" style="padding:16px 32px;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#fff;border:1px solid rgba(255,255,255,.55);" style-hover="background:rgba(255,255,255,.12);">Book a Private Event</a>
       </div>
     </div>
   </section>
@@ -472,8 +466,8 @@
     <div class="rv" style="position:relative;z-index:2;max-width:700px;margin:0 auto;">
       <h2 style="font-size:clamp(32px,5vw,62px);color:#fff;">Come Taste the Tradition</h2>
       <div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:32px;">
-        <a href="/reservations" class="lift" style="padding:15px 30px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:#4E6A43;" style-hover="background:#5a7a4d;">Reserve a Table</a>
-        <a href="/locations" class="lift" style="padding:15px 30px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#fff;border:1px solid rgba(255,255,255,.55);" style-hover="background:rgba(255,255,255,.12);">Visit a Location</a>
+        <a href="#/reservations" class="lift" style="padding:15px 30px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:#4E6A43;" style-hover="background:#5a7a4d;">Reserve a Table</a>
+        <a href="#/locations" class="lift" style="padding:15px 30px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#fff;border:1px solid rgba(255,255,255,.55);" style-hover="background:rgba(255,255,255,.12);">Visit a Location</a>
       </div>
     </div>
   </section>
@@ -641,7 +635,7 @@
     <div style="max-width:1160px;margin:0 auto;">
       <div class="rv" style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:34px;">
         <div><div style="font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:#C6A15B;margin-bottom:12px;">What's Happening</div><h2 style="font-size:clamp(30px,4.4vw,52px);color:#fff;">Events at {{ cur.name }}</h2></div>
-        <a href="/events" class="navln" style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#EDE6D6;">All Events →</a>
+        <a href="#/events" class="navln" style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#EDE6D6;">All Events →</a>
       </div>
       <sc-if value="{{ cur.isCN }}">
         <div class="rv" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;">
@@ -661,7 +655,7 @@
             <div style="font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:#B23A2E;">Thursday Nights</div>
             <h3 style="font-size:28px;color:#fff;margin-top:8px;">Live Music</h3>
             <p style="font-size:14px;color:#B0A890;margin-top:10px;">Rotating local performers on the patio all summer long.</p>
-            <a href="/events" class="navln" style="display:inline-block;margin-top:14px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#C6A15B;">See the Lineup →</a>
+            <a href="#/events" class="navln" style="display:inline-block;margin-top:14px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#C6A15B;">See the Lineup →</a>
           </div>
         </div>
       </sc-if>
@@ -787,7 +781,7 @@
     </div>
   </section>
 
-  <div style="position:sticky;top:62px;z-index:40;background:rgba(14,12,9,.97);border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06);backdrop-filter:blur(6px);">
+  <div style="position:sticky;top:54px;z-index:40;background:rgba(14,12,9,.97);border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06);backdrop-filter:blur(6px);">
     <div style="max-width:900px;margin:0 auto;padding:14px 16px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;">
       <sc-for list="{{ menuTabs }}" as="t" hint-placeholder-count="3"><button onClick="{{ t.onClick }}" class="lift" style="padding:11px 20px;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;font-family:'Jost';font-weight:500;cursor:pointer;background:{{ t.bg }};color:{{ t.color }};border:1px solid {{ t.border }};">{{ t.label }}</button></sc-for>
     </div>
@@ -1016,7 +1010,7 @@
       </div>
       <div style="text-align:center;margin-top:46px;">
         <p style="color:#9a9075;font-size:14px;margin-bottom:20px;">Planning something special? Reach the right kitchen directly.</p>
-        <a href="/contact" class="lift" style="padding:15px 30px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#fff;border:1px solid rgba(255,255,255,.5);" style-hover="background:rgba(255,255,255,.1);">Contact a Location</a>
+        <a href="#/contact" class="lift" style="padding:15px 30px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#fff;border:1px solid rgba(255,255,255,.5);" style-hover="background:rgba(255,255,255,.1);">Contact a Location</a>
       </div>
     </div>
   </section>
@@ -1181,13 +1175,13 @@
       </div>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:14px 26px;margin-top:44px;padding-top:26px;border-top:1px solid rgba(255,255,255,.08);">
-      <a href="/menus" class="navln" style="font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#B0A890;">Menus</a>
-      <a href="/reservations" class="navln" style="font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#B0A890;">Reservations</a>
-      <a href="/order-online" class="navln" style="font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#B0A890;">Order Online</a>
-      <a href="/catering-private-events" class="navln" style="font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#B0A890;">Catering &amp; Events</a>
-      <a href="/events" class="navln" style="font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#B0A890;">Events</a>
-      <a href="/gift-cards-awards" class="navln" style="font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#B0A890;">Gift Cards &amp; Awards</a>
-      <a href="/contact" class="navln" style="font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#B0A890;">Contact</a>
+      <a href="#/menus" class="navln" style="font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#B0A890;">Menus</a>
+      <a href="#/reservations" class="navln" style="font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#B0A890;">Reservations</a>
+      <a href="#/order-online" class="navln" style="font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#B0A890;">Order Online</a>
+      <a href="#/catering-private-events" class="navln" style="font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#B0A890;">Catering &amp; Events</a>
+      <a href="#/events" class="navln" style="font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#B0A890;">Events</a>
+      <a href="#/gift-cards-awards" class="navln" style="font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#B0A890;">Gift Cards &amp; Awards</a>
+      <a href="#/contact" class="navln" style="font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#B0A890;">Contact</a>
     </div>
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:24px;font-size:12px;color:#5f584a;">
       <div>© 2026 Via Sposito. All rights reserved.</div>
@@ -1264,18 +1258,8 @@ class Component extends DCLogic {
 
   componentDidMount(){
     this.sync();
-    this._pop = ()=>this.sync();
-    window.addEventListener('popstate', this._pop);
-    this._click = (e)=>{
-      if(e.defaultPrevented || e.button!==0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      const a = e.target && e.target.closest && e.target.closest('a');
-      if(!a) return;
-      const href = a.getAttribute('href');
-      if(!href) return;
-      if(a.target==='_blank' || /^(https?:|tel:|mailto:|#)/.test(href)) return;
-      if(href.charAt(0)==='/'){ e.preventDefault(); this.navigate(href); }
-    };
-    document.addEventListener('click', this._click);
+    this._hash = ()=>this.sync();
+    window.addEventListener('hashchange', this._hash);
     this._scroll = ()=>{ const s = window.scrollY>40; if(s!==this.state.scrolled) this.setState({scrolled:s}); };
     window.addEventListener('scroll', this._scroll, {passive:true});
     this._io = new IntersectionObserver((es)=>{ es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('on'); this._io.unobserve(e.target); } }); }, {threshold:.12});
@@ -1285,9 +1269,8 @@ class Component extends DCLogic {
       this._pt = setTimeout(()=>this.setState({popupOpen:true}), (this.props.popupDelay!=null?this.props.popupDelay:2)*1000);
     }
   }
-  navigate(path){ try{ if(location.pathname!==path) history.pushState({}, '', path); }catch(e){} this.sync(); }
   componentDidUpdate(){ this.afterRender(); }
-  componentWillUnmount(){ window.removeEventListener('popstate',this._pop); document.removeEventListener('click',this._click); window.removeEventListener('scroll',this._scroll); clearTimeout(this._pt); if(this._io) this._io.disconnect(); }
+  componentWillUnmount(){ window.removeEventListener('hashchange',this._hash); window.removeEventListener('scroll',this._scroll); clearTimeout(this._pt); if(this._io) this._io.disconnect(); }
 
   afterRender(){
     clearTimeout(this._rt);
@@ -1302,20 +1285,15 @@ class Component extends DCLogic {
   setMenuTab(loc,key){ this.setState(s=>({menuTab:{...s.menuTab,[loc]:key}})); }
   activeMenuKey(loc){ const m=(window.VIA_MENUS||{})[loc]; if(!m)return null; return this.state.menuTab[loc] || (m.menus[0]&&m.menus[0].key); }
   submitForm(key){ return (e)=>{ e.preventDefault(); this.setState(s=>({submitted:{...s.submitted,[key]:true}})); window.scrollTo({top:0,behavior:'smooth'}); }; }
-  card(s,idx){ const l=this.LOC[s]; return { slug:s, no:String(idx+1).padStart(2,'0'), name:l.name, status:l.status, byob:l.byob, address:l.address, short:l.short, phone:l.phone, phoneHref:l.phoneHref, reserveUrl:l.reserveUrl, orderUrl:l.orderUrl, reviewUrl:l.reviewUrl, mapUrl:l.mapUrl, tagline:l.tagline, note:l.note, hasNote:!!l.note, img:l.img, objPos:l.objPos||'center', badgeBg:l.byob?'#6E8B5E':'#B23A2E', locHref:'/locations/'+s, menuHref:'/menus/'+s, cateringHref:'/catering-private-events/'+s, contactHref:'/contact/'+s, hoursRows:l.hours.map(h=>({d:h[0],t:h[1]})) }; }
+  card(s,idx){ const l=this.LOC[s]; return { slug:s, no:String(idx+1).padStart(2,'0'), name:l.name, status:l.status, byob:l.byob, address:l.address, short:l.short, phone:l.phone, phoneHref:l.phoneHref, reserveUrl:l.reserveUrl, orderUrl:l.orderUrl, reviewUrl:l.reviewUrl, mapUrl:l.mapUrl, tagline:l.tagline, note:l.note, hasNote:!!l.note, img:l.img, objPos:l.objPos||'center', badgeBg:l.byob?'#6E8B5E':'#B23A2E', locHref:'#/locations/'+s, menuHref:'#/menus/'+s, cateringHref:'#/catering-private-events/'+s, contactHref:'#/contact/'+s, hoursRows:l.hours.map(h=>({d:h[0],t:h[1]})) }; }
 
   sync(){
-    const routeKeys = ['home','our-story','locations','reservations','order-online','menus','catering-private-events','events','gift-cards-awards','contact'];
+    let h = (location.hash||'').replace(/^#\/?/,'');
+    const parts = h.split('/').filter(Boolean);
+    let route = parts[0] || 'home';
+    let loc = null;
     const locSlugs = ['colts-neck','old-bridge','red-bank'];
-    const parts = (location.pathname||'').split('/').filter(Boolean);
-    let route = 'home', loc = null;
-    for(let i=0;i<parts.length;i++){
-      if(routeKeys.includes(parts[i])){
-        route = parts[i];
-        if(parts[i+1] && locSlugs.includes(parts[i+1])) loc = parts[i+1];
-        break;
-      }
-    }
+    if(parts[1] && locSlugs.includes(parts[1])) loc = parts[1];
     this.setState({route, loc, mobileOpen:false, openDrop:null});
     window.scrollTo(0,0);
   }
@@ -1324,7 +1302,7 @@ class Component extends DCLogic {
     const r = this.state.route, loc = this.state.loc;
     const cur = loc ? this.LOC[loc] : null;
     const dd = (k)=> this.state.openDrop===k ? 'block':'none';
-    const flat = cur ? { name:cur.name, status:cur.status, byob:cur.byob, address:cur.address, short:cur.short, phone:cur.phone, phoneHref:cur.phoneHref, reserveUrl:cur.reserveUrl, orderUrl:cur.orderUrl, reviewUrl:cur.reviewUrl, mapUrl:cur.mapUrl, mapEmbed:'https://www.google.com/maps?q='+encodeURIComponent(cur.address)+'&output=embed', tagline:cur.tagline, note:cur.note, hasNote:!!cur.note, hero:cur.hero, img:cur.img, isCN:cur.slug==='colts-neck', reserveLabel:'Reserve '+cur.name, orderLabel:'Order '+cur.name, menuHref:'/menus/'+cur.slug, cateringHref:'/catering-private-events/'+cur.slug, contactHref:'/contact/'+cur.slug, locHref:'/locations/'+cur.slug, hoursRows:cur.hours.map(h=>({d:h[0],t:h[1]})), features:cur.features.map(f=>({t:f})), about:(this.ABOUT[cur.slug]||[]).map(p=>({p})), heroImg:React.createElement('img',{src:cur.hero,alt:'','aria-hidden':'true',loading:'eager',style:{position:'absolute',inset:0,width:'100%',height:'100%',objectFit:'cover',animation:'viaKen 20s ease-in-out infinite alternate'}}) } : { hero:'assets/hero-poster.jpg', img:'assets/hero-poster.jpg', heroImg:null };
+    const flat = cur ? { name:cur.name, status:cur.status, byob:cur.byob, address:cur.address, short:cur.short, phone:cur.phone, phoneHref:cur.phoneHref, reserveUrl:cur.reserveUrl, orderUrl:cur.orderUrl, reviewUrl:cur.reviewUrl, mapUrl:cur.mapUrl, mapEmbed:'https://www.google.com/maps?q='+encodeURIComponent(cur.address)+'&output=embed', tagline:cur.tagline, note:cur.note, hasNote:!!cur.note, hero:cur.hero, img:cur.img, isCN:cur.slug==='colts-neck', reserveLabel:'Reserve '+cur.name, orderLabel:'Order '+cur.name, menuHref:'#/menus/'+cur.slug, cateringHref:'#/catering-private-events/'+cur.slug, contactHref:'#/contact/'+cur.slug, locHref:'#/locations/'+cur.slug, hoursRows:cur.hours.map(h=>({d:h[0],t:h[1]})), features:cur.features.map(f=>({t:f})), about:(this.ABOUT[cur.slug]||[]).map(p=>({p})), heroImg:React.createElement('img',{src:cur.hero,alt:'','aria-hidden':'true',loading:'eager',style:{position:'absolute',inset:0,width:'100%',height:'100%',objectFit:'cover',animation:'viaKen 20s ease-in-out infinite alternate'}}) } : { hero:'assets/hero-poster.jpg', img:'assets/hero-poster.jpg', heroImg:null };
     const hub = this.order.map((s,i)=>this.card(s,i));
     let menuTabs=[], activeSections=[], activeLabel='', activePdf='';
     if((r==='menus'||r==='locations') && loc){ const m=(window.VIA_MENUS||{})[loc]; if(m){ const ak=this.activeMenuKey(loc); menuTabs=m.menus.map(mm=>({label:mm.label, active:mm.key===ak, bg:mm.key===ak?'#4E6A43':'transparent', color:mm.key===ak?'#fff':'#6a6252', border:mm.key===ak?'#4E6A43':'rgba(20,17,13,.2)', onClick:()=>this.setMenuTab(loc,mm.key)})); const am=m.menus.find(mm=>mm.key===ak)||m.menus[0]; if(am){ activeLabel=am.label; activePdf=am.pdf; activeSections=am.sections.map(sec=>({cat:sec.cat, items:sec.items.map(it=>({n:it.n, p:it.p, d:it.d, hasName:!!it.n, hasPrice:!!it.p, hasDesc:!!it.d, isNote:!it.n}))})); } } }
@@ -1334,12 +1312,12 @@ class Component extends DCLogic {
     const hdrBg = atTopHome ? 'linear-gradient(to bottom,rgba(10,8,5,.72),rgba(10,8,5,0))' : 'rgba(18,15,11,.97)';
     const hdrShadow = atTopHome ? 'none' : '0 10px 30px rgba(0,0,0,.4)';
     const mobileGroups = [
-      {key:'locations', label:'Locations', items:this.order.map(s=>({label:this.LOC[s].name, href:'/locations/'+s, target:'_self'}))},
+      {key:'locations', label:'Locations', items:this.order.map(s=>({label:this.LOC[s].name, href:'#/locations/'+s, target:'_self'}))},
       {key:'reservations', label:'Reservations', items:this.order.map(s=>({label:this.LOC[s].name, href:this.LOC[s].reserveUrl, target:'_blank'}))},
       {key:'order', label:'Order Online', items:this.order.map(s=>({label:this.LOC[s].name, href:this.LOC[s].orderUrl, target:'_blank'}))},
-      {key:'menus', label:'Menus', items:this.order.map(s=>({label:this.LOC[s].name, href:'/menus/'+s, target:'_self'}))},
-      {key:'catering', label:'Private Events', items:this.order.map(s=>({label:this.LOC[s].name, href:'/catering-private-events/'+s, target:'_self'}))},
-      {key:'contact', label:'Contact', items:this.order.map(s=>({label:this.LOC[s].name, href:'/contact/'+s, target:'_self'}))},
+      {key:'menus', label:'Menus', items:this.order.map(s=>({label:this.LOC[s].name, href:'#/menus/'+s, target:'_self'}))},
+      {key:'catering', label:'Private Events', items:this.order.map(s=>({label:this.LOC[s].name, href:'#/catering-private-events/'+s, target:'_self'}))},
+      {key:'contact', label:'Contact', items:this.order.map(s=>({label:this.LOC[s].name, href:'#/contact/'+s, target:'_self'}))},
     ].map(g=>({ ...g, open:this.state.mobileAcc===g.key?'block':'none', sign:this.state.mobileAcc===g.key?'–':'+', toggle:()=>this.setState(st=>({mobileAcc:st.mobileAcc===g.key?null:g.key})) }));
 
     return {
@@ -1352,7 +1330,7 @@ class Component extends DCLogic {
       isContactHub:r==='contact'&&!loc, isContactDetail:r==='contact'&&!!loc,
       hdrBg, hdrShadow, cur:flat, hub,
       menuTabs, activeSections, activeLabel, activePdf,
-      menuSwitch:this.order.map(s=>({name:this.LOC[s].name, href:'/menus/'+s, active:s===loc, bg:s===loc?'#C6A15B':'transparent', color:s===loc?'#14110D':'#D6CDBA', border:s===loc?'#C6A15B':'rgba(255,255,255,.22)'})),
+      menuSwitch:this.order.map(s=>({name:this.LOC[s].name, href:'#/menus/'+s, active:s===loc, bg:s===loc?'#C6A15B':'transparent', color:s===loc?'#14110D':'#D6CDBA', border:s===loc?'#C6A15B':'rgba(255,255,255,.22)'})),
       contactFormDisplay:contactDone?'none':'block', contactThanksDisplay:contactDone?'block':'none', submitContact:this.submitForm(cKey),
       cateringFormDisplay:cateringDone?'none':'block', cateringThanksDisplay:cateringDone?'block':'none', submitCatering:this.submitForm(catKey),
       openLocations:()=>this.setState({openDrop:'locations'}), openMenus:()=>this.setState({openDrop:'menus'}),
@@ -1389,11 +1367,11 @@ class Component extends DCLogic {
         {name:'John Buccheri',date:'Thu, Aug 27'},
       ],
       comingSoon:[
-        {name:'Old Bridge',status:'BYOB',img:this.LOC['old-bridge'].img,objPos:this.LOC['old-bridge'].objPos,cateringHref:'/catering-private-events/old-bridge',contactHref:'/contact/old-bridge'},
-        {name:'Red Bank',status:'BYOB',img:this.LOC['red-bank'].img,objPos:this.LOC['red-bank'].objPos,cateringHref:'/catering-private-events/red-bank',contactHref:'/contact/red-bank'},
+        {name:'Old Bridge',status:'BYOB',img:this.LOC['old-bridge'].img,objPos:this.LOC['old-bridge'].objPos,cateringHref:'#/catering-private-events/old-bridge',contactHref:'#/contact/old-bridge'},
+        {name:'Red Bank',status:'BYOB',img:this.LOC['red-bank'].img,objPos:this.LOC['red-bank'].objPos,cateringHref:'#/catering-private-events/red-bank',contactHref:'#/contact/red-bank'},
       ],
       cateringHighlights:[{t:'Custom scratch-made Italian menus built around you'},{t:'On-site private dining & off-site catering'},{t:'Antipasto, fresh pasta, coal-fired pizza & carved entr\u00e9es'},{t:'Homemade breads, mozzarella & desserts'},{t:'A dedicated events coordinator from start to finish'}],
-      menuPreview:this.order.map(s=>{ const l=this.LOC[s]; return { name:l.name, status:l.status, href:'/menus/'+s, list: s==='colts-neck' ? 'Lunch · Dinner · Dessert · Happy Hour · Wine & Cocktails' : 'Lunch · Dinner · Dessert' };}),
+      menuPreview:this.order.map(s=>{ const l=this.LOC[s]; return { name:l.name, status:l.status, href:'#/menus/'+s, list: s==='colts-neck' ? 'Lunch · Dinner · Dessert · Happy Hour · Wine & Cocktails' : 'Lunch · Dinner · Dessert' };}),
       reviewCards:this.order.map(s=>({name:this.LOC[s].name, url:this.LOC[s].reviewUrl})),
       footerLocations:this.order.map(s=>{ const l=this.LOC[s]; return { name:l.name, status:l.status, address:l.address, phone:l.phone, phoneHref:l.phoneHref, hoursShort:l.hoursShort };}),
       storyValues:[{t:'Made From Scratch',d:'Breads, mozzarella, pasta and sauces prepared in-house every day.'},{t:'Family Hospitality',d:'A warm, family-owned welcome at every table, every single visit.'},{t:'Premium Ingredients',d:'Imported oils and tomatoes, fresh fish, and USDA Prime beef.'}],
