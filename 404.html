@@ -46,6 +46,12 @@
   @media(min-width:820px){[data-splitgrid]{grid-template-columns:1fr 1fr;}}
   @media(min-width:900px){[data-locrow]{grid-template-columns:1.15fr 1fr;}}
   @media(min-width:1200px){[data-el=desknav]{display:flex !important;}[data-el=deskcta]{display:flex !important;}[data-el=burger]{display:none !important;}}
+  @media(max-width:640px){
+    .offset-pic{right:-4% !important;bottom:-10% !important;width:46% !important;border-width:6px !important;}
+    .story-pics{margin-bottom:12% !important;}
+    .mq span{font-size:20px !important;}
+    h1{line-height:1.02;}
+  }
 </style>
 </helmet>
 
@@ -217,11 +223,11 @@
   </div>
 
   <!-- STATEMENT / STORY -->
-  <section style="background:#F4EDE0;color:#14110D;padding:clamp(70px,9vw,140px) clamp(20px,5vw,64px) clamp(120px,15vw,240px);position:relative;overflow:hidden;">
+  <section style="background:#F4EDE0;color:#14110D;padding:clamp(64px,9vw,140px) clamp(20px,5vw,64px);position:relative;overflow:hidden;">
     <div style="max-width:1240px;margin:0 auto;display:grid;gap:clamp(30px,5vw,64px);align-items:center;" data-splitgrid>
-      <div class="rv" style="position:relative;">
+      <div class="rv story-pics" style="position:relative;">
         <div class="zoomwrap" style="overflow:hidden;box-shadow:0 40px 80px rgba(20,17,13,.22);"><img src="assets/home/imgi_20_6P2A7837-819x1024.jpg" alt="A chef hand-shaping fresh dough in the kitchen" loading="lazy" style="width:100%;aspect-ratio:4/5;object-fit:cover;"></div>
-        <div class="zoomwrap" style="position:absolute;right:-6%;bottom:-14%;width:52%;overflow:hidden;border:8px solid #F4EDE0;box-shadow:0 30px 60px rgba(20,17,13,.25);"><img src="assets/story/imgi_31_R6_L0617.jpg" alt="Imported olive oil and fresh tomatoes" loading="lazy" style="width:100%;aspect-ratio:1/1;object-fit:cover;"></div>
+        <div class="zoomwrap offset-pic" style="position:absolute;right:-6%;bottom:-14%;width:52%;overflow:hidden;border:8px solid #F4EDE0;box-shadow:0 30px 60px rgba(20,17,13,.25);"><img src="assets/story/imgi_31_R6_L0617.jpg" alt="Imported olive oil and fresh tomatoes" loading="lazy" style="width:100%;aspect-ratio:1/1;object-fit:cover;"></div>
       </div>
       <div class="rv">
         <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;"><span style="width:30px;height:1px;background:#4E6A43;"></span><span style="font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:#4E6A43;">Family-Owned Since Day One</span></div>
@@ -781,7 +787,7 @@
     </div>
   </section>
 
-  <div style="position:sticky;top:54px;z-index:40;background:rgba(14,12,9,.97);border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06);backdrop-filter:blur(6px);">
+  <div style="position:sticky;top:62px;z-index:40;background:rgba(14,12,9,.97);border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06);backdrop-filter:blur(6px);">
     <div style="max-width:900px;margin:0 auto;padding:14px 16px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;">
       <sc-for list="{{ menuTabs }}" as="t" hint-placeholder-count="3"><button onClick="{{ t.onClick }}" class="lift" style="padding:11px 20px;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;font-family:'Jost';font-weight:500;cursor:pointer;background:{{ t.bg }};color:{{ t.color }};border:1px solid {{ t.border }};">{{ t.label }}</button></sc-for>
     </div>
