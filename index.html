@@ -11,8 +11,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Jost:wght@300;400;500;600&family=Sacramento&display=swap" rel="stylesheet">
-<script src="menu-data.js"></script>
-<script src="catering-data.js"></script>
+<script src="/menu-data.js"></script>
+<script src="/catering-data.js"></script>
 <style>
   *{box-sizing:border-box;}
   html{scroll-behavior:smooth;}
@@ -69,7 +69,7 @@
 <header style="position:fixed;top:0;left:0;right:0;z-index:120;padding:16px clamp(18px,4vw,54px);display:flex;align-items:center;gap:20px;">
   <div aria-hidden="true" style="position:absolute;inset:0;z-index:-1;transition:background .4s,box-shadow .4s;background:{{ hdrBg }};box-shadow:{{ hdrShadow }};"></div>
   <a href="/" onClick="{{ closeAll }}" style="flex:0 0 auto;display:block;line-height:0;">
-    <img src="assets/logo-white.png" alt="Via Sposito" style="height:clamp(36px,4vw,50px);width:auto;">
+    <img src="/assets/logo-white.png" alt="Via Sposito" style="height:clamp(36px,4vw,50px);width:auto;">
   </a>
   <nav aria-label="Primary" style="flex:1;align-items:center;justify-content:center;gap:clamp(16px,1.6vw,26px);white-space:nowrap;" data-el="desknav">
     <a href="/our-story" class="navln" style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#EDE6D6;font-weight:400;">Our Story</a>
@@ -123,7 +123,7 @@
 <div style="position:fixed;inset:0;z-index:200;background:rgba(8,7,5,.65);backdrop-filter:blur(4px);opacity:{{ mobOverlayOpacity }};pointer-events:{{ mobPointer }};transition:opacity .3s;" onClick="{{ closeMobile }}"></div>
 <aside style="position:fixed;top:0;right:0;bottom:0;z-index:210;width:min(90vw,390px);background:#18140F;transform:translateX({{ mobShift }});transition:transform .45s cubic-bezier(.16,1,.3,1);display:flex;flex-direction:column;box-shadow:-30px 0 60px rgba(0,0,0,.6);">
   <div style="display:flex;align-items:center;justify-content:space-between;padding:20px 22px;border-bottom:1px solid rgba(255,255,255,.08);">
-    <img src="assets/logo-white.png" alt="Via Sposito" style="height:32px;">
+    <img src="/assets/logo-white.png" alt="Via Sposito" style="height:32px;">
     <button aria-label="Close menu" onClick="{{ closeMobile }}" style="background:none;border:none;color:#fff;font-size:26px;line-height:1;cursor:pointer;">×</button>
   </div>
   <div style="flex:1;overflow-y:auto;padding:8px 0 20px;">
@@ -157,7 +157,7 @@
     <button aria-label="Close" onClick="{{ dismissPopup }}" style="position:absolute;top:12px;right:14px;z-index:2;background:rgba(20,17,13,.55);color:#fff;border:none;width:30px;height:30px;border-radius:50%;font-size:18px;cursor:pointer;line-height:1;">×</button>
     <div style="height:5px;background:linear-gradient(90deg,#6E8B5E 0 33%,#fff 33% 66%,#B23A2E 66%);"></div>
     <div style="padding:34px 30px 30px;text-align:center;">
-      <img src="assets/logo-color.png" alt="Via Sposito" style="height:42px;margin:0 auto 6px;">
+      <img src="/assets/logo-color.png" alt="Via Sposito" style="height:42px;margin:0 auto 6px;">
       <div style="font-size:10.5px;letter-spacing:.34em;text-transform:uppercase;color:#4E6A43;margin-bottom:20px;">Italian Kitchen · Colts Neck</div>
       <div style="font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:#B23A2E;margin-bottom:2px;">Every Thursday</div>
       <div style="font-family:'Sacramento',cursive;font-size:62px;line-height:.8;color:#14110D;">Thursday</div>
@@ -188,8 +188,8 @@
 <div>
   <!-- HERO -->
   <section style="position:relative;height:100vh;min-height:640px;display:flex;align-items:flex-end;overflow:hidden;">
-    <video data-hero-video autoplay muted loop playsinline poster="assets/hero-poster.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
-      <source src="assets/hero.mp4" type="video/mp4">
+    <video data-hero-video autoplay muted loop playsinline poster="/assets/hero-poster.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+      <source src="/assets/hero.mp4" type="video/mp4">
     </video>
     <div style="position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 20%,rgba(12,10,7,.25),rgba(12,10,7,.72));"></div>
     <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(12,10,7,.9),rgba(12,10,7,0) 55%);"></div>
@@ -215,8 +215,8 @@
   <section style="background:#F4EDE0;color:#14110D;padding:clamp(64px,9vw,140px) clamp(20px,5vw,64px) clamp(110px,16vw,220px);position:relative;overflow:hidden;">
     <div style="max-width:1240px;margin:0 auto;display:grid;gap:clamp(30px,5vw,64px);align-items:center;" data-splitgrid>
       <div class="rv story-pics" style="position:relative;">
-        <div class="zoomwrap" style="overflow:hidden;box-shadow:0 40px 80px rgba(20,17,13,.22);"><img src="assets/home/imgi_20_6P2A7837-819x1024.jpg" alt="A chef hand-shaping fresh dough in the kitchen" loading="lazy" style="width:100%;aspect-ratio:4/5;object-fit:cover;"></div>
-        <div class="zoomwrap offset-pic" style="position:absolute;right:-6%;bottom:-14%;width:52%;overflow:hidden;border:8px solid #F4EDE0;box-shadow:0 30px 60px rgba(20,17,13,.25);"><img src="assets/story/imgi_31_R6_L0617.jpg" alt="Imported olive oil and fresh tomatoes" loading="lazy" style="width:100%;aspect-ratio:1/1;object-fit:cover;"></div>
+        <div class="zoomwrap" style="overflow:hidden;box-shadow:0 40px 80px rgba(20,17,13,.22);"><img src="/assets/home/imgi_20_6P2A7837-819x1024.jpg" alt="A chef hand-shaping fresh dough in the kitchen" loading="lazy" style="width:100%;aspect-ratio:4/5;object-fit:cover;"></div>
+        <div class="zoomwrap offset-pic" style="position:absolute;right:-6%;bottom:-14%;width:52%;overflow:hidden;border:8px solid #F4EDE0;box-shadow:0 30px 60px rgba(20,17,13,.25);"><img src="/assets/story/imgi_31_R6_L0617.jpg" alt="Imported olive oil and fresh tomatoes" loading="lazy" style="width:100%;aspect-ratio:1/1;object-fit:cover;"></div>
       </div>
       <div class="rv">
         <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;"><span style="width:30px;height:1px;background:#4E6A43;"></span><span style="font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:#4E6A43;">Family-Owned Since Day One</span></div>
@@ -264,7 +264,7 @@
   <!-- SIGNATURE DINING -->
   <section style="position:relative;background:#0E0C09;">
     <div data-splitgrid style="align-items:stretch;">
-      <div class="zoomwrap" style="overflow:hidden;min-height:460px;"><img src="assets/home/imgi_62_R6_L0658.jpg" alt="Coal-fired margherita pizza fresh from the oven" loading="lazy" style="width:100%;height:100%;object-fit:cover;min-height:460px;"></div>
+      <div class="zoomwrap" style="overflow:hidden;min-height:460px;"><img src="/assets/home/imgi_62_R6_L0658.jpg" alt="Coal-fired margherita pizza fresh from the oven" loading="lazy" style="width:100%;height:100%;object-fit:cover;min-height:460px;"></div>
       <div style="padding:clamp(48px,6vw,96px) clamp(24px,5vw,72px);display:flex;flex-direction:column;justify-content:center;">
         <div class="rv" style="font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:#C6A15B;margin-bottom:14px;">Made By Hand, Every Day</div>
         <h2 class="rv" style="font-size:clamp(30px,4vw,52px);color:#fff;">Signature Dining</h2>
@@ -290,7 +290,7 @@
           <a href="/menus/colts-neck" class="navln" style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#EDE6D6;align-self:center;">Bar &amp; Wine Menu →</a>
         </div>
       </div>
-      <div class="zoomwrap" style="overflow:hidden;min-height:400px;"><img src="assets/home/imgi_57_6P2A1500-2-Large-e1716084390316.jpg" alt="The full bar at Via Sposito Colts Neck with a map of Italy mural" loading="lazy" style="width:100%;height:100%;object-fit:cover;min-height:400px;"></div>
+      <div class="zoomwrap" style="overflow:hidden;min-height:400px;"><img src="/assets/home/imgi_57_6P2A1500-2-Large-e1716084390316.jpg" alt="The full bar at Via Sposito Colts Neck with a map of Italy mural" loading="lazy" style="width:100%;height:100%;object-fit:cover;min-height:400px;"></div>
     </div>
   </section>
 
@@ -303,7 +303,7 @@
         <p style="color:#544e40;font-size:16.5px;margin-top:22px;max-width:500px;">From family celebrations to corporate gatherings, we bring scratch-made Italian cooking and warm hospitality to every occasion, at any of our three locations.</p>
         <a href="/catering-private-events" class="lift" style="align-self:flex-start;margin-top:30px;padding:16px 34px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:#4E6A43;" style-hover="background:#5a7a4d;">Plan Your Event →</a>
       </div>
-      <div class="zoomwrap" style="overflow:hidden;min-height:360px;"><img src="assets/catering/imgi_50_6P2A9475.jpg" alt="A catered spread of Via Sposito Italian dishes" loading="lazy" style="width:100%;height:100%;object-fit:cover;min-height:360px;"></div>
+      <div class="zoomwrap" style="overflow:hidden;min-height:360px;"><img src="/assets/catering/imgi_50_6P2A9475.jpg" alt="A catered spread of Via Sposito Italian dishes" loading="lazy" style="width:100%;height:100%;object-fit:cover;min-height:360px;"></div>
     </div>
   </section>
 
@@ -386,7 +386,7 @@
 
   <!-- FINAL CTA -->
   <section style="position:relative;padding:clamp(80px,11vw,160px) clamp(20px,5vw,64px);text-align:center;overflow:hidden;background:#0E0C09;">
-    <img src="assets/home/imgi_54_6P2A4422-scaled.jpg" alt="" aria-hidden="true" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.2;">
+    <img src="/assets/home/imgi_54_6P2A4422-scaled.jpg" alt="" aria-hidden="true" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.2;">
     <div class="rv" style="position:relative;z-index:2;max-width:780px;margin:0 auto;">
       <h2 style="font-size:clamp(34px,5.6vw,76px);color:#fff;">Come Sit at Our Table</h2>
       <p style="color:#D6CDBA;font-size:17px;margin:22px auto 40px;font-weight:300;">Reserve, order for tonight, or plan your private event with Via Sposito.</p>
@@ -404,7 +404,7 @@
 <sc-if value="{{ isStory }}" hint-placeholder-val="{{ true }}">
 <div>
   <section style="position:relative;padding:clamp(150px,22vh,260px) clamp(20px,5vw,64px) clamp(70px,10vw,130px);overflow:hidden;">
-    <img src="assets/story/imgi_28_6P2A7719.jpg" alt="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 62%;">
+    <img src="/assets/story/imgi_28_6P2A7719.jpg" alt="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 62%;">
     <div style="position:absolute;inset:0;background:linear-gradient(rgba(12,10,7,.55),rgba(12,10,7,.86));"></div>
     <div style="position:relative;z-index:2;max-width:900px;">
       <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px;"><span style="width:36px;height:1px;background:#C6A15B;"></span><span style="font-size:11.5px;letter-spacing:.34em;text-transform:uppercase;color:#C6A15B;">Our Story</span></div>
@@ -414,7 +414,7 @@
 
   <section style="background:#F4EDE0;color:#14110D;padding:clamp(64px,8vw,130px) clamp(20px,5vw,64px);">
     <div style="max-width:1160px;margin:0 auto;display:grid;gap:clamp(34px,5vw,70px);align-items:center;" data-splitgrid>
-      <div class="rv zoomwrap" style="overflow:hidden;box-shadow:0 40px 80px rgba(20,17,13,.22);"><img src="assets/new/general/via-sposito-11.jpg" alt="A shared table of Via Sposito's scratch-made Italian dishes" loading="lazy" style="width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center;"></div>
+      <div class="rv zoomwrap" style="overflow:hidden;box-shadow:0 40px 80px rgba(20,17,13,.22);"><img src="/assets/new/general/via-sposito-11.jpg" alt="A shared table of Via Sposito's scratch-made Italian dishes" loading="lazy" style="width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center;"></div>
       <div class="rv">
         <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px;"><span style="width:30px;height:1px;background:#4E6A43;"></span><span style="font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:#4E6A43;">The Via Sposito Way</span></div>
         <h2 style="font-size:clamp(30px,4.4vw,54px);">Rooted in Tradition, Made to Be Shared</h2>
@@ -447,7 +447,7 @@
   </section>
 
   <section style="position:relative;padding:clamp(70px,10vw,140px) clamp(20px,5vw,64px);text-align:center;overflow:hidden;background:#0E0C09;">
-    <img src="assets/story/imgi_56_6P2A7868.jpg" alt="" aria-hidden="true" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.24;">
+    <img src="/assets/story/imgi_56_6P2A7868.jpg" alt="" aria-hidden="true" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.24;">
     <div class="rv" style="position:relative;z-index:2;max-width:700px;margin:0 auto;">
       <h2 style="font-size:clamp(32px,5vw,62px);color:#fff;">Come Taste the Tradition</h2>
       <div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:32px;">
@@ -599,7 +599,7 @@
 
   <!-- PRIVATE EVENTS -->
   <section style="position:relative;padding:clamp(56px,7vw,110px) clamp(20px,5vw,64px);overflow:hidden;background:#0E0C09;">
-    <img src="assets/catering/imgi_49_6P2A8842.jpg" alt="" aria-hidden="true" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.22;">
+    <img src="/assets/catering/imgi_49_6P2A8842.jpg" alt="" aria-hidden="true" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.22;">
     <div class="rv" style="position:relative;z-index:2;max-width:1160px;margin:0 auto;display:grid;gap:clamp(28px,4vw,54px);align-items:center;" data-splitgrid>
       <div>
         <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;"><span style="width:30px;height:1px;background:#C6A15B;"></span><span style="font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:#C6A15B;">Private Events &amp; Catering</span></div>
@@ -915,7 +915,7 @@
 <sc-if value="{{ isCateringHub }}" hint-placeholder-val="{{ true }}">
 <div>
   <section style="position:relative;padding:clamp(150px,22vh,260px) clamp(20px,5vw,64px) clamp(60px,9vw,110px);overflow:hidden;">
-    <img src="assets/catering/imgi_49_6P2A8842.jpg" alt="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:viaKen 20s ease-in-out infinite alternate;">
+    <img src="/assets/catering/imgi_49_6P2A8842.jpg" alt="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:viaKen 20s ease-in-out infinite alternate;">
     <div style="position:absolute;inset:0;background:linear-gradient(rgba(12,10,7,.55),rgba(12,10,7,.86));"></div>
     <div style="position:relative;z-index:2;max-width:860px;">
       <div style="font-size:11.5px;letter-spacing:.34em;text-transform:uppercase;color:#C6A15B;margin-bottom:16px;">Catering &amp; Private Events</div>
@@ -980,7 +980,7 @@
           <a href="{{ cur.menuHref }}" class="lift" style="padding:13px 22px;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:#4E6A43;font-weight:500;" style-hover="background:#5a7a4d;">View Party Packages</a>
           <a href="{{ cur.phoneHref }}" class="lift" style="padding:13px 22px;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#D6CDBA;border:1px solid rgba(255,255,255,.25);" style-hover="border-color:#C6A15B !important;color:#fff !important;">Call to Plan</a>
         </div>
-        <div class="zoomwrap" style="margin-top:24px;overflow:hidden;"><img src="assets/catering/imgi_32_6P2A9316.jpg" alt="A shared spread of catered Italian dishes from Via Sposito {{ cur.name }}" loading="lazy" style="width:100%;aspect-ratio:16/10;object-fit:cover;"></div>
+        <div class="zoomwrap" style="margin-top:24px;overflow:hidden;"><img src="/assets/catering/imgi_32_6P2A9316.jpg" alt="A shared spread of catered Italian dishes from Via Sposito {{ cur.name }}" loading="lazy" style="width:100%;aspect-ratio:16/10;object-fit:cover;"></div>
       </div>
 
       <div class="rv" style="background:#17130E;border:1px solid rgba(198,161,91,.2);padding:clamp(26px,4vw,42px);">
@@ -1039,7 +1039,7 @@
 
   <section style="background:#14110D;padding:0 clamp(20px,5vw,64px) clamp(24px,3vw,36px);">
     <div class="rv" style="max-width:1160px;margin:0 auto;display:grid;gap:0;overflow:hidden;" data-splitgrid>
-      <div class="zoomwrap" style="overflow:hidden;min-height:360px;"><img src="assets/home/imgi_73_6P2A1396-2-Large.jpg" alt="Evening wine and dining at Via Sposito Colts Neck" loading="lazy" style="width:100%;height:100%;object-fit:cover;min-height:360px;"></div>
+      <div class="zoomwrap" style="overflow:hidden;min-height:360px;"><img src="/assets/home/imgi_73_6P2A1396-2-Large.jpg" alt="Evening wine and dining at Via Sposito Colts Neck" loading="lazy" style="width:100%;height:100%;object-fit:cover;min-height:360px;"></div>
       <div style="padding:clamp(30px,4vw,56px);display:flex;flex-direction:column;justify-content:center;background:#17130E;">
         <div style="font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#B23A2E;">Every Thursday · 6pm–10pm</div>
         <h3 style="font-family:'Sacramento';font-size:58px;color:#fff;line-height:.9;margin-top:8px;">Thursday</h3>
@@ -1063,7 +1063,7 @@
     <div style="max-width:1160px;margin:0 auto;display:grid;gap:clamp(22px,4vw,40px);align-items:start;" data-splitgrid>
       <div class="rv" style="background:#17130E;border:1px solid rgba(198,161,91,.2);overflow:hidden;display:flex;flex-direction:column;">
         <div style="display:flex;justify-content:center;padding:clamp(20px,3vw,32px) clamp(20px,3vw,32px) 0;">
-          <img src="assets/events/flight-night.png" alt="Via Sposito Flight Night, flight and food for $35, Wednesdays in Colts Neck" loading="lazy" style="width:100%;max-width:360px;border-radius:4px;">
+          <img src="/assets/events/flight-night.png" alt="Via Sposito Flight Night, flight and food for $35, Wednesdays in Colts Neck" loading="lazy" style="width:100%;max-width:360px;border-radius:4px;">
         </div>
         <div style="padding:clamp(20px,3vw,32px);">
           <div style="font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#B23A2E;">Every Wednesday · Colts Neck</div>
@@ -1256,7 +1256,7 @@
   <div style="max-width:1280px;margin:0 auto;">
     <div style="display:grid;gap:44px;" data-el="footgrid">
       <div style="max-width:340px;">
-        <img src="assets/logo-white.png" alt="Via Sposito" style="height:46px;margin-bottom:18px;">
+        <img src="/assets/logo-white.png" alt="Via Sposito" style="height:46px;margin-bottom:18px;">
         <p style="font-size:14px;color:#867e6c;font-weight:300;">A family-owned scratch kitchen serving authentic, old-world Italian cuisine with a modern touch, across Colts Neck, Old Bridge and Red Bank, New Jersey.</p>
         <div style="display:flex;gap:12px;margin-top:22px;">
           <a href="https://www.facebook.com/viasposito/" target="_blank" rel="noopener" aria-label="Facebook" class="lift" style="width:40px;height:40px;border:1px solid rgba(255,255,255,.18);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#C6A15B;" style-hover="background:#C6A15B;color:#0B0906 !important;">
@@ -1310,8 +1310,8 @@ class Component extends DCLogic {
       hoursShort:'Mon–Thu 12–10 · Fri–Sat 12–11 · Sun 12–9',
       tagline:'Full bar, cocktails, happy hour and USDA Prime dry-aged steaks in an upscale Italian setting.',
       features:['Full bar & craft cocktails','Happy hour & Thursday Night Vibes','USDA Prime dry-aged steaks','Homemade mozzarella & fresh pasta','Coal-fired pizza & seafood','Private events & catering'],
-      note:'', img:'assets/new/colts-neck/R6_L4449.jpg', objPos:'center',
-      hero:'assets/new/colts-neck/R6_C7066.jpg',
+      note:'', img:'/assets/new/colts-neck/R6_L4449.jpg', objPos:'center',
+      hero:'/assets/new/colts-neck/R6_C7066.jpg',
       seoTitle:'Via Sposito Colts Neck | Italian Restaurant, Full Bar & Dry-Aged Steaks',
       seoDesc:'Scratch-made Italian cuisine, cocktails, dry-aged steaks, fresh pasta, pizza & seafood in Colts Neck, NJ.' },
     'old-bridge':{ slug:'old-bridge', name:'Old Bridge', status:'BYOB', byob:true,
@@ -1324,8 +1324,8 @@ class Component extends DCLogic {
       hoursShort:'Wed–Thu 11:30–9 · Fri–Sat 11:30–10 · Sun 12–8',
       tagline:'A family-friendly BYOB Italian kitchen, scratch pasta, pizza, parmigiana and homemade mozzarella.',
       features:['BYOB, bring your favorite bottle','Scratch Italian kitchen','Family-friendly dining','Coal-fired pizza & pastas','Parmigiana & homemade mozzarella','Catering, private events & online ordering'],
-      note:'', img:'assets/home/imgi_65_6P2A7539.jpg', objPos:'center 58%',
-      hero:'assets/home/imgi_62_R6_L0658.jpg',
+      note:'', img:'/assets/home/imgi_65_6P2A7539.jpg', objPos:'center 58%',
+      hero:'/assets/home/imgi_62_R6_L0658.jpg',
       seoTitle:'Via Sposito Old Bridge | BYOB Italian Restaurant & Scratch Kitchen',
       seoDesc:'A BYOB Italian restaurant in Old Bridge, NJ serving scratch pasta, pizza, parmigiana, homemade mozzarella, catering & private events.' },
     'red-bank':{ slug:'red-bank', name:'Red Bank', status:'BYOB', byob:true,
@@ -1338,8 +1338,8 @@ class Component extends DCLogic {
       hoursShort:'Mon–Thu 11:30–9 · Fri–Sat 11:30–10 · Sun 12–8',
       tagline:'BYOB Broad Street Italian dining, coal-fired pizza, fresh pasta and homemade mozzarella in the heart of Red Bank.',
       features:['BYOB, bring your favorite bottle','Broad Street Red Bank location','Scratch Italian kitchen','Coal-fired pizza & pastas','Parmigiana & homemade mozzarella','Catering, private events & online ordering'],
-      note:'Please note: outdoor seating is not available for reservations.', img:'assets/new/red-bank/R5_C0445.jpg', objPos:'center',
-      hero:'assets/new/red-bank/R5_C9210.jpg',
+      note:'Please note: outdoor seating is not available for reservations.', img:'/assets/new/red-bank/R5_C0445.jpg', objPos:'center',
+      hero:'/assets/new/red-bank/R5_C9210.jpg',
       seoTitle:'Via Sposito Red Bank | BYOB Italian Restaurant on Broad Street',
       seoDesc:'BYOB Italian dining in Red Bank, NJ, scratch pastas, coal-fired pizza, homemade mozzarella, catering, private events & takeout.' },
   };
@@ -1445,7 +1445,7 @@ class Component extends DCLogic {
     const r = this.state.route, loc = this.state.loc;
     const cur = loc ? this.LOC[loc] : null;
     const dd = (k)=> this.state.openDrop===k ? 'block':'none';
-    const flat = cur ? { name:cur.name, status:cur.status, byob:cur.byob, address:cur.address, short:cur.short, phone:cur.phone, phoneHref:cur.phoneHref, reserveUrl:cur.reserveUrl, orderUrl:cur.orderUrl, reviewUrl:cur.reviewUrl, mapUrl:cur.mapUrl, mapEmbed:'https://www.google.com/maps?q='+encodeURIComponent(cur.address)+'&output=embed', tagline:cur.tagline, note:cur.note, hasNote:!!cur.note, hero:cur.hero, img:cur.img, isCN:cur.slug==='colts-neck', reserveLabel:'Reserve '+cur.name, orderLabel:'Order '+cur.name, menuHref:'/menus/'+cur.slug, cateringHref:'/catering-private-events/'+cur.slug, contactHref:'/contact/'+cur.slug, locHref:'/locations/'+cur.slug, hoursRows:cur.hours.map(h=>({d:h[0],t:h[1]})), features:cur.features.map(f=>({t:f})), about:(this.ABOUT[cur.slug]||[]).map(p=>({p})), heroImg:React.createElement('img',{src:cur.hero,alt:'','aria-hidden':'true',loading:'eager',style:{position:'absolute',inset:0,width:'100%',height:'100%',objectFit:'cover',animation:'viaKen 20s ease-in-out infinite alternate'}}) } : { hero:'assets/hero-poster.jpg', img:'assets/hero-poster.jpg', heroImg:null };
+    const flat = cur ? { name:cur.name, status:cur.status, byob:cur.byob, address:cur.address, short:cur.short, phone:cur.phone, phoneHref:cur.phoneHref, reserveUrl:cur.reserveUrl, orderUrl:cur.orderUrl, reviewUrl:cur.reviewUrl, mapUrl:cur.mapUrl, mapEmbed:'https://www.google.com/maps?q='+encodeURIComponent(cur.address)+'&output=embed', tagline:cur.tagline, note:cur.note, hasNote:!!cur.note, hero:cur.hero, img:cur.img, isCN:cur.slug==='colts-neck', reserveLabel:'Reserve '+cur.name, orderLabel:'Order '+cur.name, menuHref:'/menus/'+cur.slug, cateringHref:'/catering-private-events/'+cur.slug, contactHref:'/contact/'+cur.slug, locHref:'/locations/'+cur.slug, hoursRows:cur.hours.map(h=>({d:h[0],t:h[1]})), features:cur.features.map(f=>({t:f})), about:(this.ABOUT[cur.slug]||[]).map(p=>({p})), heroImg:React.createElement('img',{src:cur.hero,alt:'','aria-hidden':'true',loading:'eager',style:{position:'absolute',inset:0,width:'100%',height:'100%',objectFit:'cover',animation:'viaKen 20s ease-in-out infinite alternate'}}) } : { hero:'/assets/hero-poster.jpg', img:'/assets/hero-poster.jpg', heroImg:null };
     const hub = this.order.map((s,i)=>this.card(s,i));
     const mkind = loc ? this.menuKind(loc) : 'dining';
     const cat = this.buildCatering();
@@ -1478,8 +1478,8 @@ class Component extends DCLogic {
       hdrBg, hdrShadow, cur:flat, hub,
       menuTabs, activeSections, activeLabel, activePdf,
       menuKinds:kinds, isDining:mkind==='dining', isCateringKind:mkind==='catering', isPartyKind:mkind==='party',
-      cateringNote:cat.note, cateringGroups:cat.groups, cateringPdf:'menus-pdf/Catering Menu - '+(cur?cur.name:'')+'.pdf',
-      partyIntro:party.intro, partyPackages:party.packages, partyExtras:party.extras, partyHasExtras:party.hasExtras, partyFooter:party.footer, partyPdf:'menus-pdf/Party Packages - '+(cur?cur.name:'')+'.pdf',
+      cateringNote:cat.note, cateringGroups:cat.groups, cateringPdf:'/menus-pdf/Catering Menu - '+(cur?cur.name:'')+'.pdf',
+      partyIntro:party.intro, partyPackages:party.packages, partyExtras:party.extras, partyHasExtras:party.hasExtras, partyFooter:party.footer, partyPdf:'/menus-pdf/Party Packages - '+(cur?cur.name:'')+'.pdf',
       menuSwitch:this.order.map(s=>({name:this.LOC[s].name, href:'/menus/'+s, active:s===loc, bg:s===loc?'#C6A15B':'transparent', color:s===loc?'#14110D':'#D6CDBA', border:s===loc?'#C6A15B':'rgba(255,255,255,.22)'})),
       contactFormDisplay:contactDone?'none':'block', contactThanksDisplay:contactDone?'block':'none', submitContact:this.submitForm(cKey),
       cateringFormDisplay:cateringDone?'none':'block', cateringThanksDisplay:cateringDone?'block':'none', submitCatering:this.submitForm(catKey),
@@ -1503,9 +1503,9 @@ class Component extends DCLogic {
         {no:'vii',title:'Homemade Desserts',desc:'Cannoli, tiramisu, tartufo & more.'},
       ],
       eventCards:[
-        {img:'assets/home/imgi_73_6P2A1396-2-Large.jpg',alt:'Evening wine and dining',tag:'Every Thursday · Colts Neck',title:'Thursday Night Vibes',desc:'Half-priced drinks, live music & the patio, 6–10pm.'},
-        {img:'assets/home/imgi_66_6P2A1979-Large.jpg',alt:'Cocktails and dessert at the bar',tag:'Bar & Cocktails',title:'Live Music Nights',desc:'Craft cocktails and live music at the full bar.'},
-        {img:'assets/catering/imgi_49_6P2A8842.jpg',alt:'Seasonal Italian specials',tag:'Seasonal',title:'Chef\u2019s Specials',desc:'Ever-changing specials that keep it exciting.'},
+        {img:'/assets/home/imgi_73_6P2A1396-2-Large.jpg',alt:'Evening wine and dining',tag:'Every Thursday · Colts Neck',title:'Thursday Night Vibes',desc:'Half-priced drinks, live music & the patio, 6–10pm.'},
+        {img:'/assets/home/imgi_66_6P2A1979-Large.jpg',alt:'Cocktails and dessert at the bar',tag:'Bar & Cocktails',title:'Live Music Nights',desc:'Craft cocktails and live music at the full bar.'},
+        {img:'/assets/catering/imgi_49_6P2A8842.jpg',alt:'Seasonal Italian specials',tag:'Seasonal',title:'Chef\u2019s Specials',desc:'Ever-changing specials that keep it exciting.'},
       ],
       liveMusic:[
         {name:'Patsy Palmer',date:'Thu, Jul 16'},
