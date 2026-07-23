@@ -1406,22 +1406,28 @@ class Component extends DCLogic {
     this._io = new IntersectionObserver((es)=>{ es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('on'); this._io.unobserve(e.target); } }); }, {threshold:.12});
     this.afterRender();
     const enabled = this.props.popupEnabled !== false;
-    if(enabled && !sessionStorage.getItem('viaPopupDismissed')){
-      this._pt = setTimeout(()=>this.setState({popupOpen:true}), (this.props.popupDelay!=null?this.props.popupDelay:2)*1000);
+    const onHome = !/\/(our-story|locations|reservations|order-online|menus|catering-private-events|events|gift-cards-awards|contact)(\/|$)/.test(location.pathname||'');
+    if(enabled && onHome && !sessionStorage.getItem('viaPopupDismissed')){
+      this._pt = setTimeout(()=>{ if(this.state.route==='home') this.setState({popupOpen:true}); }, (this.props.popupDelay!=null?this.props.popupDelay:2)*1000);
     }
   }
   navigate(path){ try{ if(location.pathname!==path) history.pushState({}, '', path); }catch(e){} this.sync(); }
   componentDidUpdate(){ this.afterRender(); }
-  componentWillUnmount(){ window.removeEventListener('popstate',this._pop); document.removeEventListener('click',this._click); window.removeEventListener('scroll',this._scroll); clearTimeout(this._pt); if(this._io) this._io.disconnect(); }
+  componentWillUnmount(){ window.removeEventListener('popstate',this._pop); document.removeEventListener('click',this._click); window.removeEventListener('scroll',this._scroll); clearTimeout(this._pt); clearTimeout(this._rvfs); if(this._io) this._io.disconnect(); }
 
   afterRender(){
     clearTimeout(this._rt);
     this._rt = setTimeout(()=>{
       const root = this.el || document;
-      root.querySelectorAll('.rv:not(.on)').forEach(el=>this._io && this._io.observe(el));
+      const rv = root.querySelectorAll('.rv:not(.on)');
+      if(this._io){ rv.forEach(el=>this._io.observe(el)); }
+      else { rv.forEach(el=>el.classList.add('on')); }
       const v = root.querySelector('[data-hero-video]');
       if(v){ v.muted=true; v.defaultMuted=true; v.playsInline=true; const p=v.play(); if(p&&p.catch) p.catch(()=>{}); }
     }, 40);
+    // failsafe: never leave reveal elements hidden if the observer misses them
+    clearTimeout(this._rvfs);
+    this._rvfs = setTimeout(()=>{ const root=this.el||document; root.querySelectorAll('.rv:not(.on)').forEach(el=>{ const r=el.getBoundingClientRect(); if(r.top < window.innerHeight*1.1) el.classList.add('on'); }); }, 1200);
   }
 
   setMenuTab(loc,key){ this.setState(s=>({menuTab:{...s.menuTab,[loc]:key}})); }
