@@ -1406,8 +1406,9 @@ class Component extends DCLogic {
     this._io = new IntersectionObserver((es)=>{ es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('on'); this._io.unobserve(e.target); } }); }, {threshold:.12});
     this.afterRender();
     const enabled = this.props.popupEnabled !== false;
-    if(enabled && this.state.route==='home' && !sessionStorage.getItem('viaPopupDismissed')){
-      this._pt = setTimeout(()=>this.setState({popupOpen:true}), (this.props.popupDelay!=null?this.props.popupDelay:2)*1000);
+    const onHome = !/\/(our-story|locations|reservations|order-online|menus|catering-private-events|events|gift-cards-awards|contact)(\/|$)/.test(location.pathname||'');
+    if(enabled && onHome && !sessionStorage.getItem('viaPopupDismissed')){
+      this._pt = setTimeout(()=>{ if(this.state.route==='home') this.setState({popupOpen:true}); }, (this.props.popupDelay!=null?this.props.popupDelay:2)*1000);
     }
   }
   navigate(path){ try{ if(location.pathname!==path) history.pushState({}, '', path); }catch(e){} this.sync(); }
