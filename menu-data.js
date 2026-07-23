@@ -151,6 +151,7 @@
   // ---------- COLTS NECK DESSERTS ----------
   const cnDessert = [
     S("Desserts", [
+      i("", "", "Save room for dessert. We proudly make our signature desserts in-house — including our Italian Cheesecake, American Cheesecake, Tiramisu and Cannoli — crafted fresh for the perfect ending to your meal."),
       i("Italian Cheesecake", "12", ""), i("American Cheesecake", "12", ""),
       i("Tiramisu", "12", ""), i("Pistachio Tartufo", "12", ""),
       i("Traditional Tartufo", "12", ""), i("Cannoli Siciliano", "12", ""),
@@ -528,6 +529,7 @@
   // ---------- OLD BRIDGE / RED BANK DESSERTS (BYOB) ----------
   const obDessert = [
     S("Desserts", [
+      i("", "", "Save room for dessert. We proudly make our signature desserts in-house — including our Italian Cheesecake, American Cheesecake, Tiramisu and Cannoli — crafted fresh for the perfect ending to your meal."),
       i("Homemade Italian Cheesecake", "12", ""),
       i("Homemade American Cheesecake", "12", ""),
       i("Flourless Chocolate Almond Cake (GF)", "12", ""),

@@ -200,7 +200,7 @@
           <span style="font-size:11.5px;letter-spacing:.36em;text-transform:uppercase;color:#C6A15B;">Colts Neck · Old Bridge · Red Bank</span>
         </div>
         <h1 style="font-size:clamp(42px,7.6vw,104px);color:#fff;font-weight:500;line-height:.98;">Old-World Tradition,<br><span style="font-style:italic;font-weight:400;color:#F1E9D8;">A Modern Table.</span></h1>
-        <p style="color:#E4DCCC;font-size:clamp(15px,1.7vw,19px);max-width:600px;margin:28px 0 0;font-weight:300;">Scratch-made Italian cooking, homemade mozzarella, coal-fired pizza, hand-rolled pasta, dry-aged steaks and seafood, across three New Jersey kitchens.</p>
+        <p style="color:#E4DCCC;font-size:clamp(15px,1.7vw,19px);max-width:600px;margin:28px 0 0;font-weight:300;">Scratch-made Italian cooking, homemade mozzarella, coal-fired pizza, unique house-made pasta, dry-aged steaks and seafood, across three New Jersey kitchens.</p>
         <div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:38px;">
           <a href="/reservations" class="lift" style="padding:17px 36px;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;color:#fff;background:#4E6A43;" style-hover="background:#5a7a4d;">Reserve a Table</a>
           <a href="/order-online" class="lift" style="padding:17px 36px;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;color:#fff;border:1px solid rgba(255,255,255,.55);" style-hover="background:rgba(255,255,255,.12);">Order Online</a>
@@ -278,8 +278,18 @@
     </div>
   </section>
 
-  <!-- BAR + CATERING feature band -->
-  <section style="background:#14110D;padding:clamp(64px,8vw,120px) clamp(20px,5vw,64px);">
+  <!-- DAILY SPECIALS -->
+  <section style="background:#14110D;padding:clamp(56px,7vw,110px) clamp(20px,5vw,64px);border-top:1px solid rgba(198,161,91,.22);">
+    <div class="rv" style="max-width:900px;margin:0 auto;text-align:center;">
+      <div style="font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:#B23A2E;margin-bottom:16px;">Always Something New</div>
+      <h2 style="font-size:clamp(30px,4.6vw,58px);color:#fff;">Rotating Daily Specials</h2>
+      <p style="color:#C0B8A6;font-size:clamp(15px,1.7vw,18px);margin:22px auto 0;max-width:660px;font-weight:300;">Our chefs create fresh daily specials, so there's always something new to discover — seasonal ingredients, creative dishes, and a reason to come back again and again.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:32px;">
+        <a href="/reservations" class="lift" style="padding:15px 30px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:#4E6A43;" style-hover="background:#5a7a4d;">Reserve a Table</a>
+        <a href="https://www.instagram.com/via.sposito/?hl=en" target="_blank" rel="noopener" class="navln" style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#EDE6D6;align-self:center;">Follow for Specials →</a>
+      </div>
+    </div>
+  </section>
     <div style="max-width:1240px;margin:0 auto;">
       <div class="rv" style="text-align:center;max-width:640px;margin:0 auto clamp(38px,5vw,56px);">
         <div style="font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:#C6A15B;margin-bottom:14px;">More Than Dinner</div>
@@ -1369,7 +1379,7 @@ class Component extends DCLogic {
     ],
     'old-bridge':[
       'Via Sposito Old Bridge is our warm, family-friendly BYOB on County Road 516, built for neighbors who want authentic, scratch-made Italian without the fuss. Bring your favorite bottle and settle in.',
-      'From homemade mozzarella and hand-rolled pasta to coal-fired pizza and parmigiana, everything is made in-house daily. It\u2019s comfortable, generous, and unmistakably Italian, with catering and private events available for your next gathering.',
+      'From homemade mozzarella and unique, house-made pasta to coal-fired pizza and parmigiana, everything is made in-house daily. It\u2019s comfortable, generous, and unmistakably Italian, with catering and private events available for your next gathering.',
     ],
     'red-bank':[
       'On bustling Broad Street in the heart of Red Bank, Via Sposito brings our scratch-made Italian kitchen to a vibrant downtown setting. This BYOB location pairs a relaxed atmosphere with the same quality that defines every Via Sposito table.',
@@ -1512,10 +1522,10 @@ class Component extends DCLogic {
       popupDisplay:this.state.popupOpen?'flex':'none',
       dismissPopup:()=>{ sessionStorage.setItem('viaPopupDismissed','1'); this.setState({popupOpen:false}); },
       stop:(e)=>{ e.stopPropagation(); },
-      marquee:['Homemade Mozzarella','Coal-Fired Pizza','Hand-Rolled Pasta','Dry-Aged Steaks','Fresh Fish','Antipasto','Homemade Bread','Cannoli & Tiramisu'],
+      marquee:['Homemade Mozzarella','Coal-Fired Pizza','House-Made Pasta','Dry-Aged Steaks','Fresh Fish','Antipasto','Homemade Bread','Cannoli & Tiramisu'],
       highlights:[
         {no:'i',title:'Homemade Mozzarella',desc:'Pulled fresh by hand every morning.'},
-        {no:'ii',title:'Hand-Rolled Pasta',desc:'Cut and cooked to order in-house.'},
+        {no:'ii',title:'Unique, House-Made Pasta Dishes',desc:'Creative pastas made in-house and cooked to order.'},
         {no:'iii',title:'Coal-Fired Pizza',desc:'Blistered in blazing coal ovens.'},
         {no:'iv',title:'Dry-Aged Steaks',desc:'USDA Prime, 30–45 days (Colts Neck).'},
         {no:'v',title:'Fresh Fish',desc:'Wild-caught and simply prepared.'},
