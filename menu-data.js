@@ -150,11 +150,16 @@
 
   // ---------- COLTS NECK DESSERTS ----------
   const cnDessert = [
-    S("Desserts", [
-      i("", "", "Save room for dessert. We proudly make our signature desserts in-house — including our Italian Cheesecake, American Cheesecake, Tiramisu and Cannoli — crafted fresh for the perfect ending to your meal."),
-      i("Italian Cheesecake", "12", ""), i("American Cheesecake", "12", ""),
-      i("Tiramisu", "12", ""), i("Pistachio Tartufo", "12", ""),
-      i("Traditional Tartufo", "12", ""), i("Cannoli Siciliano", "12", ""),
+    S("Featured Desserts", [
+      i("", "", "Save room for dessert. We proudly make our signature desserts in-house, crafted fresh for the perfect ending to your meal."),
+      i("Italian Cheesecake", "12", "Made in-house, light and traditional"),
+      i("American Cheesecake", "12", "Made in-house, rich and creamy"),
+      i("Tiramisu", "12", "Espresso-soaked layers with sweet mascarpone"),
+      i("Cannoli Siciliano", "12", "Crisp shell filled with homemade cannoli cream"),
+    ]),
+    S("More Desserts", [
+      i("Pistachio Tartufo", "12", ""),
+      i("Traditional Tartufo", "12", ""),
       i("Zeppoles", "12", "Add Nutella +3"),
       i("Nutella Pizza", "14", "Add strawberries or bananas +3"),
       i("Chocolate Mousse Cake", "12", "With raspberry sauce"),
@@ -528,15 +533,17 @@
 
   // ---------- OLD BRIDGE / RED BANK DESSERTS (BYOB) ----------
   const obDessert = [
-    S("Desserts", [
-      i("", "", "Save room for dessert. We proudly make our signature desserts in-house — including our Italian Cheesecake, American Cheesecake, Tiramisu and Cannoli — crafted fresh for the perfect ending to your meal."),
-      i("Homemade Italian Cheesecake", "12", ""),
-      i("Homemade American Cheesecake", "12", ""),
+    S("Featured Desserts", [
+      i("", "", "Save room for dessert. We proudly make our signature desserts in-house, crafted fresh for the perfect ending to your meal."),
+      i("Homemade Italian Cheesecake", "12", "Light and traditional, made in-house"),
+      i("Homemade American Cheesecake", "12", "Rich and creamy, made in-house"),
+      i("Homemade Tiramisu", "12", "Espresso-soaked layers with sweet mascarpone"),
+      i("Cannoli", "12", "Homemade cannoli cream dusted with toasted pistachio"),
+    ]),
+    S("More Desserts", [
       i("Flourless Chocolate Almond Cake (GF)", "12", ""),
-      i("Homemade Tiramisu", "12", ""),
       i("Tartufo", "12", "Original or pistachio"),
       i("Zeppole", "12", "Add Nutella +3"),
-      i("Cannoli", "12", "Homemade cannoli cream dusted with toasted pistachio"),
       i("Affogato", "12", "Vanilla gelato with single espresso and lady finger, decaf available"),
       i("Gelato", "10", "Vanilla or chocolate"),
     ]),
