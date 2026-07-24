@@ -1,4 +1,4 @@
-/* Via Sposito — Catering menu (shared across all three locations; source PDFs identical).
+/* Via Sposito - Catering menu (shared across all three locations; source PDFs identical).
    Sets window.VIA_CATERING. Half tray serves 8–10 · Full tray serves 15–18. */
 (function () {
   const t = (n, d, half, full) => ({ n, d: d || "", half: half || "", full: full || "" });
@@ -153,12 +153,12 @@
         s("Roma", "Prosciutto di Parma, homemade mozzarella, roasted peppers, EVOO", "25"),
         s("Rosetta", "Fresh mozzarella, mortadella, tomato, arugula, toasted pistachio, EVOO", "24"),
         s("Bisteccone", "Sliced ribeye steak, sautéed hot cherry peppers & onions, french fries, provolone", "30"),
-        s("Panelle Special", "Chickpea patty, caciocavallo & ricotta — Sm $80 / Lrg $135", "80 / 135"),
+        s("Panelle Special", "Chickpea patty, caciocavallo & ricotta, Sm $80 / Lrg $135", "80 / 135"),
         s("Profumato", "Prosciutto cotto, homemade mozzarella, tomato, provolone, basil, oregano, EVOO", "24"),
-        s("Parmigiana — Chicken", "", "24"),
-        s("Parmigiana — Veal", "", "26"),
-        s("Parmigiana — Eggplant", "", "22"),
-        s("Parmigiana — Meatball", "", "24"),
+        s("Parmigiana, Chicken", "", "24"),
+        s("Parmigiana, Veal", "", "26"),
+        s("Parmigiana, Eggplant", "", "22"),
+        s("Parmigiana, Meatball", "", "24"),
       ],
     },
     desserts: {
@@ -220,7 +220,7 @@
 
   const byob = {
     style: "byob",
-    intro: "Family-style celebration packages for our BYOB kitchen — bring your favorite bottle. All party packages served family style. All menus (including head count) must be finalized 7 days prior to your event; no changes after finalizing. 25% deposit required.",
+    intro: "Family-style celebration packages for our BYOB kitchen, bring your favorite bottle. All party packages served family style. All menus (including head count) must be finalized 7 days prior to your event; no changes after finalizing. 25% deposit required.",
     packages: [
       { name: "Pizza Package", price: "$45", unit: "per person, plus tax & service fee", meta: "Available Monday – Thursday", sections: [
         sec("First Course", "Choice of Three", ["Homemade Mozzarella Caprese", "Arancini", "Mozzarella in Carrozza", "Zuppa di Cozze (Red or White)", "Rollatini di Melenzana", "Chicken Wings", "Potato Croquette"]),

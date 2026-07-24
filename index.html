@@ -8,6 +8,7 @@
 <body>
 <x-dc>
 <helmet>
+<script>(function(){try{if(document.querySelector('base'))return;var b=document.createElement('base');b.href=location.href.split('#')[0].split('?')[0].replace(/[^/]*$/,'');document.head.insertBefore(b,document.head.firstChild);}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Jost:wght@300;400;500;600&family=Sacramento&display=swap" rel="stylesheet">
@@ -268,10 +269,10 @@
       <div style="padding:clamp(48px,6vw,96px) clamp(24px,5vw,72px);display:flex;flex-direction:column;justify-content:center;">
         <div class="rv" style="font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:#C6A15B;margin-bottom:14px;">Made By Hand, Every Day</div>
         <h2 class="rv" style="font-size:clamp(30px,4vw,52px);color:#fff;">Signature Dining</h2>
-        <p class="rv" style="color:#B0A890;font-size:15.5px;margin-top:18px;max-width:460px;">A scratch kitchen from the first loaf to the last cannoli — a few of the things we're known for.</p>
-        <div class="rv" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:26px 32px;margin-top:34px;">
+        <p class="rv" style="color:#B0A890;font-size:15.5px;margin-top:18px;max-width:460px;">A scratch kitchen from the first loaf to the last cannoli, a few of the things we're known for.</p>
+        <div class="rv" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));column-gap:36px;margin-top:30px;">
           <sc-for list="{{ highlights }}" as="h" hint-placeholder-count="6">
-            <div><h3 style="font-size:21px;color:#fff;">{{ h.title }}</h3><p style="font-size:13px;color:#9a9075;margin-top:5px;">{{ h.desc }}</p></div>
+            <div style="padding:16px 0;border-top:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;gap:5px;"><h3 style="font-size:20px;line-height:1.25;color:#fff;">{{ h.title }}</h3><p style="font-size:13px;line-height:1.5;color:#9a9075;">{{ h.desc }}</p></div>
           </sc-for>
         </div>
       </div>
@@ -283,7 +284,7 @@
     <div class="rv" style="max-width:840px;margin:0 auto;text-align:center;border:1px solid rgba(198,161,91,.3);padding:clamp(38px,5vw,64px) clamp(24px,4vw,56px);background:#14110D;">
       <div style="font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:#B23A2E;margin-bottom:16px;">Always Something New</div>
       <h2 style="font-size:clamp(30px,4.6vw,58px);color:#fff;">Rotating Daily Specials</h2>
-      <p style="color:#C0B8A6;font-size:clamp(15px,1.7vw,18px);margin:22px auto 0;max-width:660px;font-weight:300;">Our chefs create fresh daily specials, so there's always something new to discover — seasonal ingredients, creative dishes, and a reason to come back again and again.</p>
+      <p style="color:#C0B8A6;font-size:clamp(15px,1.7vw,18px);margin:22px auto 0;max-width:660px;font-weight:300;">Our chefs create fresh daily specials, so there's always something new to discover: seasonal ingredients, creative dishes, and a reason to come back again and again.</p>
       <div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:32px;">
         <a href="/reservations" class="lift" style="padding:15px 30px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:#4E6A43;" style-hover="background:#5a7a4d;">Reserve a Table</a>
         <a href="https://www.instagram.com/via.sposito/?hl=en" target="_blank" rel="noopener" class="navln" style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#EDE6D6;align-self:center;">Follow for Specials →</a>
@@ -305,7 +306,7 @@
           <div style="position:relative;z-index:2;margin-top:auto;padding:clamp(28px,3.5vw,44px);">
             <div style="font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:#E8A99F;margin-bottom:12px;">Colts Neck Only · Full Bar</div>
             <h3 style="font-size:clamp(26px,3vw,38px);color:#fff;">Cocktails, Wine &amp; <span style="font-style:italic;color:#C6A15B;">Dry-Aged Steaks</span></h3>
-            <p style="color:#D6CDBA;font-size:14.5px;margin-top:14px;max-width:440px;">Craft cocktails, Italian-forward wine and USDA Prime dry-aged steaks — plus happy hour and Thursday Night Vibes with live music on the patio.</p>
+            <p style="color:#D6CDBA;font-size:14.5px;margin-top:14px;max-width:440px;">Craft cocktails, Italian-forward wine and USDA Prime dry-aged steaks, plus happy hour and Thursday Night Vibes with live music on the patio.</p>
             <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:24px;">
               <a href="https://tables.toasttab.com/restaurants/b9334974-750a-4875-a274-af3c2fb11c47/findTime" target="_blank" rel="noopener" class="lift" style="padding:14px 26px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:#4E6A43;" style-hover="background:#5a7a4d;">Reserve Colts Neck</a>
               <a href="/menus/colts-neck" class="navln" style="font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:#EDE6D6;align-self:center;">Bar &amp; Wine Menu →</a>
@@ -535,7 +536,7 @@
   <!-- ABOUT -->
   <section style="background:#14110D;padding:clamp(56px,7vw,110px) clamp(20px,5vw,64px);">
     <div style="max-width:1160px;margin:0 auto;display:grid;gap:clamp(30px,5vw,64px);align-items:center;" data-splitgrid>
-      <div class="rv zoomwrap" style="overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.5);"><img src="{{ cur.img }}" alt="Signature dishes at Via Sposito {{ cur.name }}" loading="lazy" style="width:100%;aspect-ratio:4/5;object-fit:cover;object-position:{{ cur.objPos }};"></div>
+      <div class="rv zoomwrap" style="overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.5);"><img src="{{ cur.aboutImg }}" alt="Signature dishes at Via Sposito {{ cur.name }}" loading="lazy" style="width:100%;aspect-ratio:4/5;object-fit:cover;object-position:{{ cur.aboutPos }};"></div>
       <div class="rv">
         <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px;"><span style="width:30px;height:1px;background:#C6A15B;"></span><span style="font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:#C6A15B;">About This Location</span></div>
         <h2 style="font-size:clamp(30px,4.4vw,52px);color:#fff;">Welcome to {{ cur.name }}</h2>
@@ -1341,7 +1342,7 @@ class Component extends DCLogic {
       hoursShort:'Mon–Thu 12–10 · Fri–Sat 12–11 · Sun 12–9',
       tagline:'Full bar, cocktails, happy hour and USDA Prime dry-aged steaks in an upscale Italian setting.',
       features:['Full bar & craft cocktails','Happy hour & Thursday Night Vibes','USDA Prime dry-aged steaks','Homemade mozzarella & fresh pasta','Coal-fired pizza & seafood','Private events & catering'],
-      note:'', img:'/assets/home/cn-card.jpg', objPos:'center',
+      note:'', img:'/assets/home/cn-card.jpg', objPos:'center', aboutImg:'/assets/home/cn-about.jpg', aboutPos:'center',
       hero:'/assets/home/cn-hero.jpg',
       seoTitle:'Via Sposito Colts Neck | Italian Restaurant, Full Bar & Dry-Aged Steaks',
       seoDesc:'Scratch-made Italian cuisine, cocktails, dry-aged steaks, fresh pasta, pizza & seafood in Colts Neck, NJ.' },
@@ -1433,7 +1434,18 @@ class Component extends DCLogic {
       if(this._io){ rv.forEach(el=>this._io.observe(el)); }
       else { rv.forEach(el=>el.classList.add('on')); }
       const v = root.querySelector('[data-hero-video]');
-      if(v){ v.muted=true; v.defaultMuted=true; v.playsInline=true; const p=v.play(); if(p&&p.catch) p.catch(()=>{}); }
+      if(v){
+        v.muted=true; v.defaultMuted=true; v.playsInline=true;
+        if(!v.dataset.trimBound){
+          v.dataset.trimBound='1';
+          var TRIM=3;
+          v.addEventListener('timeupdate', function(){
+            var d=v.duration;
+            if(isFinite(d) && d>TRIM && v.currentTime >= d-TRIM){ v.currentTime=0; var pp=v.play(); if(pp&&pp.catch) pp.catch(function(){}); }
+          });
+        }
+        const p=v.play(); if(p&&p.catch) p.catch(()=>{});
+      }
     }, 40);
     // failsafe: never leave reveal elements hidden if the observer misses them
     clearTimeout(this._rvfs);
@@ -1490,7 +1502,7 @@ class Component extends DCLogic {
     const r = this.state.route, loc = this.state.loc;
     const cur = loc ? this.LOC[loc] : null;
     const dd = (k)=> this.state.openDrop===k ? 'block':'none';
-    const flat = cur ? { name:cur.name, status:cur.status, byob:cur.byob, address:cur.address, short:cur.short, phone:cur.phone, phoneHref:cur.phoneHref, reserveUrl:cur.reserveUrl, orderUrl:cur.orderUrl, reviewUrl:cur.reviewUrl, mapUrl:cur.mapUrl, mapEmbed:'https://www.google.com/maps?q='+encodeURIComponent(cur.address)+'&output=embed', tagline:cur.tagline, note:cur.note, hasNote:!!cur.note, hero:cur.hero, img:cur.img, isCN:cur.slug==='colts-neck', reserveLabel:'Reserve '+cur.name, orderLabel:'Order '+cur.name, menuHref:'/menus/'+cur.slug, cateringHref:'/catering-private-events/'+cur.slug, contactHref:'/contact/'+cur.slug, locHref:'/locations/'+cur.slug, hoursRows:cur.hours.map(h=>({d:h[0],t:h[1]})), features:cur.features.map(f=>({t:f})), about:(this.ABOUT[cur.slug]||[]).map(p=>({p})), heroImg:React.createElement('img',{src:cur.hero,alt:'','aria-hidden':'true',loading:'eager',style:{position:'absolute',inset:0,width:'100%',height:'100%',objectFit:'cover',animation:'viaKen 20s ease-in-out infinite alternate'}}) } : { hero:'/assets/hero-poster.jpg', img:'/assets/hero-poster.jpg', heroImg:null };
+    const flat = cur ? { name:cur.name, status:cur.status, byob:cur.byob, address:cur.address, short:cur.short, phone:cur.phone, phoneHref:cur.phoneHref, reserveUrl:cur.reserveUrl, orderUrl:cur.orderUrl, reviewUrl:cur.reviewUrl, mapUrl:cur.mapUrl, mapEmbed:'https://www.google.com/maps?q='+encodeURIComponent(cur.address)+'&output=embed', tagline:cur.tagline, note:cur.note, hasNote:!!cur.note, hero:cur.hero, img:cur.img, aboutImg:cur.aboutImg||cur.img, aboutPos:cur.aboutPos||cur.objPos||'center', isCN:cur.slug==='colts-neck', reserveLabel:'Reserve '+cur.name, orderLabel:'Order '+cur.name, menuHref:'/menus/'+cur.slug, cateringHref:'/catering-private-events/'+cur.slug, contactHref:'/contact/'+cur.slug, locHref:'/locations/'+cur.slug, hoursRows:cur.hours.map(h=>({d:h[0],t:h[1]})), features:cur.features.map(f=>({t:f})), about:(this.ABOUT[cur.slug]||[]).map(p=>({p})), heroImg:React.createElement('img',{src:cur.hero,alt:'','aria-hidden':'true',loading:'eager',style:{position:'absolute',inset:0,width:'100%',height:'100%',objectFit:'cover',animation:'viaKen 20s ease-in-out infinite alternate'}}) } : { hero:'/assets/hero-poster.jpg', img:'/assets/hero-poster.jpg', heroImg:null };
     const hub = this.order.map((s,i)=>this.card(s,i));
     const mkind = loc ? this.menuKind(loc) : 'dining';
     const cat = this.buildCatering();
@@ -1542,12 +1554,12 @@ class Component extends DCLogic {
       marquee:['Homemade Mozzarella','Coal-Fired Pizza','House-Made Pasta','Dry-Aged Steaks','Fresh Fish','Antipasto','Homemade Bread','Cannoli & Tiramisu'],
       highlights:[
         {no:'i',title:'Homemade Mozzarella',desc:'Pulled fresh by hand every morning.'},
-        {no:'ii',title:'Unique, House-Made Pasta Dishes',desc:'Creative pastas made in-house and cooked to order.'},
+        {no:'ii',title:'House-Made Pasta Dishes',desc:'Creative pastas made in-house, cooked to order.'},
         {no:'iii',title:'Coal-Fired Pizza',desc:'Blistered in blazing coal ovens.'},
         {no:'iv',title:'Dry-Aged Steaks',desc:'USDA Prime, 30–45 days (Colts Neck).'},
         {no:'v',title:'Fresh Fish',desc:'Wild-caught and simply prepared.'},
         {no:'vi',title:'Antipasto',desc:'Imported meats, cheeses & marinated veg.'},
-        {no:'vii',title:'Homemade Desserts',desc:'Cannoli, tiramisu, tartufo & more.'},
+        {no:'vii',title:'Homemade Desserts',desc:'Cannoli, Tiramisu, Cheesecake & more.'},
       ],
       eventCards:[
         {img:'/assets/home/imgi_73_6P2A1396-2-Large.jpg',alt:'Evening wine and dining',tag:'Every Thursday · Colts Neck',title:'Thursday Night Vibes',desc:'Half-priced drinks, live music & the patio, 6–10pm.'},
