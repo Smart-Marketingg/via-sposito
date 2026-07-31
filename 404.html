@@ -1012,7 +1012,6 @@
           <a href="{{ cur.menuHref }}" class="lift" style="padding:13px 22px;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:#4E6A43;font-weight:500;" style-hover="background:#5a7a4d;">View Party Packages</a>
           <a href="{{ cur.phoneHref }}" class="lift" style="padding:13px 22px;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#D6CDBA;border:1px solid rgba(255,255,255,.25);" style-hover="border-color:#C6A15B !important;color:#fff !important;">Call to Plan</a>
         </div>
-        <div class="zoomwrap" style="margin-top:24px;overflow:hidden;"><img src="/assets/catering/imgi_32_6P2A9316.jpg" alt="A shared spread of catered Italian dishes from Via Sposito {{ cur.name }}" loading="lazy" style="width:100%;aspect-ratio:16/10;object-fit:cover;"></div>
       </div>
 
       <div class="rv" style="background:#17130E;border:1px solid rgba(198,161,91,.2);padding:clamp(26px,4vw,42px);">
@@ -1049,6 +1048,58 @@
       </div>
     </div>
   </section>
+
+  <!-- GALLERY -->
+  <section style="background:#0E0C09;padding:clamp(56px,7vw,110px) clamp(20px,5vw,64px);">
+    <div style="max-width:1240px;margin:0 auto;">
+      <div class="rv" style="text-align:center;margin-bottom:clamp(30px,4vw,48px);">
+        <div style="font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:#C6A15B;margin-bottom:12px;">Gallery</div>
+        <h2 style="font-size:clamp(30px,4.4vw,54px);color:#fff;">Celebrations at {{ cur.name }}</h2>
+        <p style="color:#9a9075;font-size:15px;max-width:540px;margin:16px auto 0;">A look at recent showers, birthdays, rehearsal dinners and private parties hosted in our {{ cur.name }} dining room.</p>
+      </div>
+      <sc-if value="{{ hasGallery }}">
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;">
+          <sc-for list="{{ gallery }}" as="g" hint-placeholder-count="9">
+            <button onClick="{{ g.open }}" class="zoomwrap lift" style="position:relative;display:block;padding:0;border:none;cursor:pointer;overflow:hidden;background:#17130E;aspect-ratio:4/5;">
+              <sc-if value="{{ g.isVideo }}">
+                <video src="{{ g.src }}" muted autoplay loop playsinline preload="metadata" aria-label="{{ g.alt }}" style="width:100%;height:100%;object-fit:cover;"></video>
+              </sc-if>
+              <sc-if value="{{ g.isImg }}">
+                <img src="{{ g.src }}" alt="{{ g.alt }}" loading="lazy" style="width:100%;height:100%;object-fit:cover;">
+              </sc-if>
+            </button>
+          </sc-for>
+        </div>
+      </sc-if>
+      <sc-if value="{{ noGallery }}">
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;">
+          <sc-for list="{{ galleryPlaceholders }}" as="p" hint-placeholder-count="6">
+            <div style="aspect-ratio:4/5;background:#17130E;border:1px dashed rgba(198,161,91,.3);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:20px;">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#C6A15B" stroke-width="1.2" opacity=".7"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="M21 16l-5-5-4.5 4.5L9 13l-6 6"/></svg>
+              <div style="font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:#7f7660;">Photo Coming Soon</div>
+            </div>
+          </sc-for>
+        </div>
+        <p style="text-align:center;color:#7f7660;font-size:13.5px;margin-top:22px;font-style:italic;">Event photos from our {{ cur.name }} dining room are on the way.</p>
+      </sc-if>
+    </div>
+  </section>
+
+  <!-- LIGHTBOX -->
+  <sc-if value="{{ lightboxOpen }}">
+    <div onClick="{{ closeLightbox }}" style="position:fixed;inset:0;z-index:250;background:rgba(8,7,5,.94);display:flex;align-items:center;justify-content:center;padding:clamp(16px,4vw,48px);animation:viaFade .25s both;">
+      <button aria-label="Close gallery" onClick="{{ closeLightbox }}" style="position:absolute;top:18px;right:20px;background:none;border:none;color:#EDE6D6;font-size:34px;line-height:1;cursor:pointer;">×</button>
+      <button aria-label="Previous photo" onClick="{{ prevLightbox }}" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:#EDE6D6;font-size:20px;cursor:pointer;">‹</button>
+      <button aria-label="Next photo" onClick="{{ nextLightbox }}" style="position:absolute;right:14px;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:#EDE6D6;font-size:20px;cursor:pointer;">›</button>
+      <sc-if value="{{ lightboxItem.isVideo }}">
+        <video src="{{ lightboxItem.src }}" muted autoplay loop playsinline controls style="max-width:100%;max-height:84vh;object-fit:contain;"></video>
+      </sc-if>
+      <sc-if value="{{ lightboxItem.isImg }}">
+        <img src="{{ lightboxItem.src }}" alt="{{ lightboxItem.alt }}" style="max-width:100%;max-height:84vh;object-fit:contain;box-shadow:0 30px 70px rgba(0,0,0,.6);">
+      </sc-if>
+      <div style="position:absolute;bottom:18px;left:0;right:0;text-align:center;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:#9a9075;">{{ lightboxItem.pos }}</div>
+    </div>
+  </sc-if>
 </div>
 </sc-if>
 
@@ -1329,7 +1380,7 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;100%&quot;,&quot;height&quot;:760},&quot;popupEnabled&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Popup&quot;},&quot;popupDelay&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:2,&quot;min&quot;:0,&quot;max&quot;:10,&quot;step&quot;:1,&quot;unit&quot;:&quot;s&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Popup&quot;}}">
 class Component extends DCLogic {
-  state = { route:'home', loc:null, scrolled:false, mobileOpen:false, openDrop:null, mobileAcc:null, popupOpen:false, menuTab:{}, menuKind:{}, submitted:{} };
+  state = { route:'home', loc:null, scrolled:false, mobileOpen:false, openDrop:null, mobileAcc:null, popupOpen:false, menuTab:{}, menuKind:{}, submitted:{}, lightbox:null };
 
   LOC = {
     'colts-neck':{ slug:'colts-neck', name:'Colts Neck', status:'Full Bar', byob:false,
@@ -1376,6 +1427,37 @@ class Component extends DCLogic {
       seoDesc:'BYOB Italian dining in Red Bank, NJ, scratch pastas, coal-fired pizza, homemade mozzarella, catering, private events & takeout.' },
   };
   order = ['colts-neck','old-bridge','red-bank'];
+  GAL = {
+    'colts-neck':[
+      ['/assets/private-events/cn-01.jpg','Private party room set for a celebration at Via Sposito Colts Neck'],
+      ['/assets/private-events/cn-02.jpg','Elegant black and gold place settings in the Colts Neck private room'],
+      ['/assets/private-events/cn-03.jpg','Balloon arch backdrop for a milestone birthday at Colts Neck'],
+      ['/assets/private-events/cn-04.jpg','Baby shower gift and favor display at Via Sposito Colts Neck'],
+      ['/assets/private-events/cn-05.jpg','Holiday-decorated private dining room at Colts Neck'],
+      ['/assets/private-events/cn-06.jpg','Long banquet table with floral centerpieces in the private room'],
+      ['/assets/private-events/cn-07.jpg','Feathered centerpieces and charger plates set for a party'],
+      ['/assets/private-events/cn-08.jpg','Sage green table runner and place settings for a shower'],
+      ['/assets/private-events/cn-09.jpg','Private event room with uplighting and Venetian mural'],
+      ['/assets/private-events/cn-10.jpg','Welcome sign and dessert display for a baby shower'],
+      ['/assets/private-events/cn-11.jpg','Round table set with florals and photo favors'],
+      ['/assets/private-events/cn-12.jpg','Guest favors wrapped at each place setting'],
+      ['/assets/private-events/cn-13.jpg','Full private room set with white linens and red accents'],
+      ['/assets/private-events/cn-14.jpg','Pink and gold balloon display for a christening celebration'],
+      ['/assets/private-events/cn-15.jpg','Pastel place settings with decorated cookies for a party'],
+    ],
+    'red-bank':[
+      ['/assets/private-events/rb-01.jpg','Long communal table set for a private party at Via Sposito Red Bank'],
+      ['/assets/private-events/rb-02.jpg','Rustic dining room with pizza peel wall at Red Bank'],
+      ['/assets/private-events/rb-03.jpg','Banquet seating along the brick wall in the Red Bank dining room'],
+      ['/assets/private-events/rb-04.jpg','Communal table set beside the Broad Street windows'],
+      ['/assets/private-events/rb-05.jpg','Celebration table with floral centerpieces and favors'],
+      ['/assets/private-events/rb-06.jpg','Dessert table with balloon garland at Via Sposito Red Bank'],
+      ['/assets/private-events/rb-07.jpg','Party table set with yellow florals and guest favors'],
+      ['/assets/private-events/rb-08.jpg','Farmhouse tables arranged for a group celebration'],
+      ['/assets/private-events/rb-09.jpg','Private dining setup along the banquette at Red Bank'],
+    ],
+    'old-bridge':[],
+  };
   ABOUT = {
     'colts-neck':[
       'Set along Route 34, Via Sposito Colts Neck is our full-service flagship, where an upscale Italian dining room meets a lively bar pouring craft cocktails, Italian-forward wine and spirits. It\u2019s the kind of place that works just as well for a family Sunday dinner as it does for date night or a celebration.',
@@ -1585,6 +1667,15 @@ class Component extends DCLogic {
         {t:'Off-Site Catering',d:'Half & full trays of antipasti, salads, pastas, chicken, veal, seafood, sides and desserts, delivered for any occasion.'},
         {t:'Party Packages',d:'All-inclusive per-person packages with multiple courses, sides and optional bar or dessert enhancements.'},
       ],
+      gallery:(loc?(this.GAL[loc]||[]):[]).map((g,idx)=>({src:g[0], alt:g[1], isVideo:/\.(mp4|webm|mov)$/i.test(g[0]), isImg:!/\.(mp4|webm|mov)$/i.test(g[0]), open:()=>this.setState({lightbox:idx})})),
+      hasGallery:!!(loc && (this.GAL[loc]||[]).length),
+      noGallery:!!(loc && !(this.GAL[loc]||[]).length),
+      galleryPlaceholders:[{n:'1'},{n:'2'},{n:'3'},{n:'4'},{n:'5'},{n:'6'}],
+      lightboxOpen:this.state.lightbox!=null,
+      lightboxItem:(()=>{ const a=loc?(this.GAL[loc]||[]):[]; const i=this.state.lightbox; if(i==null||!a[i])return {}; const v=/\.(mp4|webm|mov)$/i.test(a[i][0]); return {src:a[i][0], alt:a[i][1], isVideo:v, isImg:!v, pos:(i+1)+' / '+a.length}; })(),
+      closeLightbox:()=>this.setState({lightbox:null}),
+      prevLightbox:(e)=>{ e.stopPropagation(); const a=loc?(this.GAL[loc]||[]):[]; this.setState(s=>({lightbox:(s.lightbox-1+a.length)%a.length})); },
+      nextLightbox:(e)=>{ e.stopPropagation(); const a=loc?(this.GAL[loc]||[]):[]; this.setState(s=>({lightbox:(s.lightbox+1)%a.length})); },
       cateringHighlights:[{t:'Custom scratch-made Italian menus built around you'},{t:'On-site private dining & off-site catering'},{t:'Antipasto, fresh pasta, coal-fired pizza & carved entr\u00e9es'},{t:'Homemade breads, mozzarella & desserts'},{t:'A dedicated events coordinator from start to finish'}],
       menuPreview:this.order.map(s=>{ const l=this.LOC[s]; return { name:l.name, status:l.status, href:'/menus/'+s, list: s==='colts-neck' ? 'Lunch · Dinner · Dessert · Happy Hour · Wine & Cocktails' : 'Lunch · Dinner · Dessert' };}),
       reviewCards:this.order.map(s=>({name:this.LOC[s].name, url:this.LOC[s].reviewUrl})),
