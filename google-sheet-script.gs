@@ -13,7 +13,7 @@
 /* ============================ SETTINGS ============================ */
 
 // Where lead notifications are sent.
-var NOTIFY_EMAIL = 'joey@smartmarketingg.com';
+var NOTIFY_EMAIL = 'viasposito@gmail.com';
 
 // Optional: send a copy to the location's own inbox. Leave '' to skip.
 var LOCATION_EMAILS = {

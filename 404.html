@@ -28,6 +28,17 @@
   p{margin:0;line-height:1.75;text-wrap:pretty;}
   img{display:block;max-width:100%;}
   input,select,textarea{font-family:'Jost';}
+  input[type=date],input[type=time]{color-scheme:dark;}
+  input[type=date]::-webkit-calendar-picker-indicator,
+  input[type=time]::-webkit-calendar-picker-indicator{filter:invert(1) brightness(2);opacity:.85;cursor:pointer;}
+  input[type=date]::-webkit-calendar-picker-indicator:hover,
+  input[type=time]::-webkit-calendar-picker-indicator:hover{opacity:1;}
+  input[type=date]::-webkit-datetime-edit,input[type=time]::-webkit-datetime-edit,
+  input[type=date]::-webkit-datetime-edit-fields-wrapper,input[type=time]::-webkit-datetime-edit-fields-wrapper,
+  input[type=date]::-webkit-datetime-edit-text,input[type=time]::-webkit-datetime-edit-text,
+  input[type=date]::-webkit-datetime-edit-month-field,input[type=date]::-webkit-datetime-edit-day-field,
+  input[type=date]::-webkit-datetime-edit-year-field,input[type=time]::-webkit-datetime-edit-hour-field,
+  input[type=time]::-webkit-datetime-edit-minute-field,input[type=time]::-webkit-datetime-edit-ampm-field{color:#EDE6D6;}
   ::selection{background:#6E8B5E;color:#fff;}
   @keyframes viaFade{from{opacity:0;}to{opacity:1;}}
   @keyframes viaPop{from{opacity:0;transform:translateY(30px) scale(.97);}to{opacity:1;transform:translateY(0) scale(1);}}

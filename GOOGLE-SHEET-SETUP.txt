@@ -2,7 +2,7 @@ VIA SPOSITO — FORM SUBMISSIONS INTO A GOOGLE SHEET
 ==================================================
 Goal: every form on the website (Contact and Private Events / Catering, for all
 three locations) drops into ONE Google Spreadsheet, with each form type on its
-own tab, AND emails joey@smartmarketingg.com with a PDF copy attached.
+own tab, AND emails viasposito@gmail.com with a PDF copy attached.
 No "activation" email to click on the first submission.
 
 How this works in plain terms:
@@ -60,7 +60,7 @@ STEP 3 — PASTE THE SCRIPT
 
 Optional: to also copy each location's own inbox, fill in the LOCATION_EMAILS
 values near the top of the script. Leave them as '' to send only to
-joey@smartmarketingg.com.
+viasposito@gmail.com.
 
 ======================================================================
 STEP 4 — AUTHORIZE IT (one time)
@@ -79,7 +79,7 @@ The script needs permission to edit your sheet and to send email as you.
    (testInsert only writes to the sheet; it does not send an email.)
 
 Optional: to confirm email + PDF delivery, choose "testEmail" in the function
-dropdown and click Run. Check joey@smartmarketingg.com for the test message.
+dropdown and click Run. Check viasposito@gmail.com for the test message.
 
 ======================================================================
 STEP 5 — DEPLOY AS A WEB APP
@@ -121,7 +121,7 @@ STEP 7 — TEST END TO END
 2. Submit a form, e.g. /catering-private-events/colts-neck with test data.
 3. Check the spreadsheet: a new row appears in "All Submissions" and in
    "Private Events" within a few seconds.
-4. Check joey@smartmarketingg.com: an email arrives titled
+4. Check viasposito@gmail.com: an email arrives titled
    "Via Sposito - Colts Neck Private Event Inquiry" with a PDF attached.
    No activation link — it simply arrives.
 
