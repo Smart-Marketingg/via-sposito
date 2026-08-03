@@ -1947,15 +1947,22 @@ class Component extends DCLogic {
         {img:'/assets/home/imgi_66_6P2A1979-Large.jpg',alt:'Cocktails and dessert at the bar',tag:'Bar & Cocktails',title:'Live Music Nights',desc:'Craft cocktails and live music at the full bar.'},
         {img:'/assets/catering/imgi_49_6P2A8842.jpg',alt:'Seasonal Italian specials',tag:'Seasonal',title:'Chef\u2019s Specials',desc:'Ever-changing specials that keep it exciting.'},
       ],
-      liveMusic:[
-        {name:'Patsy Palmer',date:'Thu, Jul 16'},
-        {name:'John Buccheri',date:'Thu, Jul 23'},
-        {name:'Patsy Palmer',date:'Thu, Jul 30'},
-        {name:'Victoria Taylor',date:'Thu, Aug 6'},
-        {name:'John Buccheri',date:'Thu, Aug 13'},
-        {name:'Patsy Palmer',date:'Thu, Aug 20'},
-        {name:'John Buccheri',date:'Thu, Aug 27'},
-      ],
+      liveMusic:(function(){
+        var all=[
+          {name:'Patsy Palmer',date:'Thu, Jul 16',iso:'2026-07-16'},
+          {name:'John Buccheri',date:'Thu, Jul 23',iso:'2026-07-23'},
+          {name:'Patsy Palmer',date:'Thu, Jul 30',iso:'2026-07-30'},
+          {name:'Victoria Taylor',date:'Thu, Aug 6',iso:'2026-08-06'},
+          {name:'John Buccheri',date:'Thu, Aug 13',iso:'2026-08-13'},
+          {name:'Patsy Palmer',date:'Thu, Aug 20',iso:'2026-08-20'},
+          {name:'John Buccheri',date:'Thu, Aug 27',iso:'2026-08-27'},
+        ];
+        var now=new Date(); var today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+        return all.filter(function(e){
+          var p=e.iso.split('-');
+          return new Date(+p[0], +p[1]-1, +p[2]) >= today;
+        }).map(function(e){ return {name:e.name, date:e.date}; });
+      })(),
       comingSoon:[
         {name:'Old Bridge',status:'BYOB',img:this.LOC['old-bridge'].img,objPos:this.LOC['old-bridge'].objPos,cateringHref:'/catering-private-events/old-bridge',contactHref:'/contact/old-bridge'},
         {name:'Red Bank',status:'BYOB',img:this.LOC['red-bank'].img,objPos:this.LOC['red-bank'].objPos,cateringHref:'/catering-private-events/red-bank',contactHref:'/contact/red-bank'},
