@@ -9,6 +9,10 @@
 <x-dc>
 <helmet>
 <script>(function(){try{if(document.querySelector('base'))return;var b=document.createElement('base');b.href=location.href.split('#')[0].split('?')[0].replace(/[^/]*$/,'');document.head.insertBefore(b,document.head.firstChild);}catch(e){}})();</script>
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon-180.png">
+<meta name="theme-color" content="#14110D">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Jost:wght@300;400;500;600&family=Sacramento&display=swap" rel="stylesheet">
@@ -24,6 +28,17 @@
   p{margin:0;line-height:1.75;text-wrap:pretty;}
   img{display:block;max-width:100%;}
   input,select,textarea{font-family:'Jost';}
+  input[type=date],input[type=time]{color-scheme:dark;}
+  input[type=date]::-webkit-calendar-picker-indicator,
+  input[type=time]::-webkit-calendar-picker-indicator{filter:invert(1) brightness(2);opacity:.85;cursor:pointer;}
+  input[type=date]::-webkit-calendar-picker-indicator:hover,
+  input[type=time]::-webkit-calendar-picker-indicator:hover{opacity:1;}
+  input[type=date]::-webkit-datetime-edit,input[type=time]::-webkit-datetime-edit,
+  input[type=date]::-webkit-datetime-edit-fields-wrapper,input[type=time]::-webkit-datetime-edit-fields-wrapper,
+  input[type=date]::-webkit-datetime-edit-text,input[type=time]::-webkit-datetime-edit-text,
+  input[type=date]::-webkit-datetime-edit-month-field,input[type=date]::-webkit-datetime-edit-day-field,
+  input[type=date]::-webkit-datetime-edit-year-field,input[type=time]::-webkit-datetime-edit-hour-field,
+  input[type=time]::-webkit-datetime-edit-minute-field,input[type=time]::-webkit-datetime-edit-ampm-field{color:#EDE6D6;}
   ::selection{background:#6E8B5E;color:#fff;}
   @keyframes viaFade{from{opacity:0;}to{opacity:1;}}
   @keyframes viaPop{from{opacity:0;transform:translateY(30px) scale(.97);}to{opacity:1;transform:translateY(0) scale(1);}}
@@ -100,6 +115,7 @@
     </div>
     <a href="/events" class="navln" style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#EDE6D6;font-weight:400;">Events</a>
     <a href="/gift-cards-awards" class="navln" style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#EDE6D6;font-weight:400;">Gift Cards</a>
+    <a href="/join-team" class="navln" style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#EDE6D6;font-weight:400;">Careers</a>
     <div style="position:relative;display:flex;align-items:center;" onMouseEnter="{{ openContact }}" onMouseLeave="{{ closeDrop }}">
       <a href="/contact" class="navln" style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#EDE6D6;font-weight:400;">Contact</a>
       <div style="position:absolute;top:100%;left:50%;transform:translateX(-50%);min-width:200px;padding-top:15px;background:#1C1813;border:1px solid rgba(198,161,91,.28);padding:8px;box-shadow:0 24px 50px rgba(0,0,0,.55);display:{{ ddContact }};">
@@ -142,7 +158,8 @@
       </div>
     </sc-for>
     <a href="/events" onClick="{{ closeMobile }}" style="display:block;padding:15px 24px;color:#EDE6D6;font-size:14px;letter-spacing:.14em;text-transform:uppercase;border-top:1px solid rgba(255,255,255,.06);">Events</a>
-    <a href="/gift-cards-awards" onClick="{{ closeMobile }}" style="display:block;padding:15px 24px;color:#EDE6D6;font-size:14px;letter-spacing:.14em;text-transform:uppercase;border-top:1px solid rgba(255,255,255,.06);">Gift Cards &amp; Awards</a>
+    <a href="/gift-cards-awards" onClick="{{ closeMobile }}" style="display:block;padding:15px 24px;color:#EDE6D6;font-size:14px;letter-spacing:.14em;text-transform:uppercase;border-top:1px solid rgba(255,255,255,.06);">Gift Cards &amp; Rewards</a>
+    <a href="/join-team" onClick="{{ closeMobile }}" style="display:block;padding:15px 24px;color:#EDE6D6;font-size:14px;letter-spacing:.14em;text-transform:uppercase;border-top:1px solid rgba(255,255,255,.06);">Join Our Team</a>
   </div>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:16px 20px;border-top:1px solid rgba(255,255,255,.08);">
     <a href="/reservations" onClick="{{ closeMobile }}" style="text-align:center;padding:13px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#14110D;background:#C6A15B;font-weight:500;">Reserve</a>
@@ -1012,7 +1029,6 @@
           <a href="{{ cur.menuHref }}" class="lift" style="padding:13px 22px;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:#4E6A43;font-weight:500;" style-hover="background:#5a7a4d;">View Party Packages</a>
           <a href="{{ cur.phoneHref }}" class="lift" style="padding:13px 22px;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#D6CDBA;border:1px solid rgba(255,255,255,.25);" style-hover="border-color:#C6A15B !important;color:#fff !important;">Call to Plan</a>
         </div>
-        <div class="zoomwrap" style="margin-top:24px;overflow:hidden;"><img src="/assets/catering/imgi_32_6P2A9316.jpg" alt="A shared spread of catered Italian dishes from Via Sposito {{ cur.name }}" loading="lazy" style="width:100%;aspect-ratio:16/10;object-fit:cover;"></div>
       </div>
 
       <div class="rv" style="background:#17130E;border:1px solid rgba(198,161,91,.2);padding:clamp(26px,4vw,42px);">
@@ -1021,24 +1037,25 @@
           <p style="font-size:13px;color:#9a9075;margin-bottom:24px;">Tell us about your event and our {{ cur.name }} team will follow up shortly.</p>
           <form onSubmit="{{ submitCatering }}" style="display:grid;gap:18px;">
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
-              <div><label for="cat-name" style="display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8f8674;margin-bottom:8px;">Name</label><input id="cat-name" required style="width:100%;padding:11px 2px;background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,.2);color:#EDE6D6;font-size:14px;" style-focus="border-bottom-color:#C6A15B;outline:none;"></div>
-              <div><label for="cat-phone" style="display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8f8674;margin-bottom:8px;">Phone</label><input id="cat-phone" type="tel" required style="width:100%;padding:11px 2px;background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,.2);color:#EDE6D6;font-size:14px;" style-focus="border-bottom-color:#C6A15B;outline:none;"></div>
+              <div><label for="cat-name" style="display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8f8674;margin-bottom:8px;">Name <span aria-hidden="true" style="color:#B23A2E">*</span></label><input id="cat-name" name="Name" required="required" style="width:100%;padding:11px 2px;background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,.2);color:#EDE6D6;font-size:14px;" style-focus="border-bottom-color:#C6A15B;outline:none;"></div>
+              <div><label for="cat-phone" style="display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8f8674;margin-bottom:8px;">Phone <span aria-hidden="true" style="color:#B23A2E">*</span></label><input id="cat-phone" name="Phone" type="tel" required="required" style="width:100%;padding:11px 2px;background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,.2);color:#EDE6D6;font-size:14px;" style-focus="border-bottom-color:#C6A15B;outline:none;"></div>
             </div>
-            <div><label for="cat-email" style="display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8f8674;margin-bottom:8px;">Email</label><input id="cat-email" type="email" required style="width:100%;padding:11px 2px;background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,.2);color:#EDE6D6;font-size:14px;" style-focus="border-bottom-color:#C6A15B;outline:none;"></div>
+            <div><label for="cat-email" style="display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8f8674;margin-bottom:8px;">Email <span aria-hidden="true" style="color:#B23A2E">*</span></label><input id="cat-email" name="Email" type="email" required="required" style="width:100%;padding:11px 2px;background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,.2);color:#EDE6D6;font-size:14px;" style-focus="border-bottom-color:#C6A15B;outline:none;"></div>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
-              <div><label for="cat-date" style="display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8f8674;margin-bottom:8px;">Event Date</label><input id="cat-date" type="date" style="width:100%;padding:11px 2px;background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,.2);color:#EDE6D6;font-size:14px;" style-focus="border-bottom-color:#C6A15B;outline:none;"></div>
-              <div><label for="cat-time" style="display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8f8674;margin-bottom:8px;">Event Time</label><input id="cat-time" type="time" style="width:100%;padding:11px 2px;background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,.2);color:#EDE6D6;font-size:14px;" style-focus="border-bottom-color:#C6A15B;outline:none;"></div>
-            </div>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
-              <div><label for="cat-type" style="display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8f8674;margin-bottom:8px;">Event Type</label><select id="cat-type" style="width:100%;padding:11px 2px;background:#17130E;border:none;border-bottom:1px solid rgba(255,255,255,.2);color:#EDE6D6;font-size:14px;"><option>Birthday</option><option>Anniversary</option><option>Corporate / Business</option><option>Rehearsal Dinner</option><option>Shower</option><option>Holiday Party</option><option>Other</option></select></div>
-              <div><label for="cat-guests" style="display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8f8674;margin-bottom:8px;">Guests</label><input id="cat-guests" type="number" min="1" style="width:100%;padding:11px 2px;background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,.2);color:#EDE6D6;font-size:14px;" style-focus="border-bottom-color:#C6A15B;outline:none;"></div>
+              <div><label for="cat-date" style="display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8f8674;margin-bottom:8px;">Event Date <span aria-hidden="true" style="color:#B23A2E">*</span></label><input id="cat-date" name="Event Date" type="date" required="required" style="width:100%;padding:11px 2px;background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,.2);color:#EDE6D6;font-size:14px;" style-focus="border-bottom-color:#C6A15B;outline:none;"></div>
+              <div><label for="cat-time" style="display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8f8674;margin-bottom:8px;">Event Time</label><input id="cat-time" name="Event Time" type="time" style="width:100%;padding:11px 2px;background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,.2);color:#EDE6D6;font-size:14px;" style-focus="border-bottom-color:#C6A15B;outline:none;"></div>
             </div>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
-              <div><label for="cat-loc" style="display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8f8674;margin-bottom:8px;">Preferred Location</label><input id="cat-loc" value="{{ cur.name }}" style="width:100%;padding:11px 2px;background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,.2);color:#EDE6D6;font-size:14px;" style-focus="border-bottom-color:#C6A15B;outline:none;"></div>
-              <div><label for="cat-service" style="display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8f8674;margin-bottom:8px;">Service</label><select id="cat-service" style="width:100%;padding:11px 2px;background:#17130E;border:none;border-bottom:1px solid rgba(255,255,255,.2);color:#EDE6D6;font-size:14px;"><option>Catering</option><option>Private Event</option><option>Both</option></select></div>
+              <div><label for="cat-type" style="display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8f8674;margin-bottom:8px;">Event Type <span aria-hidden="true" style="color:#B23A2E">*</span></label><select id="cat-type" name="Event Type" required="required" style="width:100%;padding:11px 2px;background:#17130E;border:none;border-bottom:1px solid rgba(255,255,255,.2);color:#EDE6D6;font-size:14px;"><option>Birthday</option><option>Anniversary</option><option>Corporate / Business</option><option>Rehearsal Dinner</option><option>Shower</option><option>Holiday Party</option><option>Other</option></select></div>
+              <div><label for="cat-guests" style="display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8f8674;margin-bottom:8px;">Guests <span aria-hidden="true" style="color:#B23A2E">*</span></label><input id="cat-guests" name="Guests" type="number" min="1" required="required" style="width:100%;padding:11px 2px;background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,.2);color:#EDE6D6;font-size:14px;" style-focus="border-bottom-color:#C6A15B;outline:none;"></div>
             </div>
-            <div><label for="cat-msg" style="display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8f8674;margin-bottom:8px;">Details</label><textarea id="cat-msg" rows="3" style="width:100%;padding:11px 2px;background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,.2);color:#EDE6D6;font-size:14px;resize:vertical;" style-focus="border-bottom-color:#C6A15B;outline:none;"></textarea></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+              <div><label for="cat-loc" style="display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8f8674;margin-bottom:8px;">Preferred Location</label><input id="cat-loc" name="Preferred Location" value="{{ cur.name }}" style="width:100%;padding:11px 2px;background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,.2);color:#EDE6D6;font-size:14px;" style-focus="border-bottom-color:#C6A15B;outline:none;"></div>
+              <div><label for="cat-service" style="display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8f8674;margin-bottom:8px;">Service <span aria-hidden="true" style="color:#B23A2E">*</span></label><select id="cat-service" name="Service" required="required" style="width:100%;padding:11px 2px;background:#17130E;border:none;border-bottom:1px solid rgba(255,255,255,.2);color:#EDE6D6;font-size:14px;"><option>Catering</option><option>Private Event</option><option>Both</option></select></div>
+            </div>
+            <div><label for="cat-msg" style="display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8f8674;margin-bottom:8px;">Details</label><textarea id="cat-msg" name="Details" rows="3" style="width:100%;padding:11px 2px;background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,.2);color:#EDE6D6;font-size:14px;resize:vertical;" style-focus="border-bottom-color:#C6A15B;outline:none;"></textarea></div>
             <button type="submit" class="lift" style="padding:16px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:#4E6A43;border:none;font-weight:500;font-family:'Jost';cursor:pointer;" style-hover="background:#5a7a4d;">Submit Request</button>
+            <div style="font-size:11px;color:#8f8674;letter-spacing:.04em;"><span style="color:#B23A2E">*</span> Required field</div>
           </form>
         </div>
         <div style="display:{{ cateringThanksDisplay }};text-align:center;padding:30px 10px;">
@@ -1049,6 +1066,73 @@
       </div>
     </div>
   </section>
+
+  <!-- GALLERY -->
+  <sc-if value="{{ showGallerySection }}">
+  <section style="background:#0E0C09;padding:clamp(56px,7vw,110px) clamp(20px,5vw,64px);">
+    <div style="max-width:1240px;margin:0 auto;">
+      <div class="rv" style="text-align:center;margin-bottom:clamp(30px,4vw,48px);">
+        <div style="font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:#C6A15B;margin-bottom:12px;">Gallery</div>
+        <h2 style="font-size:clamp(30px,4.4vw,54px);color:#fff;">Celebrations at {{ cur.name }}</h2>
+        <p style="color:#9a9075;font-size:15px;max-width:540px;margin:16px auto 0;">A look at recent showers, birthdays, rehearsal dinners and private parties hosted in our {{ cur.name }} dining room.</p>
+      </div>
+      <sc-if value="{{ hasGallery }}">
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;">
+          <sc-for list="{{ gallery }}" as="g" hint-placeholder-count="9">
+            <button onClick="{{ g.open }}" class="zoomwrap lift" style="position:relative;display:block;padding:0;border:none;cursor:pointer;overflow:hidden;background:#17130E;aspect-ratio:4/5;">
+              <sc-if value="{{ g.isVideo }}">
+                <sc-if value="{{ g.src }}">
+                  <video data-gal-media data-gal-src="{{ g.src }}" muted loop playsinline preload="metadata" aria-label="{{ g.alt }}" style="width:100%;height:100%;object-fit:cover;"></video>
+                </sc-if>
+                <span aria-hidden="true" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;">
+                  <span style="width:54px;height:54px;border-radius:50%;background:rgba(20,17,13,.55);border:1px solid rgba(255,255,255,.7);display:flex;align-items:center;justify-content:center;backdrop-filter:blur(2px);">
+                    <span style="width:0;height:0;border-left:15px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px;"></span>
+                  </span>
+                </span>
+              </sc-if>
+              <sc-if value="{{ g.isImg }}">
+                <sc-if value="{{ g.src }}">
+                  <img data-gal-media data-gal-src="{{ g.src }}" alt="{{ g.alt }}" loading="lazy" style="width:100%;height:100%;object-fit:cover;">
+                </sc-if>
+              </sc-if>
+            </button>
+          </sc-for>
+        </div>
+      </sc-if>
+      <sc-if value="{{ noGallery }}">
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;">
+          <sc-for list="{{ galleryPlaceholders }}" as="p" hint-placeholder-count="6">
+            <div style="aspect-ratio:4/5;background:#17130E;border:1px dashed rgba(198,161,91,.3);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:20px;">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#C6A15B" stroke-width="1.2" opacity=".7"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="M21 16l-5-5-4.5 4.5L9 13l-6 6"/></svg>
+              <div style="font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:#7f7660;">Photo Coming Soon</div>
+            </div>
+          </sc-for>
+        </div>
+        <p style="text-align:center;color:#7f7660;font-size:13.5px;margin-top:22px;font-style:italic;">Event photos from our {{ cur.name }} dining room are on the way.</p>
+      </sc-if>
+    </div>
+  </section>
+  </sc-if>
+
+  <!-- LIGHTBOX -->
+  <sc-if value="{{ lightboxOpen }}">
+    <div onClick="{{ closeLightbox }}" style="position:fixed;inset:0;z-index:250;background:rgba(8,7,5,.94);display:flex;align-items:center;justify-content:center;padding:clamp(16px,4vw,48px);animation:viaFade .25s both;">
+      <button aria-label="Close gallery" onClick="{{ closeLightbox }}" style="position:absolute;top:18px;right:20px;background:none;border:none;color:#EDE6D6;font-size:34px;line-height:1;cursor:pointer;">×</button>
+      <button aria-label="Previous photo" onClick="{{ prevLightbox }}" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:#EDE6D6;font-size:20px;cursor:pointer;">‹</button>
+      <button aria-label="Next photo" onClick="{{ nextLightbox }}" style="position:absolute;right:14px;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:#EDE6D6;font-size:20px;cursor:pointer;">›</button>
+      <sc-if value="{{ lightboxItem.isVideo }}">
+        <sc-if value="{{ lightboxItem.src }}">
+          <video data-lightbox-media muted autoplay loop playsinline controls style="max-width:100%;max-height:84vh;object-fit:contain;"></video>
+        </sc-if>
+      </sc-if>
+      <sc-if value="{{ lightboxItem.isImg }}">
+        <sc-if value="{{ lightboxItem.src }}">
+          <img data-lightbox-media alt="{{ lightboxItem.alt }}" style="max-width:100%;max-height:84vh;object-fit:contain;box-shadow:0 30px 70px rgba(0,0,0,.6);">
+        </sc-if>
+      </sc-if>
+      <div style="position:absolute;bottom:18px;left:0;right:0;text-align:center;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:#9a9075;">{{ lightboxItem.pos }}</div>
+    </div>
+  </sc-if>
 </div>
 </sc-if>
 
@@ -1259,14 +1343,15 @@
           <h3 style="font-size:28px;color:#fff;margin-bottom:6px;">Send a Message</h3>
           <p style="font-size:13px;color:#9a9075;margin-bottom:24px;">Questions for our {{ cur.name }} team? We'll get back to you soon.</p>
           <form onSubmit="{{ submitContact }}" style="display:grid;gap:18px;">
-            <div><label for="ct-name" style="display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8f8674;margin-bottom:8px;">Name</label><input id="ct-name" required style="width:100%;padding:11px 2px;background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,.2);color:#EDE6D6;font-size:14px;" style-focus="border-bottom-color:#C6A15B;outline:none;"></div>
+            <div><label for="ct-name" style="display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8f8674;margin-bottom:8px;">Name <span aria-hidden="true" style="color:#B23A2E">*</span></label><input id="ct-name" name="Name" required="required" style="width:100%;padding:11px 2px;background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,.2);color:#EDE6D6;font-size:14px;" style-focus="border-bottom-color:#C6A15B;outline:none;"></div>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
-              <div><label for="ct-phone" style="display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8f8674;margin-bottom:8px;">Phone</label><input id="ct-phone" type="tel" style="width:100%;padding:11px 2px;background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,.2);color:#EDE6D6;font-size:14px;" style-focus="border-bottom-color:#C6A15B;outline:none;"></div>
-              <div><label for="ct-email" style="display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8f8674;margin-bottom:8px;">Email</label><input id="ct-email" type="email" required style="width:100%;padding:11px 2px;background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,.2);color:#EDE6D6;font-size:14px;" style-focus="border-bottom-color:#C6A15B;outline:none;"></div>
+              <div><label for="ct-phone" style="display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8f8674;margin-bottom:8px;">Phone</label><input id="ct-phone" name="Phone" type="tel" style="width:100%;padding:11px 2px;background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,.2);color:#EDE6D6;font-size:14px;" style-focus="border-bottom-color:#C6A15B;outline:none;"></div>
+              <div><label for="ct-email" style="display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8f8674;margin-bottom:8px;">Email <span aria-hidden="true" style="color:#B23A2E">*</span></label><input id="ct-email" name="Email" type="email" required="required" style="width:100%;padding:11px 2px;background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,.2);color:#EDE6D6;font-size:14px;" style-focus="border-bottom-color:#C6A15B;outline:none;"></div>
             </div>
-            <div><label for="ct-reason" style="display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8f8674;margin-bottom:8px;">Reason for Inquiry</label><select id="ct-reason" style="width:100%;padding:11px 2px;background:#17130E;border:none;border-bottom:1px solid rgba(255,255,255,.2);color:#EDE6D6;font-size:14px;"><option>General Question</option><option>Reservation</option><option>Catering / Private Event</option><option>Feedback</option><option>Careers</option><option>Other</option></select></div>
-            <div><label for="ct-msg" style="display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8f8674;margin-bottom:8px;">Message</label><textarea id="ct-msg" rows="4" required style="width:100%;padding:11px 2px;background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,.2);color:#EDE6D6;font-size:14px;resize:vertical;" style-focus="border-bottom-color:#C6A15B;outline:none;"></textarea></div>
+            <div><label for="ct-reason" style="display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8f8674;margin-bottom:8px;">Reason for Inquiry</label><select id="ct-reason" name="Reason for Inquiry" style="width:100%;padding:11px 2px;background:#17130E;border:none;border-bottom:1px solid rgba(255,255,255,.2);color:#EDE6D6;font-size:14px;"><option>General Question</option><option>Reservation</option><option>Catering / Private Event</option><option>Feedback</option><option>Careers</option><option>Other</option></select></div>
+            <div><label for="ct-msg" style="display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8f8674;margin-bottom:8px;">Message <span aria-hidden="true" style="color:#B23A2E">*</span></label><textarea id="ct-msg" name="Message" rows="4" required="required" style="width:100%;padding:11px 2px;background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,.2);color:#EDE6D6;font-size:14px;resize:vertical;" style-focus="border-bottom-color:#C6A15B;outline:none;"></textarea></div>
             <button type="submit" class="lift" style="padding:16px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:#4E6A43;border:none;font-weight:500;font-family:'Jost';cursor:pointer;" style-hover="background:#5a7a4d;">Send Message</button>
+            <div style="font-size:11px;color:#8f8674;letter-spacing:.04em;"><span style="color:#B23A2E">*</span> Required field</div>
           </form>
         </div>
         <div style="display:{{ contactThanksDisplay }};text-align:center;padding:30px 10px;">
@@ -1274,6 +1359,106 @@
           <h3 style="font-size:30px;color:#fff;">Grazie!</h3>
           <p style="font-size:14.5px;color:#B0A890;margin-top:10px;max-width:340px;margin-left:auto;margin-right:auto;">Your message to {{ cur.name }} has been received. We'll be in touch soon.</p>
         </div>
+      </div>
+    </div>
+  </section>
+</div>
+</sc-if>
+
+<!-- ========= JOIN OUR TEAM ========= -->
+<sc-if value="{{ isJoinTeam }}">
+<div>
+  <section style="position:relative;padding:clamp(150px,22vh,250px) clamp(20px,5vw,64px) clamp(60px,8vw,100px);overflow:hidden;">
+    <img src="/assets/home/imgi_20_6P2A7837-819x1024.jpg" alt="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;">
+    <div style="position:absolute;inset:0;background:linear-gradient(rgba(12,10,7,.6),rgba(12,10,7,.88));"></div>
+    <div style="position:relative;z-index:2;max-width:900px;margin:0 auto;text-align:center;">
+      <div style="display:flex;align-items:center;gap:14px;justify-content:center;margin-bottom:18px;"><span style="width:34px;height:1px;background:#C6A15B;"></span><span style="font-size:11.5px;letter-spacing:.34em;text-transform:uppercase;color:#C6A15B;">Now Hiring</span><span style="width:34px;height:1px;background:#C6A15B;"></span></div>
+      <h1 style="font-size:clamp(38px,6.2vw,86px);color:#fff;font-weight:500;">Join Our Team</h1>
+      <p style="color:#E4DCCC;font-size:clamp(16px,1.8vw,19px);max-width:600px;margin:22px auto 0;font-weight:300;">We're looking for motivated individuals to join the Via Sposito team. Apply today by filling out the form below.</p>
+    </div>
+  </section>
+
+  <section style="background:#14110D;padding:clamp(50px,7vw,96px) clamp(20px,5vw,64px) clamp(70px,9vw,120px);">
+    <div style="max-width:1160px;margin:0 auto;display:grid;gap:clamp(34px,5vw,64px);align-items:start;" data-splitgrid>
+      <div class="rv">
+        <h2 style="font-size:clamp(26px,3.4vw,42px);color:#fff;">Open Positions</h2>
+        <p style="color:#B0A890;font-size:15.5px;margin-top:16px;max-width:480px;">We hire for heart and train for skill. If you take pride in your work and love good food, we want to meet you.</p>
+        <div style="margin-top:26px;">
+          <sc-for list="{{ positions }}" as="p" hint-placeholder-count="5">
+            <div style="display:flex;gap:16px;align-items:baseline;padding:15px 0;border-top:1px solid rgba(255,255,255,.1);">
+              <span style="font-family:'Cormorant Garamond';font-size:20px;font-style:italic;color:#6E8B5E;min-width:30px;">{{ p.no }}</span>
+              <div><h3 style="font-size:21px;color:#fff;line-height:1.25;">{{ p.title }}</h3><p style="font-size:13px;color:#9a9075;margin-top:3px;">{{ p.desc }}</p></div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="margin-top:28px;padding-top:24px;border-top:1px solid rgba(255,255,255,.1);">
+          <div style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#C6A15B;margin-bottom:12px;">Hiring at All Three Locations</div>
+          <div style="font-size:14px;color:#B0A890;line-height:2;">
+            Colts Neck · 323 NJ-34 · <a href="tel:+17328075700" style="color:#C6A15B;">732.807.5700</a><br>
+            Old Bridge · 3857 County Rd 516 · <a href="tel:+17328075700" style="color:#C6A15B;">732.807.5700</a><br>
+            Red Bank · 20 Broad Street · <a href="tel:+17328602625" style="color:#C6A15B;">732.860.2625</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="rv" style="background:#17130E;border:1px solid rgba(198,161,91,.2);padding:clamp(26px,4vw,42px);">
+        <div style="display:{{ careersFormDisplay }};">
+          <h3 style="font-size:28px;color:#fff;margin-bottom:6px;">Apply Now</h3>
+          <p style="font-size:13px;color:#9a9075;margin-bottom:24px;">Tell us a bit about yourself and our management team will be in touch.</p>
+          <form onSubmit="{{ submitCareers }}" style="display:grid;gap:18px;">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+              <div><label for="jt-name" style="display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8f8674;margin-bottom:8px;">Name <span aria-hidden="true" style="color:#B23A2E">*</span></label><input id="jt-name" name="Name" required="required" style="width:100%;padding:11px 2px;background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,.2);color:#EDE6D6;font-size:14px;" style-focus="border-bottom-color:#C6A15B;outline:none;"></div>
+              <div><label for="jt-phone" style="display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8f8674;margin-bottom:8px;">Phone <span aria-hidden="true" style="color:#B23A2E">*</span></label><input id="jt-phone" name="Phone" type="tel" required="required" style="width:100%;padding:11px 2px;background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,.2);color:#EDE6D6;font-size:14px;" style-focus="border-bottom-color:#C6A15B;outline:none;"></div>
+            </div>
+            <div><label for="jt-email" style="display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8f8674;margin-bottom:8px;">Email <span aria-hidden="true" style="color:#B23A2E">*</span></label><input id="jt-email" name="Email" type="email" required="required" style="width:100%;padding:11px 2px;background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,.2);color:#EDE6D6;font-size:14px;" style-focus="border-bottom-color:#C6A15B;outline:none;"></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+              <div><label for="jt-position" style="display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8f8674;margin-bottom:8px;">Position <span aria-hidden="true" style="color:#B23A2E">*</span></label><select id="jt-position" name="Position" required="required" style="width:100%;padding:11px 2px;background:#17130E;border:none;border-bottom:1px solid rgba(255,255,255,.2);color:#EDE6D6;font-size:14px;"><option value="">Select a position</option><option>Bartender</option><option>Pizza Chef / Pizza Maker</option><option>Line Cook / Chef</option><option>Kitchen Staff</option><option>Server</option><option>Host / Hostess</option><option>Other</option></select></div>
+              <div><label for="jt-location" style="display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8f8674;margin-bottom:8px;">Location <span aria-hidden="true" style="color:#B23A2E">*</span></label><select id="jt-location" name="Preferred Location" required="required" style="width:100%;padding:11px 2px;background:#17130E;border:none;border-bottom:1px solid rgba(255,255,255,.2);color:#EDE6D6;font-size:14px;"><option value="">Select a location</option><option>Colts Neck</option><option>Old Bridge</option><option>Red Bank</option><option>Any Location</option></select></div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+              <div><label for="jt-availability" style="display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8f8674;margin-bottom:8px;">Availability</label><select id="jt-availability" name="Availability" style="width:100%;padding:11px 2px;background:#17130E;border:none;border-bottom:1px solid rgba(255,255,255,.2);color:#EDE6D6;font-size:14px;"><option>Full Time</option><option>Part Time</option><option>Either</option></select></div>
+              <div><label for="jt-experience" style="display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8f8674;margin-bottom:8px;">Years of Experience</label><input id="jt-experience" name="Years of Experience" type="number" min="0" style="width:100%;padding:11px 2px;background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,.2);color:#EDE6D6;font-size:14px;" style-focus="border-bottom-color:#C6A15B;outline:none;"></div>
+            </div>
+            <div><label for="jt-msg" style="display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8f8674;margin-bottom:8px;">Tell Us About Yourself</label><textarea id="jt-msg" name="About" rows="4" style="width:100%;padding:11px 2px;background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,.2);color:#EDE6D6;font-size:14px;resize:vertical;" style-focus="border-bottom-color:#C6A15B;outline:none;"></textarea></div>
+            <button type="submit" class="lift" style="padding:16px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:#4E6A43;border:none;font-weight:500;font-family:'Jost';cursor:pointer;" style-hover="background:#5a7a4d;">Submit Application</button>
+            <div style="font-size:11px;color:#8f8674;letter-spacing:.04em;"><span style="color:#B23A2E">*</span> Required field</div>
+          </form>
+        </div>
+        <div style="display:{{ careersThanksDisplay }};text-align:center;padding:30px 10px;">
+          <div style="width:56px;height:56px;border-radius:50%;background:#4E6A43;color:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 18px;">✓</div>
+          <h3 style="font-size:30px;color:#fff;">Grazie!</h3>
+          <p style="font-size:14.5px;color:#B0A890;margin-top:10px;max-width:340px;margin-left:auto;margin-right:auto;">Your application has been received. Our management team will be in touch soon.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+</sc-if>
+
+<!-- ========= THANK YOU ========= -->
+<sc-if value="{{ isThankYou }}">
+<div>
+  <section style="position:relative;min-height:78vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:clamp(140px,20vh,220px) clamp(20px,5vw,64px) clamp(70px,10vw,120px);overflow:hidden;">
+    <img src="/assets/story/imgi_28_6P2A7719.jpg" alt="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 62%;">
+    <div style="position:absolute;inset:0;background:linear-gradient(rgba(12,10,7,.72),rgba(12,10,7,.9));"></div>
+    <div class="rv on" style="position:relative;z-index:2;max-width:680px;">
+      <div style="width:66px;height:66px;border-radius:50%;background:#4E6A43;color:#fff;display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto 26px;">✓</div>
+      <div style="font-size:11.5px;letter-spacing:.34em;text-transform:uppercase;color:#C6A15B;margin-bottom:16px;">{{ tyKicker }}</div>
+      <h1 style="font-family:'Sacramento';font-size:clamp(58px,9vw,104px);color:#fff;line-height:.85;">Grazie!</h1>
+      <p style="color:#E4DCCC;font-size:clamp(16px,1.8vw,19px);margin:22px auto 0;font-weight:300;max-width:520px;">{{ tyMessage }}</p>
+      <p style="color:#9a9075;font-size:14px;margin:18px auto 0;max-width:480px;">Need something right away? Give us a call and we'll take care of you.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:13px;justify-content:center;margin-top:34px;">
+        <a href="{{ tyPhoneHref }}" class="lift" style="padding:16px 30px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:#4E6A43;font-weight:500;" style-hover="background:#5a7a4d;">Call {{ tyCallLabel }}</a>
+        <a href="/menus" class="lift" style="padding:16px 30px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#14110D;background:#C6A15B;font-weight:500;" style-hover="background:#d5b473;">View Menus</a>
+        <a href="/" class="lift" style="padding:16px 30px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#fff;border:1px solid rgba(255,255,255,.55);" style-hover="background:rgba(255,255,255,.12);">Back to Home</a>
+      </div>
+      <div style="display:flex;gap:14px;justify-content:center;margin-top:34px;">
+        <a href="https://www.facebook.com/viasposito/" target="_blank" rel="noopener" aria-label="Facebook" class="lift" style="width:42px;height:42px;border:1px solid rgba(255,255,255,.28);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#C6A15B;" style-hover="background:#C6A15B;color:#14110D !important;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8.5h2.5V5.5H14c-2.2 0-3.5 1.5-3.5 3.7V11H8v3h2.5v7h3v-7H16l.5-3h-3V9.4c0-.6.3-.9 1-.9z"/></svg>
+        </a>
+        <a href="https://www.instagram.com/via.sposito/?hl=en" target="_blank" rel="noopener" aria-label="Instagram" class="lift" style="width:42px;height:42px;border:1px solid rgba(255,255,255,.28);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#C6A15B;" style-hover="background:#C6A15B;color:#14110D !important;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="3.4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
+        </a>
       </div>
     </div>
   </section>
@@ -1316,6 +1501,7 @@
       <a href="/catering-private-events" class="navln" style="font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#B0A890;">Catering &amp; Events</a>
       <a href="/events" class="navln" style="font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#B0A890;">Events</a>
       <a href="/gift-cards-awards" class="navln" style="font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#B0A890;">Gift Cards &amp; Awards</a>
+      <a href="/join-team" class="navln" style="font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#B0A890;">Join Our Team</a>
       <a href="/contact" class="navln" style="font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#B0A890;">Contact</a>
     </div>
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:24px;font-size:12px;color:#5f584a;">
@@ -1329,7 +1515,7 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;100%&quot;,&quot;height&quot;:760},&quot;popupEnabled&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Popup&quot;},&quot;popupDelay&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:2,&quot;min&quot;:0,&quot;max&quot;:10,&quot;step&quot;:1,&quot;unit&quot;:&quot;s&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Popup&quot;}}">
 class Component extends DCLogic {
-  state = { route:'home', loc:null, scrolled:false, mobileOpen:false, openDrop:null, mobileAcc:null, popupOpen:false, menuTab:{}, menuKind:{}, submitted:{} };
+  state = { route:'home', loc:null, scrolled:false, mobileOpen:false, openDrop:null, mobileAcc:null, popupOpen:false, menuTab:{}, menuKind:{}, submitted:{}, lightbox:null };
 
   LOC = {
     'colts-neck':{ slug:'colts-neck', name:'Colts Neck', status:'Full Bar', byob:false,
@@ -1376,6 +1562,54 @@ class Component extends DCLogic {
       seoDesc:'BYOB Italian dining in Red Bank, NJ, scratch pastas, coal-fired pizza, homemade mozzarella, catering, private events & takeout.' },
   };
   order = ['colts-neck','old-bridge','red-bank'];
+  // Locations whose gallery section is hidden entirely (no media yet, no placeholders wanted)
+  GALHIDE = [];
+  // Locations that should show "Photo Coming Soon" placeholders when they have no media
+  GALPLACEHOLDER = [];
+  GAL = {
+    'colts-neck':[
+      ['/assets/private-events/cn-01.jpg','Private party room set for a celebration at Via Sposito Colts Neck'],
+      ['/assets/private-events/cn-02.jpg','Elegant black and gold place settings in the Colts Neck private room'],
+      ['/assets/private-events/cn-03.jpg','Balloon arch backdrop for a milestone birthday at Colts Neck'],
+      ['/assets/private-events/cn-04.jpg','Baby shower gift and favor display at Via Sposito Colts Neck'],
+      ['/assets/private-events/cn-05.jpg','Holiday-decorated private dining room at Colts Neck'],
+      ['/assets/private-events/cn-06.jpg','Long banquet table with floral centerpieces in the private room'],
+      ['/assets/private-events/cn-07.jpg','Feathered centerpieces and charger plates set for a party'],
+      ['/assets/private-events/cn-08.jpg','Sage green table runner and place settings for a shower'],
+      ['/assets/private-events/cn-09.jpg','Private event room with uplighting and Venetian mural'],
+      ['/assets/private-events/cn-10.jpg','Welcome sign and dessert display for a baby shower'],
+      ['/assets/private-events/cn-11.jpg','Round table set with florals and photo favors'],
+      ['/assets/private-events/cn-12.jpg','Guest favors wrapped at each place setting'],
+      ['/assets/private-events/cn-13.jpg','Full private room set with white linens and red accents'],
+      ['/assets/private-events/cn-14.jpg','Pink and gold balloon display for a christening celebration'],
+      ['/assets/private-events/cn-15.jpg','Pastel place settings with decorated cookies for a party'],
+    ],
+    'old-bridge':[
+      ['/assets/private-events/ob-01.jpg','Minnie Mouse balloon display for a first birthday at Via Sposito Old Bridge'],
+      ['/assets/private-events/ob-02.jpg','Long banquet table with lavender napkins and rose centerpieces'],
+      ['/assets/private-events/ob-03.jpg','Gold and white balloons above a lavender-draped party table'],
+      ['/assets/private-events/ob-04.jpg','Lavender place settings with dusty rose table runner by the window'],
+      ['/assets/private-events/ob-05.jpg','Two long party tables set with lavender linens and florals'],
+      ['/assets/private-events/ob-06.jpg','Two-tier birthday cake with dessert display and greenery'],
+      ['/assets/private-events/ob-07.jpg','Dessert table with cake pops, cupcakes and decorated cookies'],
+      ['/assets/private-events/ob-v1.mp4','Video tour of a first birthday party setup at Old Bridge'],
+      ['/assets/private-events/ob-v2.mp4','Video of the private dining room set for a celebration'],
+      ['/assets/private-events/ob-v3.mp4','Video of lavender table settings and centerpieces'],
+      ['/assets/private-events/ob-v4.mp4','Video of the dessert and cake display'],
+      ['/assets/private-events/ob-v5.mp4','Video of a party setup in the Old Bridge dining room'],
+    ],
+    'red-bank':[
+      ['/assets/private-events/rb-01.jpg','Long communal table set for a private party at Via Sposito Red Bank'],
+      ['/assets/private-events/rb-02.jpg','Rustic dining room with pizza peel wall at Red Bank'],
+      ['/assets/private-events/rb-03.jpg','Banquet seating along the brick wall in the Red Bank dining room'],
+      ['/assets/private-events/rb-04.jpg','Communal table set beside the Broad Street windows'],
+      ['/assets/private-events/rb-05.jpg','Celebration table with floral centerpieces and favors'],
+      ['/assets/private-events/rb-06.jpg','Dessert table with balloon garland at Via Sposito Red Bank'],
+      ['/assets/private-events/rb-07.jpg','Party table set with yellow florals and guest favors'],
+      ['/assets/private-events/rb-08.jpg','Farmhouse tables arranged for a group celebration'],
+      ['/assets/private-events/rb-09.jpg','Private dining setup along the banquette at Red Bank'],
+    ],
+  };
   ABOUT = {
     'colts-neck':[
       'Set along Route 34, Via Sposito Colts Neck is our full-service flagship, where an upscale Italian dining room meets a lively bar pouring craft cocktails, Italian-forward wine and spirits. It\u2019s the kind of place that works just as well for a family Sunday dinner as it does for date night or a celebration.',
@@ -1430,6 +1664,23 @@ class Component extends DCLogic {
       const root = this.el || document;
       const pop = root.querySelector('[data-popup]');
       if(pop) pop.style.display = (this.state.popupOpen && this.state.route==='home') ? 'flex' : 'none';
+      const lb = root.querySelector('[data-lightbox-media]');
+      if(lb){
+        const a = this.state.loc ? (this.GAL[this.state.loc]||[]) : [];
+        const it = (this.state.lightbox!=null) ? a[this.state.lightbox] : null;
+        const want = it ? it[0] : '';
+        if(want && lb.getAttribute('src')!==want) lb.setAttribute('src', want);
+        lb.muted=true; lb.defaultMuted=true;
+      }
+      root.querySelectorAll('[data-gal-media]').forEach(function(el){
+        var want = el.getAttribute('data-gal-src') || '';
+        if(want && want.indexOf('{{')<0 && el.getAttribute('src')!==want) el.setAttribute('src', want);
+      });
+      root.querySelectorAll('[data-gal-media]').forEach(function(el){
+        if(el.tagName!=='VIDEO') return;
+        el.muted=true; el.defaultMuted=true; el.playsInline=true;
+        try{ el.pause(); }catch(e){}
+      });
       const rv = root.querySelectorAll('.rv:not(.on)');
       if(this._io){ rv.forEach(el=>this._io.observe(el)); }
       else { rv.forEach(el=>el.classList.add('on')); }
@@ -1478,11 +1729,201 @@ class Component extends DCLogic {
     const extras = (p.extras||[]).map(g=>({ cat:g.cat, items:g.items.map(it=>({ n:it.n, d:it.d, p:/\$/.test(it.p)?it.p:('$'+it.p), hasDesc:!!it.d })) }));
     return { intro:p.intro, packages, extras, hasExtras:!!(p.extras&&p.extras.length), footer:p.footer||'' };
   }
-  submitForm(key){ return (e)=>{ e.preventDefault(); this.setState(s=>({submitted:{...s.submitted,[key]:true}})); window.scrollTo({top:0,behavior:'smooth'}); }; }
+  SITE_URL(){ return 'https://viasposito.com'; }
+  SEO(){
+    var B = ' | Via Sposito';
+    return {
+      'home': { t:'Via Sposito | Italian Kitchen in Colts Neck, Old Bridge & Red Bank NJ',
+        d:'Scratch-made Italian cuisine, homemade mozzarella, fresh pastas, coal-fired pizza, steaks, seafood, catering, and private events across three New Jersey locations.' },
+      'our-story': { t:'Our Story'+B+' | Family-Owned Italian Scratch Kitchen NJ',
+        d:'Meet the family behind Via Sposito. Homemade breads and mozzarella, hand-made pasta, coal-fired pizza and seasonal specials across Colts Neck, Old Bridge and Red Bank NJ.' },
+      'locations': { t:'Locations'+B+' | Italian Restaurants in Colts Neck, Old Bridge & Red Bank NJ',
+        d:'Find a Via Sposito near you. Addresses, hours, phone numbers and directions for our Colts Neck, Old Bridge and Red Bank Italian restaurants.' },
+      'reservations': { t:'Reservations'+B+' | Book a Table at an Italian Restaurant NJ',
+        d:'Reserve a table at Via Sposito in Colts Neck, Old Bridge or Red Bank NJ. Instant online booking for lunch, dinner and celebrations.' },
+      'order-online': { t:'Order Online'+B+' | Italian Takeout & Delivery NJ',
+        d:'Order Via Sposito online for pickup or delivery. Coal-fired pizza, fresh pasta, parmigiana and more from our Colts Neck, Old Bridge and Red Bank kitchens.' },
+      'menus': { t:'Menus'+B+' | Italian Lunch, Dinner & Dessert Menus NJ',
+        d:'Browse Via Sposito menus by location: lunch, dinner and dessert, plus happy hour and wine & cocktails at Colts Neck. Coal-fired pizza, fresh pasta, steaks and seafood.' },
+      'catering-private-events': { t:'Catering & Private Events'+B+' | Italian Catering in NJ',
+        d:'Plan private events and catering with Via Sposito in Colts Neck, Old Bridge, and Red Bank. Scratch-made Italian menus for celebrations, parties, and corporate events.' },
+      'events': { t:'Events'+B+' | Live Music & Thursday Night Vibes in Colts Neck NJ',
+        d:'Live music, themed nights and seasonal specials at Via Sposito. Join Thursday Night Vibes at our Colts Neck full bar with half-priced drinks and the patio open.' },
+      'gift-cards-awards': { t:'Gift Cards & Rewards'+B+' | Italian Restaurant Gift Cards NJ',
+        d:'Buy a Via Sposito gift card, check a balance, or join Via Rewards. Valid at our Colts Neck, Old Bridge and Red Bank Italian restaurants.' },
+      'contact': { t:'Contact Us'+B+' | Italian Restaurants in Colts Neck, Old Bridge & Red Bank NJ',
+        d:'Contact Via Sposito. Phone numbers, addresses, hours and inquiry forms for each of our three New Jersey Italian restaurants.' },
+      'join-team': { t:'Join Our Team'+B+' | Restaurant Jobs in Colts Neck, Old Bridge & Red Bank NJ',
+        d:'Now hiring at Via Sposito. Apply for bartender, pizza chef, line cook and kitchen staff positions at our Colts Neck, Old Bridge and Red Bank Italian restaurants.' },
+      'thank-you': { t:'Thank You'+B+' | We Received Your Message',
+        d:'Thank you for reaching out to Via Sposito. Our team has received your submission and will follow up with you shortly.', noindex:true }
+    };
+  }
+  LOCSEO(){
+    return {
+      'locations': {
+        'colts-neck': { t:'Via Sposito Colts Neck | Italian Restaurant, Full Bar & Dry-Aged Steaks',
+          d:'Visit Via Sposito in Colts Neck for scratch-made Italian cuisine, cocktails, dry-aged steaks, fresh pasta, pizza, seafood, catering, and private events.' },
+        'old-bridge': { t:'Via Sposito Old Bridge | BYOB Italian Restaurant & Scratch Kitchen',
+          d:'Enjoy Via Sposito Old Bridge, a BYOB Italian restaurant serving scratch-made pasta, pizza, parmigiana, homemade mozzarella, catering, and private events.' },
+        'red-bank': { t:'Via Sposito Red Bank | BYOB Italian Restaurant on Broad Street',
+          d:'Visit Via Sposito Red Bank for BYOB Italian dining, scratch-made pastas, pizza, homemade mozzarella, catering, private events, and takeout.' }
+      },
+      'menus': {
+        'colts-neck': { t:'Colts Neck Menu | Via Sposito Italian Restaurant & Full Bar NJ',
+          d:'View the Via Sposito Colts Neck menus: lunch, dinner, dessert, happy hour and wine & cocktails. Dry-aged steaks, coal-fired pizza, fresh pasta and seafood.' },
+        'old-bridge': { t:'Old Bridge Menu | Via Sposito BYOB Italian Restaurant NJ',
+          d:'View the Via Sposito Old Bridge menus: lunch, dinner and dessert. Coal-fired pizza, homemade mozzarella, fresh pasta and parmigiana at our BYOB kitchen.' },
+        'red-bank': { t:'Red Bank Menu | Via Sposito BYOB Italian Restaurant NJ',
+          d:'View the Via Sposito Red Bank menus: lunch, dinner and dessert. Coal-fired pizza, homemade mozzarella, fresh pasta and parmigiana on Broad Street.' }
+      },
+      'catering-private-events': {
+        'colts-neck': { t:'Private Events & Catering in Colts Neck NJ | Via Sposito',
+          d:'Host private events and order Italian catering at Via Sposito Colts Neck. Custom scratch-made menus, private dining and a full bar for parties and corporate events.' },
+        'old-bridge': { t:'Private Events & Catering in Old Bridge NJ | Via Sposito',
+          d:'Host private events and order Italian catering at Via Sposito Old Bridge. Scratch-made menus for showers, birthdays, corporate gatherings and holidays.' },
+        'red-bank': { t:'Private Events & Catering in Red Bank NJ | Via Sposito',
+          d:'Host private events and order Italian catering at Via Sposito Red Bank. Scratch-made Italian menus for celebrations, showers and corporate events.' }
+      },
+      'contact': {
+        'colts-neck': { t:'Contact Via Sposito Colts Neck | Italian Restaurant on Route 34 NJ',
+          d:'Contact Via Sposito Colts Neck at 323 NJ-34. Call 732.807.5700 for reservations, catering and private events, or send us a message.' },
+        'old-bridge': { t:'Contact Via Sposito Old Bridge | BYOB Italian Restaurant NJ',
+          d:'Contact Via Sposito Old Bridge at 3857 County Rd 516. Call 732.807.5700 for takeout, catering and private events, or send us a message.' },
+        'red-bank': { t:'Contact Via Sposito Red Bank | BYOB Italian Restaurant on Broad Street',
+          d:'Contact Via Sposito Red Bank at 20 Broad Street. Call 732.860.2625 for takeout, catering and private events, or send us a message.' }
+      }
+    };
+  }
+
+  applySeo(){
+    var route = this.state.route, loc = this.state.loc;
+    var base = this.SEO()[route] || this.SEO()['home'];
+    var byLoc = this.LOCSEO()[route];
+    var meta = (loc && byLoc && byLoc[loc]) ? byLoc[loc] : base;
+    var site = this.SITE_URL();
+    var path = location.pathname === '/' ? '/' : location.pathname.replace(/\/+$/,'');
+    var url = site + (path === '/' ? '/' : path);
+    var img = site + '/assets/hero-poster.jpg';
+
+    document.title = meta.t;
+
+    var set = function(sel, attrs){
+      var el = document.head.querySelector(sel);
+      if(!el){
+        el = document.createElement(attrs.tag);
+        document.head.appendChild(el);
+      }
+      Object.keys(attrs).forEach(function(k){ if(k!=='tag') el.setAttribute(k, attrs[k]); });
+    };
+
+    set('meta[name="description"]', {tag:'meta', name:'description', content:meta.d});
+    set('link[rel="canonical"]', {tag:'link', rel:'canonical', href:url});
+    set('meta[name="robots"]', {tag:'meta', name:'robots', content: meta.noindex ? 'noindex,nofollow' : 'index,follow,max-image-preview:large'});
+
+    set('meta[property="og:type"]', {tag:'meta', property:'og:type', content:'website'});
+    set('meta[property="og:site_name"]', {tag:'meta', property:'og:site_name', content:'Via Sposito'});
+    set('meta[property="og:title"]', {tag:'meta', property:'og:title', content:meta.t});
+    set('meta[property="og:description"]', {tag:'meta', property:'og:description', content:meta.d});
+    set('meta[property="og:url"]', {tag:'meta', property:'og:url', content:url});
+    set('meta[property="og:image"]', {tag:'meta', property:'og:image', content:img});
+    set('meta[property="og:locale"]', {tag:'meta', property:'og:locale', content:'en_US'});
+
+    set('meta[name="twitter:card"]', {tag:'meta', name:'twitter:card', content:'summary_large_image'});
+    set('meta[name="twitter:title"]', {tag:'meta', name:'twitter:title', content:meta.t});
+    set('meta[name="twitter:description"]', {tag:'meta', name:'twitter:description', content:meta.d});
+    set('meta[name="twitter:image"]', {tag:'meta', name:'twitter:image', content:img});
+
+    this.applyJsonLd(route, loc, url);
+  }
+
+  applyJsonLd(route, loc, url){
+    var site = this.SITE_URL(), self = this;
+    var social = ['https://www.facebook.com/viasposito/','https://www.instagram.com/via.sposito/?hl=en'];
+    var ADDR = {
+      'colts-neck': {street:'323 NJ-34', city:'Colts Neck', zip:'07722'},
+      'old-bridge': {street:'3857 County Rd 516', city:'Old Bridge', zip:'08857'},
+      'red-bank':   {street:'20 Broad Street', city:'Red Bank', zip:'07701'}
+    };
+    var HOURS = {
+      'colts-neck': [['Monday','Tuesday','Wednesday','Thursday','12:00','22:00'],['Friday','Saturday','12:00','23:00'],['Sunday','12:00','21:00']],
+      'old-bridge': [['Wednesday','Thursday','11:30','21:00'],['Friday','Saturday','11:30','22:00'],['Sunday','12:00','20:00']],
+      'red-bank':   [['Monday','Tuesday','Wednesday','Thursday','11:30','21:00'],['Friday','Saturday','11:30','22:00'],['Sunday','12:00','20:00']]
+    };
+    var restaurant = function(slug){
+      var L = self.LOC[slug], a = ADDR[slug];
+      var spec = HOURS[slug].map(function(h){
+        var days = h.slice(0, h.length-2), o = h[h.length-2], c = h[h.length-1];
+        return {'@type':'OpeningHoursSpecification', dayOfWeek:days, opens:o, closes:c};
+      });
+      return {
+        '@type':'Restaurant',
+        '@id': site + '/locations/' + slug,
+        name: 'Via Sposito ' + L.name,
+        servesCuisine: 'Italian',
+        priceRange: '$$-$$$',
+        url: site + '/locations/' + slug,
+        telephone: '+1' + L.phone.replace(/\D/g,''),
+        image: site + '/' + L.hero,
+        address: {'@type':'PostalAddress', streetAddress:a.street, addressLocality:a.city, addressRegion:'NJ', postalCode:a.zip, addressCountry:'US'},
+        openingHoursSpecification: spec,
+        acceptsReservations: true,
+        menu: site + '/menus/' + slug,
+        sameAs: social
+      };
+    };
+
+    var graph;
+    if(loc && this.LOC[loc]) graph = [restaurant(loc)];
+    else graph = [{
+      '@type':'Organization', '@id': site + '/#org', name:'Via Sposito', url: site,
+      logo: site + '/assets/logo-color.png', sameAs: social,
+      department: this.order.map(function(s){ return restaurant(s); })
+    }];
+
+    var payload = { '@context':'https://schema.org', '@graph': graph };
+    var el = document.getElementById('via-jsonld');
+    if(!el){
+      el = document.createElement('script');
+      el.type = 'application/ld+json';
+      el.id = 'via-jsonld';
+      document.head.appendChild(el);
+    }
+    el.textContent = JSON.stringify(payload);
+  }
+
+  SHEET_ENDPOINT(){ return 'https://script.google.com/macros/s/AKfycbwulhXkAU0O1AqDulJnYqUkaM27bHWgIIwakqn1bp5jXIy43ugXRN_CktgfExL6B7P0qA/exec'; }
+  submitForm(key, formType){ return (e)=>{
+    e.preventDefault();
+    const form = e.target;
+    if(form && form.checkValidity && !form.checkValidity()){
+      if(form.reportValidity) form.reportValidity();
+      const bad = form.querySelector(':invalid');
+      if(bad && bad.focus) bad.focus();
+      return;
+    }
+    const loc = this.state.loc ? (this.LOC[this.state.loc]||{}).name : (function(){
+      try{ var f=form.querySelector('[name="Preferred Location"]'); return f && f.value ? f.value : ''; }catch(err){ return ''; }
+    })();
+    const payload = { formType: formType, location: loc, formId: (formType+'-'+(this.state.loc||'general')).toLowerCase().replace(/[^a-z0-9]+/g,'-'), pageUrl: location.href, submittedAt: new Date().toISOString(), fields: {} };
+    try{
+      const fd = new FormData(form);
+      fd.forEach(function(v,k){ payload.fields[k] = typeof v==='string'? v : ''; });
+    }catch(err){}
+    const url = this.SHEET_ENDPOINT();
+    if(url && url.indexOf('http')===0){
+      try{
+        fetch(url, { method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(payload) });
+      }catch(err){}
+    }
+    this.setState(s=>({submitted:{...s.submitted,[key]:true}}));
+    try{ sessionStorage.setItem('viaLastSubmit', JSON.stringify({formType:formType, loc:loc, slug:this.state.loc||''})); }catch(err){}
+    this.navigate('/thank-you');
+  }; }
   card(s,idx){ const l=this.LOC[s]; return { slug:s, no:String(idx+1).padStart(2,'0'), name:l.name, status:l.status, byob:l.byob, address:l.address, short:l.short, phone:l.phone, phoneHref:l.phoneHref, reserveUrl:l.reserveUrl, orderUrl:l.orderUrl, reviewUrl:l.reviewUrl, mapUrl:l.mapUrl, tagline:l.tagline, note:l.note, hasNote:!!l.note, img:l.img, objPos:l.objPos||'center', badgeBg:l.byob?'#6E8B5E':'#B23A2E', locHref:'/locations/'+s, menuHref:'/menus/'+s, cateringHref:'/catering-private-events/'+s, contactHref:'/contact/'+s, hoursRows:l.hours.map(h=>({d:h[0],t:h[1]})) }; }
 
   sync(){
-    const routeKeys = ['home','our-story','locations','reservations','order-online','menus','catering-private-events','events','gift-cards-awards','contact'];
+    const routeKeys = ['home','our-story','locations','reservations','order-online','menus','catering-private-events','events','gift-cards-awards','contact','join-team','thank-you'];
     const locSlugs = ['colts-neck','old-bridge','red-bank'];
     const parts = (location.pathname||'').split('/').filter(Boolean);
     let route = 'home', loc = null;
@@ -1494,6 +1935,7 @@ class Component extends DCLogic {
       }
     }
     this.setState({route, loc, mobileOpen:false, openDrop:null});
+    try{ this.state.route=route; this.state.loc=loc; this.applySeo(); }catch(e){}
     if(route!=='home'){ const root=this.el||document; const p=root&&root.querySelector&&root.querySelector('[data-popup]'); if(p) p.style.display='none'; }
     window.scrollTo(0,0);
   }
@@ -1504,6 +1946,20 @@ class Component extends DCLogic {
     const dd = (k)=> this.state.openDrop===k ? 'block':'none';
     const flat = cur ? { name:cur.name, status:cur.status, byob:cur.byob, address:cur.address, short:cur.short, phone:cur.phone, phoneHref:cur.phoneHref, reserveUrl:cur.reserveUrl, orderUrl:cur.orderUrl, reviewUrl:cur.reviewUrl, mapUrl:cur.mapUrl, mapEmbed:'https://www.google.com/maps?q='+encodeURIComponent(cur.address)+'&output=embed', tagline:cur.tagline, note:cur.note, hasNote:!!cur.note, hero:cur.hero, img:cur.img, aboutImg:cur.aboutImg||cur.img, aboutPos:cur.aboutPos||cur.objPos||'center', isCN:cur.slug==='colts-neck', reserveLabel:'Reserve '+cur.name, orderLabel:'Order '+cur.name, menuHref:'/menus/'+cur.slug, cateringHref:'/catering-private-events/'+cur.slug, contactHref:'/contact/'+cur.slug, locHref:'/locations/'+cur.slug, hoursRows:cur.hours.map(h=>({d:h[0],t:h[1]})), features:cur.features.map(f=>({t:f})), about:(this.ABOUT[cur.slug]||[]).map(p=>({p})), heroImg:React.createElement('img',{src:cur.hero,alt:'','aria-hidden':'true',loading:'eager',style:{position:'absolute',inset:0,width:'100%',height:'100%',objectFit:'cover',animation:'viaKen 20s ease-in-out infinite alternate'}}) } : { hero:'/assets/hero-poster.jpg', img:'/assets/hero-poster.jpg', heroImg:null };
     const hub = this.order.map((s,i)=>this.card(s,i));
+    var ty = (function(self){
+      var d = null;
+      try{ d = JSON.parse(sessionStorage.getItem('viaLastSubmit')||'null'); }catch(e){}
+      var isEvent = d && /private|catering/i.test(d.formType||'');
+      var L = (d && d.slug && self.LOC[d.slug]) ? self.LOC[d.slug] : null;
+      return {
+        kicker: d ? (isEvent ? 'Private Event Inquiry Received' : 'Message Received') + (L ? ' · ' + L.name : '') : 'Submission Received',
+        message: isEvent
+          ? ('Thank you for your interest in hosting with us' + (L ? ' at ' + L.name : '') + '. Our events team will reach out shortly to plan the details.')
+          : ('Thank you for reaching out' + (L ? ' to our ' + L.name + ' team' : '') + '. We have received your message and will be in touch soon.'),
+        phoneHref: L ? L.phoneHref : 'tel:+17328075700',
+        callLabel: L ? L.name : 'Us'
+      };
+    })(this);
     const mkind = loc ? this.menuKind(loc) : 'dining';
     const cat = this.buildCatering();
     const party = loc ? this.buildParty(loc) : { intro:'', packages:[], extras:[], hasExtras:false, footer:'' };
@@ -1512,6 +1968,7 @@ class Component extends DCLogic {
     if((r==='menus'||r==='locations') && loc){ const m=(window.VIA_MENUS||{})[loc]; if(m){ const ak=this.activeMenuKey(loc); menuTabs=m.menus.map(mm=>({label:mm.label, active:mm.key===ak, bg:mm.key===ak?'#4E6A43':'transparent', color:mm.key===ak?'#fff':'#6a6252', border:mm.key===ak?'#4E6A43':'rgba(20,17,13,.2)', onClick:()=>this.setMenuTab(loc,mm.key)})); const am=m.menus.find(mm=>mm.key===ak)||m.menus[0]; if(am){ activeLabel=am.label; activePdf=am.pdf; activeSections=am.sections.map(sec=>({cat:sec.cat, items:sec.items.map(it=>({n:it.n, p:it.p, d:it.d, hasName:!!it.n, hasPrice:!!it.p, hasDesc:!!it.d, isNote:!it.n}))})); } } }
     const cKey = loc?('contact-'+loc):''; const catKey = loc?('catering-'+loc):'';
     const contactDone = !!this.state.submitted[cKey]; const cateringDone = !!this.state.submitted[catKey];
+    const careersDone = !!this.state.submitted['careers'];
     const atTopHome = r==='home' && !this.state.scrolled;
     const hdrBg = atTopHome ? 'linear-gradient(to bottom,rgba(10,8,5,.72),rgba(10,8,5,0))' : 'rgba(18,15,11,.97)';
     const hdrShadow = atTopHome ? 'none' : '0 10px 30px rgba(0,0,0,.4)';
@@ -1526,6 +1983,7 @@ class Component extends DCLogic {
 
     return {
       isHome:r==='home', isStory:r==='our-story',
+      isThankYou:r==='thank-you', isJoinTeam:r==='join-team',
       isLocationsHub:r==='locations'&&!loc, isLocationDetail:r==='locations'&&!!loc,
       isReservations:r==='reservations', isOrder:r==='order-online',
       isMenusHub:r==='menus'&&!loc, isMenuDetail:r==='menus'&&!!loc,
@@ -1534,14 +1992,22 @@ class Component extends DCLogic {
       isContactHub:r==='contact'&&!loc, isContactDetail:r==='contact'&&!!loc,
       hdrBg, hdrShadow, cur:flat, hub,
       menuTabs, activeSections, activeLabel, activePdf,
+      tyKicker: ty.kicker, tyMessage: ty.message, tyPhoneHref: ty.phoneHref, tyCallLabel: ty.callLabel,
+      positions:[
+        {no:'i',title:'Bartender',desc:'Craft cocktails and Italian wine at our Colts Neck full bar.'},
+        {no:'ii',title:'Pizza Chef / Pizza Maker',desc:'Work the coal-fired oven and stretch dough by hand.'},
+        {no:'iii',title:'Line Cook / Chef',desc:'Cook scratch-made pasta, entrees and seasonal specials.'},
+        {no:'iv',title:'Kitchen Staff',desc:'Prep, dish and support the heart of our scratch kitchen.'},
+      ],
+      careersFormDisplay:careersDone?'none':'block', careersThanksDisplay:careersDone?'block':'none', submitCareers:this.submitForm('careers','Careers'),
       menuKinds:kinds, isDining:mkind==='dining', isCateringKind:mkind==='catering', isPartyKind:mkind==='party',
       cateringNote:cat.note, cateringGroups:cat.groups, cateringPdf:'/menus-pdf/Catering Menu - '+(cur?cur.name:'')+'.pdf',
       partyIntro:party.intro, partyPackages:party.packages, partyExtras:party.extras, partyHasExtras:party.hasExtras, partyFooter:party.footer, partyPdf:'/menus-pdf/Party Packages - '+(cur?cur.name:'')+'.pdf',
       menuSwitch:this.order.map(s=>({name:this.LOC[s].name, href:'/menus/'+s, active:s===loc, bg:s===loc?'#C6A15B':'transparent', color:s===loc?'#14110D':'#D6CDBA', border:s===loc?'#C6A15B':'rgba(255,255,255,.22)'})),
       currentLoc:loc, locOptions:this.order.map(s=>({slug:s, name:this.LOC[s].name})),
       onLocSelect:(e)=>this.navigate('/menus/'+e.target.value),
-      contactFormDisplay:contactDone?'none':'block', contactThanksDisplay:contactDone?'block':'none', submitContact:this.submitForm(cKey),
-      cateringFormDisplay:cateringDone?'none':'block', cateringThanksDisplay:cateringDone?'block':'none', submitCatering:this.submitForm(catKey),
+      contactFormDisplay:contactDone?'none':'block', contactThanksDisplay:contactDone?'block':'none', submitContact:this.submitForm(cKey,'Contact'),
+      cateringFormDisplay:cateringDone?'none':'block', cateringThanksDisplay:cateringDone?'block':'none', submitCatering:this.submitForm(catKey,'Private Events'),
       openLocations:()=>this.setState({openDrop:'locations'}), openMenus:()=>this.setState({openDrop:'menus'}),
       openCatering:()=>this.setState({openDrop:'catering'}), openContact:()=>this.setState({openDrop:'contact'}),
       closeDrop:()=>this.setState({openDrop:null}), closeAll:()=>this.setState({openDrop:null,mobileOpen:false}),
@@ -1566,15 +2032,22 @@ class Component extends DCLogic {
         {img:'/assets/home/imgi_66_6P2A1979-Large.jpg',alt:'Cocktails and dessert at the bar',tag:'Bar & Cocktails',title:'Live Music Nights',desc:'Craft cocktails and live music at the full bar.'},
         {img:'/assets/catering/imgi_49_6P2A8842.jpg',alt:'Seasonal Italian specials',tag:'Seasonal',title:'Chef\u2019s Specials',desc:'Ever-changing specials that keep it exciting.'},
       ],
-      liveMusic:[
-        {name:'Patsy Palmer',date:'Thu, Jul 16'},
-        {name:'John Buccheri',date:'Thu, Jul 23'},
-        {name:'Patsy Palmer',date:'Thu, Jul 30'},
-        {name:'Victoria Taylor',date:'Thu, Aug 6'},
-        {name:'John Buccheri',date:'Thu, Aug 13'},
-        {name:'Patsy Palmer',date:'Thu, Aug 20'},
-        {name:'John Buccheri',date:'Thu, Aug 27'},
-      ],
+      liveMusic:(function(){
+        var all=[
+          {name:'Patsy Palmer',date:'Thu, Jul 16',iso:'2026-07-16'},
+          {name:'John Buccheri',date:'Thu, Jul 23',iso:'2026-07-23'},
+          {name:'Patsy Palmer',date:'Thu, Jul 30',iso:'2026-07-30'},
+          {name:'Victoria Taylor',date:'Thu, Aug 6',iso:'2026-08-06'},
+          {name:'John Buccheri',date:'Thu, Aug 13',iso:'2026-08-13'},
+          {name:'Patsy Palmer',date:'Thu, Aug 20',iso:'2026-08-20'},
+          {name:'John Buccheri',date:'Thu, Aug 27',iso:'2026-08-27'},
+        ];
+        var now=new Date(); var today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+        return all.filter(function(e){
+          var p=e.iso.split('-');
+          return new Date(+p[0], +p[1]-1, +p[2]) >= today;
+        }).map(function(e){ return {name:e.name, date:e.date}; });
+      })(),
       comingSoon:[
         {name:'Old Bridge',status:'BYOB',img:this.LOC['old-bridge'].img,objPos:this.LOC['old-bridge'].objPos,cateringHref:'/catering-private-events/old-bridge',contactHref:'/contact/old-bridge'},
         {name:'Red Bank',status:'BYOB',img:this.LOC['red-bank'].img,objPos:this.LOC['red-bank'].objPos,cateringHref:'/catering-private-events/red-bank',contactHref:'/contact/red-bank'},
@@ -1585,6 +2058,16 @@ class Component extends DCLogic {
         {t:'Off-Site Catering',d:'Half & full trays of antipasti, salads, pastas, chicken, veal, seafood, sides and desserts, delivered for any occasion.'},
         {t:'Party Packages',d:'All-inclusive per-person packages with multiple courses, sides and optional bar or dessert enhancements.'},
       ],
+      gallery:(loc?(this.GAL[loc]||[]):[]).map((g,idx)=>({src:g[0], alt:g[1], isVideo:/\.(mp4|webm|mov)$/i.test(g[0]), isImg:!/\.(mp4|webm|mov)$/i.test(g[0]), open:()=>this.setState({lightbox:idx})})),
+      hasGallery:!!(loc && (this.GAL[loc]||[]).length),
+      noGallery:!!(loc && this.GALPLACEHOLDER.indexOf(loc)>-1 && !(this.GAL[loc]||[]).length),
+      showGallerySection:!!(loc && this.GALHIDE.indexOf(loc)<0 && ((this.GAL[loc]||[]).length || this.GALPLACEHOLDER.indexOf(loc)>-1)),
+      galleryPlaceholders:[{n:'1'},{n:'2'},{n:'3'},{n:'4'},{n:'5'},{n:'6'}],
+      lightboxOpen:this.state.lightbox!=null,
+      lightboxItem:(()=>{ const a=loc?(this.GAL[loc]||[]):[]; const i=this.state.lightbox; if(i==null||!a[i])return {}; const v=/\.(mp4|webm|mov)$/i.test(a[i][0]); return {src:a[i][0], alt:a[i][1], isVideo:v, isImg:!v, pos:(i+1)+' / '+a.length}; })(),
+      closeLightbox:()=>this.setState({lightbox:null}),
+      prevLightbox:(e)=>{ e.stopPropagation(); const a=loc?(this.GAL[loc]||[]):[]; this.setState(s=>({lightbox:(s.lightbox-1+a.length)%a.length})); },
+      nextLightbox:(e)=>{ e.stopPropagation(); const a=loc?(this.GAL[loc]||[]):[]; this.setState(s=>({lightbox:(s.lightbox+1)%a.length})); },
       cateringHighlights:[{t:'Custom scratch-made Italian menus built around you'},{t:'On-site private dining & off-site catering'},{t:'Antipasto, fresh pasta, coal-fired pizza & carved entr\u00e9es'},{t:'Homemade breads, mozzarella & desserts'},{t:'A dedicated events coordinator from start to finish'}],
       menuPreview:this.order.map(s=>{ const l=this.LOC[s]; return { name:l.name, status:l.status, href:'/menus/'+s, list: s==='colts-neck' ? 'Lunch · Dinner · Dessert · Happy Hour · Wine & Cocktails' : 'Lunch · Dinner · Dessert' };}),
       reviewCards:this.order.map(s=>({name:this.LOC[s].name, url:this.LOC[s].reviewUrl})),
