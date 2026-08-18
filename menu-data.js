@@ -558,27 +558,27 @@
     "colts-neck": {
       name: "Colts Neck",
       menus: [
-        { key: "lunch", label: "Lunch", pdf: "/menus-pdf/Lunch Menu - Colts Neck.pdf", sections: cnLunch },
-        { key: "dinner", label: "Dinner", pdf: "/menus-pdf/Dinner Menu - Colts Neck.pdf", sections: cnDinner },
-        { key: "dessert", label: "Dessert", pdf: "/menus-pdf/Desserts Menu - Colts Neck.pdf", sections: cnDessert },
-        { key: "happy-hour", label: "Happy Hour", pdf: "/menus-pdf/Happy Hour Menu - Colts Neck.pdf", sections: cnHappyHour },
-        { key: "wine", label: "Wine & Cocktails", pdf: "/menus-pdf/Wine & Cocktails Menu - Colts Neck.pdf", sections: cnWine },
+        { key: "lunch", label: "Lunch", pdf: "menus-pdf/Lunch Menu - Colts Neck.pdf", sections: cnLunch },
+        { key: "dinner", label: "Dinner", pdf: "menus-pdf/Dinner Menu - Colts Neck.pdf", sections: cnDinner },
+        { key: "dessert", label: "Dessert", pdf: "menus-pdf/Desserts Menu - Colts Neck.pdf", sections: cnDessert },
+        { key: "happy-hour", label: "Happy Hour", pdf: "menus-pdf/Happy Hour Menu - Colts Neck.pdf", sections: cnHappyHour },
+        { key: "wine", label: "Wine & Cocktails", pdf: "menus-pdf/Wine & Cocktails Menu - Colts Neck.pdf", sections: cnWine },
       ],
     },
     "old-bridge": {
       name: "Old Bridge",
       menus: [
-        { key: "lunch", label: "Lunch", pdf: "/menus-pdf/Lunch Menu - Old Bridge.pdf", sections: obLunch },
-        { key: "dinner", label: "Dinner", pdf: "/menus-pdf/Dinner Menu - Old Bridge.pdf", sections: obDinner },
-        { key: "dessert", label: "Dessert", pdf: "/menus-pdf/Desserts Menu - Old Bridge.pdf", sections: obDessert },
+        { key: "lunch", label: "Lunch", pdf: "menus-pdf/Lunch Menu - Old Bridge.pdf", sections: obLunch },
+        { key: "dinner", label: "Dinner", pdf: "menus-pdf/Dinner Menu - Old Bridge.pdf", sections: obDinner },
+        { key: "dessert", label: "Dessert", pdf: "menus-pdf/Desserts Menu - Old Bridge.pdf", sections: obDessert },
       ],
     },
     "red-bank": {
       name: "Red Bank",
       menus: [
-        { key: "lunch", label: "Lunch", pdf: "/menus-pdf/Lunch Menu - Red Bank.pdf", sections: obLunch },
-        { key: "dinner", label: "Dinner", pdf: "/menus-pdf/Dinner Menu - Red Bank.pdf", sections: obDinner },
-        { key: "dessert", label: "Dessert", pdf: "/menus-pdf/Desserts Menu - Red Bank.pdf", sections: obDessert },
+        { key: "lunch", label: "Lunch", pdf: "menus-pdf/Lunch Menu - Red Bank.pdf", sections: obLunch },
+        { key: "dinner", label: "Dinner", pdf: "menus-pdf/Dinner Menu - Red Bank.pdf", sections: obDinner },
+        { key: "dessert", label: "Dessert", pdf: "menus-pdf/Desserts Menu - Red Bank.pdf", sections: obDessert },
       ],
     },
   };
