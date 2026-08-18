@@ -3,48 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="/support.js"></script>
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-MB8HNPR4');</script>
-<!-- End Google Tag Manager -->
-
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18384530776"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'AW-18384530776');
-</script>
-
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-F44SZFT0FR"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-F44SZFT0FR');
-</script>
+<script src="support.js"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
 <script>(function(){try{if(document.querySelector('base'))return;var b=document.createElement('base');b.href=location.href.split('#')[0].split('?')[0].replace(/[^/]*$/,'');document.head.insertBefore(b,document.head.firstChild);}catch(e){}})();</script>
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon-180.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/favicon-180.png">
 <meta name="theme-color" content="#14110D">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Jost:wght@300;400;500;600&family=Sacramento&display=swap" rel="stylesheet">
-<script src="/menu-data.js"></script>
-<script src="/catering-data.js"></script>
+<script src="menu-data.js"></script>
+<script src="catering-data.js"></script>
 <style>
   *{box-sizing:border-box;}
   html{scroll-behavior:smooth;}
@@ -96,7 +69,27 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .mq span{font-size:20px !important;}
     h1{line-height:1.02;}
   }
+  .cwc-apply-frame{min-height:1000px;}
+  @media(max-width:900px){.cwc-apply-frame{min-height:1250px;}}
+  @media(max-width:600px){.cwc-apply-frame{min-height:1500px;}}
+  @media(max-width:420px){.cwc-apply-frame{min-height:1700px;}}
 </style>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-MB8HNPR4');</script>
+<!-- End Google Tag Manager -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18384530776"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-18384530776');
+  gtag('config', 'G-F44SZFT0FR');
+</script>
 </helmet>
 
 <template id="__bundler_thumbnail">
@@ -112,7 +105,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <header style="position:fixed;top:0;left:0;right:0;z-index:120;padding:16px clamp(18px,4vw,54px);display:flex;align-items:center;gap:20px;">
   <div aria-hidden="true" style="position:absolute;inset:0;z-index:-1;transition:background .4s,box-shadow .4s;background:{{ hdrBg }};box-shadow:{{ hdrShadow }};"></div>
   <a href="/" onClick="{{ closeAll }}" style="flex:0 0 auto;display:block;line-height:0;">
-    <img src="/assets/logo-white.png" alt="Via Sposito" style="height:clamp(36px,4vw,50px);width:auto;">
+    <img src="assets/logo-white.png" alt="Via Sposito" style="height:clamp(36px,4vw,50px);width:auto;">
   </a>
   <nav aria-label="Primary" style="flex:1;align-items:center;justify-content:center;gap:clamp(16px,1.6vw,26px);white-space:nowrap;" data-el="desknav">
     <a href="/our-story" class="navln" style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#EDE6D6;font-weight:400;">Our Story</a>
@@ -149,6 +142,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <a href="/contact/colts-neck" class="lift" style="display:block;padding:11px 14px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#D6CDBA;">Colts Neck</a>
         <a href="/contact/old-bridge" class="lift" style="display:block;padding:11px 14px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#D6CDBA;">Old Bridge</a>
         <a href="/contact/red-bank" class="lift" style="display:block;padding:11px 14px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#D6CDBA;">Red Bank</a>
+        <div style="height:1px;background:rgba(198,161,91,.22);margin:6px 8px;"></div>
+        <a href="/collab-with-creators" class="lift" style="display:block;padding:11px 14px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#D6CDBA;">Collab with Us</a>
       </div>
     </div>
   </nav>
@@ -167,7 +162,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <div style="position:fixed;inset:0;z-index:200;background:rgba(8,7,5,.65);backdrop-filter:blur(4px);opacity:{{ mobOverlayOpacity }};pointer-events:{{ mobPointer }};transition:opacity .3s;" onClick="{{ closeMobile }}"></div>
 <aside style="position:fixed;top:0;right:0;bottom:0;z-index:210;width:min(90vw,390px);background:#18140F;transform:translateX({{ mobShift }});transition:transform .45s cubic-bezier(.16,1,.3,1);display:flex;flex-direction:column;box-shadow:-30px 0 60px rgba(0,0,0,.6);">
   <div style="display:flex;align-items:center;justify-content:space-between;padding:20px 22px;border-bottom:1px solid rgba(255,255,255,.08);">
-    <img src="/assets/logo-white.png" alt="Via Sposito" style="height:32px;">
+    <img src="assets/logo-white.png" alt="Via Sposito" style="height:32px;">
     <button aria-label="Close menu" onClick="{{ closeMobile }}" style="background:none;border:none;color:#fff;font-size:26px;line-height:1;cursor:pointer;">×</button>
   </div>
   <div style="flex:1;overflow-y:auto;padding:8px 0 20px;">
@@ -202,7 +197,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <button aria-label="Close" onClick="{{ dismissPopup }}" style="position:absolute;top:12px;right:14px;z-index:2;background:rgba(20,17,13,.55);color:#fff;border:none;width:30px;height:30px;border-radius:50%;font-size:18px;cursor:pointer;line-height:1;">×</button>
     <div style="height:5px;background:linear-gradient(90deg,#6E8B5E 0 33%,#fff 33% 66%,#B23A2E 66%);"></div>
     <div style="padding:34px 30px 30px;text-align:center;">
-      <img src="/assets/logo-color.png" alt="Via Sposito" style="height:42px;margin:0 auto 6px;">
+      <img src="assets/logo-color.png" alt="Via Sposito" style="height:42px;margin:0 auto 6px;">
       <div style="font-size:10.5px;letter-spacing:.34em;text-transform:uppercase;color:#4E6A43;margin-bottom:20px;">Italian Kitchen · Colts Neck</div>
       <div style="font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:#B23A2E;margin-bottom:2px;">Every Thursday</div>
       <div style="font-family:'Sacramento',cursive;font-size:62px;line-height:.8;color:#14110D;">Thursday</div>
@@ -233,8 +228,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <div>
   <!-- HERO -->
   <section style="position:relative;height:100vh;min-height:640px;display:flex;align-items:flex-end;overflow:hidden;">
-    <video data-hero-video autoplay muted loop playsinline poster="/assets/hero-poster.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
-      <source src="/assets/hero.mp4" type="video/mp4">
+    <video data-hero-video autoplay muted loop playsinline poster="assets/hero-poster.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+      <source src="assets/hero.mp4" type="video/mp4">
     </video>
     <div style="position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 20%,rgba(12,10,7,.25),rgba(12,10,7,.72));"></div>
     <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(12,10,7,.9),rgba(12,10,7,0) 55%);"></div>
@@ -260,8 +255,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <section style="background:#F4EDE0;color:#14110D;padding:clamp(64px,9vw,140px) clamp(20px,5vw,64px) clamp(110px,16vw,220px);position:relative;overflow:hidden;">
     <div style="max-width:1240px;margin:0 auto;display:grid;gap:clamp(30px,5vw,64px);align-items:center;" data-splitgrid>
       <div class="rv story-pics" style="position:relative;">
-        <div class="zoomwrap" style="overflow:hidden;box-shadow:0 40px 80px rgba(20,17,13,.22);"><img src="/assets/home/imgi_20_6P2A7837-819x1024.jpg" alt="A chef hand-shaping fresh dough in the kitchen" loading="lazy" style="width:100%;aspect-ratio:4/5;object-fit:cover;"></div>
-        <div class="zoomwrap offset-pic" style="position:absolute;right:-6%;bottom:-14%;width:52%;overflow:hidden;border:8px solid #F4EDE0;box-shadow:0 30px 60px rgba(20,17,13,.25);"><img src="/assets/story/imgi_31_R6_L0617.jpg" alt="Imported olive oil and fresh tomatoes" loading="lazy" style="width:100%;aspect-ratio:1/1;object-fit:cover;"></div>
+        <div class="zoomwrap" style="overflow:hidden;box-shadow:0 40px 80px rgba(20,17,13,.22);"><img src="assets/home/imgi_20_6P2A7837-819x1024.jpg" alt="A chef hand-shaping fresh dough in the kitchen" loading="lazy" style="width:100%;aspect-ratio:4/5;object-fit:cover;"></div>
+        <div class="zoomwrap offset-pic" style="position:absolute;right:-6%;bottom:-14%;width:52%;overflow:hidden;border:8px solid #F4EDE0;box-shadow:0 30px 60px rgba(20,17,13,.25);"><img src="assets/story/imgi_31_R6_L0617.jpg" alt="Imported olive oil and fresh tomatoes" loading="lazy" style="width:100%;aspect-ratio:1/1;object-fit:cover;"></div>
       </div>
       <div class="rv">
         <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;"><span style="width:30px;height:1px;background:#4E6A43;"></span><span style="font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:#4E6A43;">Family-Owned Since Day One</span></div>
@@ -309,7 +304,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <!-- SIGNATURE DINING -->
   <section style="position:relative;background:#0E0C09;">
     <div data-splitgrid style="align-items:stretch;">
-      <div class="zoomwrap" style="overflow:hidden;min-height:460px;"><img src="/assets/home/imgi_62_R6_L0658.jpg" alt="Coal-fired margherita pizza fresh from the oven" loading="lazy" style="width:100%;height:100%;object-fit:cover;min-height:460px;"></div>
+      <div class="zoomwrap" style="overflow:hidden;min-height:460px;"><img src="assets/home/imgi_62_R6_L0658.jpg" alt="Coal-fired margherita pizza fresh from the oven" loading="lazy" style="width:100%;height:100%;object-fit:cover;min-height:460px;"></div>
       <div style="padding:clamp(38px,4.6vw,72px) clamp(24px,5vw,72px);display:flex;flex-direction:column;justify-content:center;">
         <div class="rv" style="font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:#C6A15B;margin-bottom:14px;">Made By Hand, Every Day</div>
         <h2 class="rv" style="font-size:clamp(30px,4vw,52px);color:#fff;">Signature Dining</h2>
@@ -345,7 +340,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       </div>
       <div data-splitgrid style="gap:24px;">
         <div class="rv lift" style="position:relative;overflow:hidden;min-height:440px;display:flex;">
-          <img src="/assets/home/imgi_57_6P2A1500-2-Large-e1716084390316.jpg" alt="The full bar at Via Sposito Colts Neck with a map of Italy mural" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+          <img src="assets/home/imgi_57_6P2A1500-2-Large-e1716084390316.jpg" alt="The full bar at Via Sposito Colts Neck with a map of Italy mural" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
           <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(12,10,7,.94),rgba(12,10,7,.35) 70%);"></div>
           <div style="position:relative;z-index:2;margin-top:auto;padding:clamp(28px,3.5vw,44px);">
             <div style="font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:#E8A99F;margin-bottom:12px;">Colts Neck Only · Full Bar</div>
@@ -358,7 +353,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           </div>
         </div>
         <div class="rv lift" style="position:relative;overflow:hidden;min-height:440px;display:flex;">
-          <img src="/assets/catering/imgi_50_6P2A9475.jpg" alt="A catered spread of Via Sposito Italian dishes" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+          <img src="assets/catering/imgi_50_6P2A9475.jpg" alt="A catered spread of Via Sposito Italian dishes" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
           <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(12,10,7,.94),rgba(12,10,7,.35) 70%);"></div>
           <div style="position:relative;z-index:2;margin-top:auto;padding:clamp(28px,3.5vw,44px);">
             <div style="font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:#C6A15B;margin-bottom:12px;">Catering &amp; Private Events</div>
@@ -452,7 +447,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
   <!-- FINAL CTA -->
   <section style="position:relative;padding:clamp(80px,11vw,160px) clamp(20px,5vw,64px);text-align:center;overflow:hidden;background:#0E0C09;">
-    <img src="/assets/home/imgi_54_6P2A4422-scaled.jpg" alt="" aria-hidden="true" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.2;">
+    <img src="assets/home/imgi_54_6P2A4422-scaled.jpg" alt="" aria-hidden="true" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.2;">
     <div class="rv" style="position:relative;z-index:2;max-width:780px;margin:0 auto;">
       <h2 style="font-size:clamp(34px,5.6vw,76px);color:#fff;">Come Sit at Our Table</h2>
       <p style="color:#D6CDBA;font-size:17px;margin:22px auto 40px;font-weight:300;">Reserve, order for tonight, or plan your private event with Via Sposito.</p>
@@ -470,7 +465,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <sc-if value="{{ isStory }}" hint-placeholder-val="{{ true }}">
 <div>
   <section style="position:relative;padding:clamp(150px,22vh,260px) clamp(20px,5vw,64px) clamp(70px,10vw,130px);overflow:hidden;">
-    <img src="/assets/story/imgi_28_6P2A7719.jpg" alt="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 62%;">
+    <img src="assets/story/imgi_28_6P2A7719.jpg" alt="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 62%;">
     <div style="position:absolute;inset:0;background:linear-gradient(rgba(12,10,7,.55),rgba(12,10,7,.86));"></div>
     <div style="position:relative;z-index:2;max-width:900px;">
       <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px;"><span style="width:36px;height:1px;background:#C6A15B;"></span><span style="font-size:11.5px;letter-spacing:.34em;text-transform:uppercase;color:#C6A15B;">Our Story</span></div>
@@ -480,7 +475,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
   <section style="background:#F4EDE0;color:#14110D;padding:clamp(64px,8vw,130px) clamp(20px,5vw,64px);">
     <div style="max-width:1160px;margin:0 auto;display:grid;gap:clamp(34px,5vw,70px);align-items:center;" data-splitgrid>
-      <div class="rv zoomwrap" style="overflow:hidden;box-shadow:0 40px 80px rgba(20,17,13,.22);"><img src="/assets/home/story-share.jpg" alt="A shared table of Via Sposito's scratch-made Italian dishes" loading="lazy" style="width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center;"></div>
+      <div class="rv zoomwrap" style="overflow:hidden;box-shadow:0 40px 80px rgba(20,17,13,.22);"><img src="assets/home/story-share.jpg" alt="A shared table of Via Sposito's scratch-made Italian dishes" loading="lazy" style="width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center;"></div>
       <div class="rv">
         <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px;"><span style="width:30px;height:1px;background:#4E6A43;"></span><span style="font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:#4E6A43;">The Via Sposito Way</span></div>
         <h2 style="font-size:clamp(30px,4.4vw,54px);">Rooted in Tradition, Made to Be Shared</h2>
@@ -513,7 +508,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   </section>
 
   <section style="position:relative;padding:clamp(70px,10vw,140px) clamp(20px,5vw,64px);text-align:center;overflow:hidden;background:#0E0C09;">
-    <img src="/assets/story/imgi_56_6P2A7868.jpg" alt="" aria-hidden="true" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.24;">
+    <img src="assets/story/imgi_56_6P2A7868.jpg" alt="" aria-hidden="true" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.24;">
     <div class="rv" style="position:relative;z-index:2;max-width:700px;margin:0 auto;">
       <h2 style="font-size:clamp(32px,5vw,62px);color:#fff;">Come Taste the Tradition</h2>
       <div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:32px;">
@@ -665,7 +660,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
   <!-- PRIVATE EVENTS -->
   <section style="position:relative;padding:clamp(56px,7vw,110px) clamp(20px,5vw,64px);overflow:hidden;background:#0E0C09;">
-    <img src="/assets/catering/imgi_49_6P2A8842.jpg" alt="" aria-hidden="true" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.22;">
+    <img src="assets/catering/imgi_49_6P2A8842.jpg" alt="" aria-hidden="true" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.22;">
     <div class="rv" style="position:relative;z-index:2;max-width:1160px;margin:0 auto;display:grid;gap:clamp(28px,4vw,54px);align-items:center;" data-splitgrid>
       <div>
         <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;"><span style="width:30px;height:1px;background:#C6A15B;"></span><span style="font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:#C6A15B;">Private Events &amp; Catering</span></div>
@@ -991,7 +986,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <sc-if value="{{ isCateringHub }}" hint-placeholder-val="{{ true }}">
 <div>
   <section style="position:relative;padding:clamp(150px,22vh,260px) clamp(20px,5vw,64px) clamp(60px,9vw,110px);overflow:hidden;">
-    <img src="/assets/catering/imgi_49_6P2A8842.jpg" alt="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:viaKen 20s ease-in-out infinite alternate;">
+    <img src="assets/catering/imgi_49_6P2A8842.jpg" alt="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:viaKen 20s ease-in-out infinite alternate;">
     <div style="position:absolute;inset:0;background:linear-gradient(rgba(12,10,7,.55),rgba(12,10,7,.86));"></div>
     <div style="position:relative;z-index:2;max-width:860px;">
       <div style="font-size:11.5px;letter-spacing:.34em;text-transform:uppercase;color:#C6A15B;margin-bottom:16px;">Catering &amp; Private Events</div>
@@ -1182,7 +1177,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
   <section style="background:#14110D;padding:0 clamp(20px,5vw,64px) clamp(24px,3vw,36px);">
     <div class="rv" style="max-width:1160px;margin:0 auto;display:grid;gap:0;overflow:hidden;" data-splitgrid>
-      <div class="zoomwrap" style="overflow:hidden;min-height:360px;"><img src="/assets/home/imgi_73_6P2A1396-2-Large.jpg" alt="Evening wine and dining at Via Sposito Colts Neck" loading="lazy" style="width:100%;height:100%;object-fit:cover;min-height:360px;"></div>
+      <div class="zoomwrap" style="overflow:hidden;min-height:360px;"><img src="assets/home/imgi_73_6P2A1396-2-Large.jpg" alt="Evening wine and dining at Via Sposito Colts Neck" loading="lazy" style="width:100%;height:100%;object-fit:cover;min-height:360px;"></div>
       <div style="padding:clamp(30px,4vw,56px);display:flex;flex-direction:column;justify-content:center;background:#17130E;">
         <div style="font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#B23A2E;">Every Thursday · 6pm–10pm</div>
         <h3 style="font-family:'Sacramento';font-size:58px;color:#fff;line-height:.9;margin-top:8px;">Thursday</h3>
@@ -1206,7 +1201,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <div style="max-width:1160px;margin:0 auto;display:grid;gap:clamp(22px,4vw,40px);align-items:start;" data-splitgrid>
       <div class="rv" style="background:#17130E;border:1px solid rgba(198,161,91,.2);overflow:hidden;display:flex;flex-direction:column;">
         <div style="display:flex;justify-content:center;padding:clamp(20px,3vw,32px) clamp(20px,3vw,32px) 0;">
-          <img src="/assets/events/flight-night.png" alt="Via Sposito Flight Night, flight and food for $35, Wednesdays in Colts Neck" loading="lazy" style="width:100%;max-width:360px;border-radius:4px;">
+          <img src="assets/events/flight-night.png" alt="Via Sposito Flight Night, flight and food for $35, Wednesdays in Colts Neck" loading="lazy" style="width:100%;max-width:360px;border-radius:4px;">
         </div>
         <div style="padding:clamp(20px,3vw,32px);">
           <div style="font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#B23A2E;">Every Wednesday · Colts Neck</div>
@@ -1392,11 +1387,67 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </div>
 </sc-if>
 
+<!-- ========= COLLAB WITH CREATORS ========= -->
+<sc-if value="{{ isCollab }}">
+<div>
+  <section style="position:relative;padding:clamp(140px,20vh,230px) clamp(20px,5vw,64px) clamp(50px,7vw,90px);overflow:hidden;">
+    <img src="assets/home/imgi_66_6P2A1979-Large.jpg" alt="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 45%;">
+    <div style="position:absolute;inset:0;background:linear-gradient(rgba(12,10,7,.62),rgba(12,10,7,.9));"></div>
+    <div style="position:relative;z-index:2;max-width:820px;margin:0 auto;text-align:center;">
+      <div style="display:flex;align-items:center;gap:14px;justify-content:center;margin-bottom:18px;"><span style="width:34px;height:1px;background:#C6A15B;"></span><span style="font-size:11.5px;letter-spacing:.34em;text-transform:uppercase;color:#C6A15B;">Creator Partnerships</span><span style="width:34px;height:1px;background:#C6A15B;"></span></div>
+      <h1 style="font-size:clamp(36px,6vw,80px);color:#fff;font-weight:500;">Collab with Creators</h1>
+      <p style="color:#E4DCCC;font-size:clamp(16px,1.8vw,19px);max-width:600px;margin:22px auto 0;font-weight:300;">Love Via Sposito and love making content? Apply below to collaborate with us across Colts Neck, Old Bridge and Red Bank.</p>
+    </div>
+  </section>
+
+  <section style="background:#F4EDE0;padding:clamp(40px,6vw,80px) clamp(16px,4vw,48px) clamp(60px,8vw,110px);">
+    <div style="max-width:820px;margin:0 auto;background:#fff;border:1px solid #d9cfba;padding:clamp(10px,2vw,20px);">
+      <iframe
+        data-cwc-apply
+        src="{{ collabSrc }}"
+        title="Collab with Creators Application"
+        class="cwc-apply-frame"
+        style="width:100%;border:0;background:transparent;display:block;"
+        scrolling="auto"
+        frameborder="0"
+        allow="clipboard-write"></iframe>
+    </div>
+    <p style="max-width:820px;margin:22px auto 0;text-align:center;font-size:13px;color:#6a6252;">Trouble loading the form? <a href="{{ collabSrc }}" target="_blank" rel="noopener" style="color:#4E6A43;">Open the application in a new tab</a>.</p>
+  </section>
+</div>
+</sc-if>
+
+<!-- ========= THANK YOU / CREATOR SIGNUP ========= -->
+<sc-if value="{{ isThankYouSignup }}">
+<div>
+  <section style="background:#14110D;padding:clamp(130px,18vh,200px) clamp(20px,5vw,64px) clamp(30px,4vw,50px);text-align:center;">
+    <div style="width:60px;height:60px;border-radius:50%;background:#4E6A43;color:#fff;display:flex;align-items:center;justify-content:center;font-size:29px;margin:0 auto 22px;">✓</div>
+    <div style="font-size:11.5px;letter-spacing:.34em;text-transform:uppercase;color:#C6A15B;margin-bottom:14px;">Application Received</div>
+    <h1 style="font-family:'Sacramento';font-size:clamp(52px,8vw,92px);color:#fff;line-height:.85;">Grazie!</h1>
+    <p style="color:#D6CDBA;font-size:clamp(15px,1.7vw,18px);max-width:560px;margin:20px auto 0;font-weight:300;">One last step: create your creator account below to finish setting up your collaboration with Via Sposito.</p>
+  </section>
+
+  <section style="background:#F4EDE0;padding:clamp(30px,4vw,56px) clamp(16px,4vw,48px) clamp(60px,8vw,110px);">
+    <div style="max-width:820px;margin:0 auto;background:#fff;border:1px solid #d9cfba;padding:clamp(10px,2vw,20px);">
+      <iframe
+        id="cwc-success-frame"
+        title="Create Your Creator Account"
+        style="width:1px;min-width:100%;border:0;background:transparent;display:block;"
+        height="600"
+        scrolling="no"
+        frameborder="0"
+        allow="clipboard-write"></iframe>
+    </div>
+    <p style="max-width:820px;margin:22px auto 0;text-align:center;font-size:13px;color:#6a6252;">Need a hand? Email <a href="mailto:viasposito@gmail.com" style="color:#4E6A43;">viasposito@gmail.com</a> or <a href="/collab-with-creators" style="color:#4E6A43;">return to the application</a>.</p>
+  </section>
+</div>
+</sc-if>
+
 <!-- ========= JOIN OUR TEAM ========= -->
 <sc-if value="{{ isJoinTeam }}">
 <div>
   <section style="position:relative;padding:clamp(150px,22vh,250px) clamp(20px,5vw,64px) clamp(60px,8vw,100px);overflow:hidden;">
-    <img src="/assets/home/imgi_20_6P2A7837-819x1024.jpg" alt="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;">
+    <img src="assets/home/imgi_20_6P2A7837-819x1024.jpg" alt="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;">
     <div style="position:absolute;inset:0;background:linear-gradient(rgba(12,10,7,.6),rgba(12,10,7,.88));"></div>
     <div style="position:relative;z-index:2;max-width:900px;margin:0 auto;text-align:center;">
       <div style="display:flex;align-items:center;gap:14px;justify-content:center;margin-bottom:18px;"><span style="width:34px;height:1px;background:#C6A15B;"></span><span style="font-size:11.5px;letter-spacing:.34em;text-transform:uppercase;color:#C6A15B;">Now Hiring</span><span style="width:34px;height:1px;background:#C6A15B;"></span></div>
@@ -1466,7 +1517,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <sc-if value="{{ isThankYou }}">
 <div>
   <section style="position:relative;min-height:78vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:clamp(140px,20vh,220px) clamp(20px,5vw,64px) clamp(70px,10vw,120px);overflow:hidden;">
-    <img src="/assets/story/imgi_28_6P2A7719.jpg" alt="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 62%;">
+    <img src="assets/story/imgi_28_6P2A7719.jpg" alt="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 62%;">
     <div style="position:absolute;inset:0;background:linear-gradient(rgba(12,10,7,.72),rgba(12,10,7,.9));"></div>
     <div class="rv on" style="position:relative;z-index:2;max-width:680px;">
       <div style="width:66px;height:66px;border-radius:50%;background:#4E6A43;color:#fff;display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto 26px;">✓</div>
@@ -1500,7 +1551,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <div style="max-width:1280px;margin:0 auto;">
     <div style="display:grid;gap:44px;" data-el="footgrid">
       <div style="max-width:340px;">
-        <img src="/assets/logo-white.png" alt="Via Sposito" style="height:46px;margin-bottom:18px;">
+        <img src="assets/logo-white.png" alt="Via Sposito" style="height:46px;margin-bottom:18px;">
         <p style="font-size:14px;color:#867e6c;font-weight:300;">A family-owned scratch kitchen serving authentic, old-world Italian cuisine with a modern touch, across Colts Neck, Old Bridge and Red Bank, New Jersey.</p>
         <div style="display:flex;gap:12px;margin-top:22px;">
           <a href="https://www.facebook.com/viasposito/" target="_blank" rel="noopener" aria-label="Facebook" class="lift" style="width:40px;height:40px;border:1px solid rgba(255,255,255,.18);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#C6A15B;" style-hover="background:#C6A15B;color:#0B0906 !important;">
@@ -1529,6 +1580,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       <a href="/events" class="navln" style="font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#B0A890;">Events</a>
       <a href="/gift-cards-awards" class="navln" style="font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#B0A890;">Gift Cards &amp; Awards</a>
       <a href="/join-team" class="navln" style="font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#B0A890;">Join Our Team</a>
+      <a href="/collab-with-creators" class="navln" style="font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#B0A890;">Collab with Creators</a>
       <a href="/contact" class="navln" style="font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#B0A890;">Contact</a>
     </div>
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:24px;font-size:12px;color:#5f584a;">
@@ -1555,8 +1607,8 @@ class Component extends DCLogic {
       hoursShort:'Mon–Thu 12–10 · Fri–Sat 12–11 · Sun 12–9',
       tagline:'Full bar, cocktails, happy hour and USDA Prime dry-aged steaks in an upscale Italian setting.',
       features:['Full bar & craft cocktails','Happy hour & Thursday Night Vibes','USDA Prime dry-aged steaks','Homemade mozzarella & fresh pasta','Coal-fired pizza & seafood','Private events & catering'],
-      note:'', img:'/assets/home/cn-about.jpg', objPos:'center', aboutImg:'/assets/home/cn-about.jpg', aboutPos:'center',
-      hero:'/assets/home/cn-hero.jpg',
+      note:'', img:'assets/home/cn-about.jpg', objPos:'center', aboutImg:'assets/home/cn-about.jpg', aboutPos:'center',
+      hero:'assets/home/cn-hero.jpg',
       seoTitle:'Via Sposito Colts Neck | Italian Restaurant, Full Bar & Dry-Aged Steaks',
       seoDesc:'Scratch-made Italian cuisine, cocktails, dry-aged steaks, fresh pasta, pizza & seafood in Colts Neck, NJ.' },
     'old-bridge':{ slug:'old-bridge', name:'Old Bridge', status:'BYOB', byob:true,
@@ -1569,8 +1621,8 @@ class Component extends DCLogic {
       hoursShort:'Wed–Thu 11:30–9 · Fri–Sat 11:30–10 · Sun 12–8',
       tagline:'A family-friendly BYOB Italian kitchen, scratch pasta, pizza, parmigiana and homemade mozzarella.',
       features:['BYOB, bring your favorite bottle','Scratch Italian kitchen','Family-friendly dining','Coal-fired pizza & pastas','Parmigiana & homemade mozzarella','Catering, private events & online ordering'],
-      note:'', img:'/assets/home/imgi_65_6P2A7539.jpg', objPos:'center 58%',
-      hero:'/assets/home/imgi_62_R6_L0658.jpg',
+      note:'', img:'assets/home/imgi_65_6P2A7539.jpg', objPos:'center 58%',
+      hero:'assets/home/imgi_62_R6_L0658.jpg',
       seoTitle:'Via Sposito Old Bridge | BYOB Italian Restaurant & Scratch Kitchen',
       seoDesc:'A BYOB Italian restaurant in Old Bridge, NJ serving scratch pasta, pizza, parmigiana, homemade mozzarella, catering & private events.' },
     'red-bank':{ slug:'red-bank', name:'Red Bank', status:'BYOB', byob:true,
@@ -1583,8 +1635,8 @@ class Component extends DCLogic {
       hoursShort:'Mon–Thu 11:30–9 · Fri–Sat 11:30–10 · Sun 12–8',
       tagline:'BYOB Broad Street Italian dining, coal-fired pizza, fresh pasta and homemade mozzarella in the heart of Red Bank.',
       features:['BYOB, bring your favorite bottle','Broad Street Red Bank location','Scratch Italian kitchen','Coal-fired pizza & pastas','Parmigiana & homemade mozzarella','Catering, private events & online ordering'],
-      note:'Please note: outdoor seating is not available for reservations.', img:'/assets/home/rb-card.jpg', objPos:'center',
-      hero:'/assets/home/rb-hero.jpg',
+      note:'Please note: outdoor seating is not available for reservations.', img:'assets/home/rb-card.jpg', objPos:'center',
+      hero:'assets/home/rb-hero.jpg',
       seoTitle:'Via Sposito Red Bank | BYOB Italian Restaurant on Broad Street',
       seoDesc:'BYOB Italian dining in Red Bank, NJ, scratch pastas, coal-fired pizza, homemade mozzarella, catering, private events & takeout.' },
   };
@@ -1595,46 +1647,46 @@ class Component extends DCLogic {
   GALPLACEHOLDER = [];
   GAL = {
     'colts-neck':[
-      ['/assets/private-events/cn-01.jpg','Private party room set for a celebration at Via Sposito Colts Neck'],
-      ['/assets/private-events/cn-02.jpg','Elegant black and gold place settings in the Colts Neck private room'],
-      ['/assets/private-events/cn-03.jpg','Balloon arch backdrop for a milestone birthday at Colts Neck'],
-      ['/assets/private-events/cn-04.jpg','Baby shower gift and favor display at Via Sposito Colts Neck'],
-      ['/assets/private-events/cn-05.jpg','Holiday-decorated private dining room at Colts Neck'],
-      ['/assets/private-events/cn-06.jpg','Long banquet table with floral centerpieces in the private room'],
-      ['/assets/private-events/cn-07.jpg','Feathered centerpieces and charger plates set for a party'],
-      ['/assets/private-events/cn-08.jpg','Sage green table runner and place settings for a shower'],
-      ['/assets/private-events/cn-09.jpg','Private event room with uplighting and Venetian mural'],
-      ['/assets/private-events/cn-10.jpg','Welcome sign and dessert display for a baby shower'],
-      ['/assets/private-events/cn-11.jpg','Round table set with florals and photo favors'],
-      ['/assets/private-events/cn-12.jpg','Guest favors wrapped at each place setting'],
-      ['/assets/private-events/cn-13.jpg','Full private room set with white linens and red accents'],
-      ['/assets/private-events/cn-14.jpg','Pink and gold balloon display for a christening celebration'],
-      ['/assets/private-events/cn-15.jpg','Pastel place settings with decorated cookies for a party'],
+      ['assets/private-events/cn-01.jpg','Private party room set for a celebration at Via Sposito Colts Neck'],
+      ['assets/private-events/cn-02.jpg','Elegant black and gold place settings in the Colts Neck private room'],
+      ['assets/private-events/cn-03.jpg','Balloon arch backdrop for a milestone birthday at Colts Neck'],
+      ['assets/private-events/cn-04.jpg','Baby shower gift and favor display at Via Sposito Colts Neck'],
+      ['assets/private-events/cn-05.jpg','Holiday-decorated private dining room at Colts Neck'],
+      ['assets/private-events/cn-06.jpg','Long banquet table with floral centerpieces in the private room'],
+      ['assets/private-events/cn-07.jpg','Feathered centerpieces and charger plates set for a party'],
+      ['assets/private-events/cn-08.jpg','Sage green table runner and place settings for a shower'],
+      ['assets/private-events/cn-09.jpg','Private event room with uplighting and Venetian mural'],
+      ['assets/private-events/cn-10.jpg','Welcome sign and dessert display for a baby shower'],
+      ['assets/private-events/cn-11.jpg','Round table set with florals and photo favors'],
+      ['assets/private-events/cn-12.jpg','Guest favors wrapped at each place setting'],
+      ['assets/private-events/cn-13.jpg','Full private room set with white linens and red accents'],
+      ['assets/private-events/cn-14.jpg','Pink and gold balloon display for a christening celebration'],
+      ['assets/private-events/cn-15.jpg','Pastel place settings with decorated cookies for a party'],
     ],
     'old-bridge':[
-      ['/assets/private-events/ob-01.jpg','Minnie Mouse balloon display for a first birthday at Via Sposito Old Bridge'],
-      ['/assets/private-events/ob-02.jpg','Long banquet table with lavender napkins and rose centerpieces'],
-      ['/assets/private-events/ob-03.jpg','Gold and white balloons above a lavender-draped party table'],
-      ['/assets/private-events/ob-04.jpg','Lavender place settings with dusty rose table runner by the window'],
-      ['/assets/private-events/ob-05.jpg','Two long party tables set with lavender linens and florals'],
-      ['/assets/private-events/ob-06.jpg','Two-tier birthday cake with dessert display and greenery'],
-      ['/assets/private-events/ob-07.jpg','Dessert table with cake pops, cupcakes and decorated cookies'],
-      ['/assets/private-events/ob-v1.mp4','Video tour of a first birthday party setup at Old Bridge'],
-      ['/assets/private-events/ob-v2.mp4','Video of the private dining room set for a celebration'],
-      ['/assets/private-events/ob-v3.mp4','Video of lavender table settings and centerpieces'],
-      ['/assets/private-events/ob-v4.mp4','Video of the dessert and cake display'],
-      ['/assets/private-events/ob-v5.mp4','Video of a party setup in the Old Bridge dining room'],
+      ['assets/private-events/ob-01.jpg','Minnie Mouse balloon display for a first birthday at Via Sposito Old Bridge'],
+      ['assets/private-events/ob-02.jpg','Long banquet table with lavender napkins and rose centerpieces'],
+      ['assets/private-events/ob-03.jpg','Gold and white balloons above a lavender-draped party table'],
+      ['assets/private-events/ob-04.jpg','Lavender place settings with dusty rose table runner by the window'],
+      ['assets/private-events/ob-05.jpg','Two long party tables set with lavender linens and florals'],
+      ['assets/private-events/ob-06.jpg','Two-tier birthday cake with dessert display and greenery'],
+      ['assets/private-events/ob-07.jpg','Dessert table with cake pops, cupcakes and decorated cookies'],
+      ['assets/private-events/ob-v1.mp4','Video tour of a first birthday party setup at Old Bridge'],
+      ['assets/private-events/ob-v2.mp4','Video of the private dining room set for a celebration'],
+      ['assets/private-events/ob-v3.mp4','Video of lavender table settings and centerpieces'],
+      ['assets/private-events/ob-v4.mp4','Video of the dessert and cake display'],
+      ['assets/private-events/ob-v5.mp4','Video of a party setup in the Old Bridge dining room'],
     ],
     'red-bank':[
-      ['/assets/private-events/rb-01.jpg','Long communal table set for a private party at Via Sposito Red Bank'],
-      ['/assets/private-events/rb-02.jpg','Rustic dining room with pizza peel wall at Red Bank'],
-      ['/assets/private-events/rb-03.jpg','Banquet seating along the brick wall in the Red Bank dining room'],
-      ['/assets/private-events/rb-04.jpg','Communal table set beside the Broad Street windows'],
-      ['/assets/private-events/rb-05.jpg','Celebration table with floral centerpieces and favors'],
-      ['/assets/private-events/rb-06.jpg','Dessert table with balloon garland at Via Sposito Red Bank'],
-      ['/assets/private-events/rb-07.jpg','Party table set with yellow florals and guest favors'],
-      ['/assets/private-events/rb-08.jpg','Farmhouse tables arranged for a group celebration'],
-      ['/assets/private-events/rb-09.jpg','Private dining setup along the banquette at Red Bank'],
+      ['assets/private-events/rb-01.jpg','Long communal table set for a private party at Via Sposito Red Bank'],
+      ['assets/private-events/rb-02.jpg','Rustic dining room with pizza peel wall at Red Bank'],
+      ['assets/private-events/rb-03.jpg','Banquet seating along the brick wall in the Red Bank dining room'],
+      ['assets/private-events/rb-04.jpg','Communal table set beside the Broad Street windows'],
+      ['assets/private-events/rb-05.jpg','Celebration table with floral centerpieces and favors'],
+      ['assets/private-events/rb-06.jpg','Dessert table with balloon garland at Via Sposito Red Bank'],
+      ['assets/private-events/rb-07.jpg','Party table set with yellow florals and guest favors'],
+      ['assets/private-events/rb-08.jpg','Farmhouse tables arranged for a group celebration'],
+      ['assets/private-events/rb-09.jpg','Private dining setup along the banquette at Red Bank'],
     ],
   };
   ABOUT = {
@@ -1669,6 +1721,11 @@ class Component extends DCLogic {
     this._scroll = ()=>{ const s = window.scrollY>40; if(s!==this.state.scrolled) this.setState({scrolled:s}); };
     window.addEventListener('scroll', this._scroll, {passive:true});
     this._io = new IntersectionObserver((es)=>{ es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('on'); this._io.unobserve(e.target); } }); }, {threshold:.12});
+    if(!this._cwcMsg){
+      var self = this;
+      this._cwcMsg = function(e){ self.cwcResize(e); };
+      window.addEventListener('message', this._cwcMsg);
+    }
     this.afterRender();
     const enabled = this.props.popupEnabled !== false;
     if(enabled && !sessionStorage.getItem('viaPopupDismissed')){
@@ -1691,6 +1748,7 @@ class Component extends DCLogic {
       const root = this.el || document;
       const pop = root.querySelector('[data-popup]');
       if(pop) pop.style.display = (this.state.popupOpen && this.state.route==='home') ? 'flex' : 'none';
+      this.mountCwcSuccess(root);
       const lb = root.querySelector('[data-lightbox-media]');
       if(lb){
         const a = this.state.loc ? (this.GAL[this.state.loc]||[]) : [];
@@ -1782,6 +1840,10 @@ class Component extends DCLogic {
         d:'Contact Via Sposito. Phone numbers, addresses, hours and inquiry forms for each of our three New Jersey Italian restaurants.' },
       'join-team': { t:'Join Our Team'+B+' | Restaurant Jobs in Colts Neck, Old Bridge & Red Bank NJ',
         d:'Now hiring at Via Sposito. Apply for bartender, pizza chef, line cook and kitchen staff positions at our Colts Neck, Old Bridge and Red Bank Italian restaurants.' },
+      'collab-with-creators': { t:'Collab with Creators'+B+' | Creator Partnerships in NJ',
+        d:'Apply to collaborate with Via Sposito. We partner with food and lifestyle creators across our Colts Neck, Old Bridge and Red Bank Italian restaurants.' },
+      'thank-you-signup': { t:'Create Your Creator Account'+B,
+        d:'Thank you for applying to collaborate with Via Sposito. Finish setting up your creator account to complete your application.', noindex:true },
       'thank-you': { t:'Thank You'+B+' | We Received Your Message',
         d:'Thank you for reaching out to Via Sposito. Our team has received your submission and will follow up with you shortly.', noindex:true }
     };
@@ -1919,6 +1981,82 @@ class Component extends DCLogic {
     el.textContent = JSON.stringify(payload);
   }
 
+  // Generalized: resizes whichever Collab-with-Creators iframe is on the page.
+  cwcResize(e){
+    if(!e.data || typeof e.data !== 'object') return;
+    if(e.data.type !== 'cwc-apply-height' || !e.data.height) return;
+    var frames = [document.getElementById('cwc-success-frame'), document.querySelector('[data-cwc-apply]')];
+    var target = null;
+    for(var i=0;i<frames.length;i++){
+      var f = frames[i];
+      if(!f) continue;
+      try{ if(e.source && f.contentWindow && e.source === f.contentWindow){ target = f; break; } }catch(err){}
+      if(!target) target = f;
+    }
+    if(target) target.style.height = e.data.height + 'px';
+  }
+
+  cwcHostParams(){
+    // 1. Parameters passed through the URL hash.
+    try{
+      var h = new URLSearchParams((window.location.hash||'').replace(/^#/,''));
+      if(h.get('cwc_ref') || h.get('ref') || h.get('email')) return h;
+    }catch(e){}
+    // 2. Parameters on the current Thank-You page URL.
+    try{
+      var self = new URLSearchParams(window.location.search);
+      if(self.get('cwc_ref') || self.get('email')) return self;
+    }catch(e){}
+    // 3. Same-origin parent page, when available.
+    try{
+      var pq = window.parent && window.parent.location && window.parent.location.search;
+      if(pq){
+        var p2 = new URLSearchParams(pq);
+        if(p2.get('cwc_ref') || p2.get('email')) return p2;
+      }
+    }catch(e){}
+    // 4. Referring page URL as a recovery fallback.
+    try{
+      if(document.referrer) return new URL(document.referrer).searchParams;
+    }catch(e){}
+    return new URLSearchParams();
+  }
+
+  mountCwcSuccess(root){
+    var f = root.querySelector('#cwc-success-frame');
+    if(!f || f.getAttribute('data-cwc-mounted')) return;
+    f.setAttribute('data-cwc-mounted','1');
+
+    var host = this.cwcHostParams();
+    var p = new URLSearchParams();
+    p.set('ref', host.get('cwc_ref') || host.get('ref') || 'via-sposito');
+    var email = host.get('email');
+    if(email) p.set('email', email);
+    f.src = 'https://collabwithcreators.com/apply/success?' + p.toString();
+
+    this.fireCwcLead();
+  }
+
+  // Lead conversion fires only for a genuine submission redirect.
+  fireCwcLead(){
+    if(this._cwcLeadFired) return;
+    var q;
+    try{ q = new URLSearchParams(window.location.search); }catch(e){ return; }
+    var status = q.get('cwc_status');
+    var ref = q.get('cwc_ref');
+    var path = (window.location.pathname||'').replace(/\/+$/,'') || '/';
+    if(path !== '/thank-you-signup') return;
+    if(status !== 'submitted') return;
+    if(ref && ref !== 'via-sposito') return;
+    this._cwcLeadFired = true;
+    // No email or other PII is exposed to advertising tools.
+    try{
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event:'cwc_creator_lead', cwc_status:'submitted', cwc_ref:'via-sposito', form_name:'Collab with Creators' });
+    }catch(e){}
+    try{ if(typeof window.fbq === 'function') window.fbq('track','Lead',{ content_name:'Collab with Creators', cwc_ref:'via-sposito' }); }catch(e){}
+  }
+
   SHEET_ENDPOINT(){ return 'https://script.google.com/macros/s/AKfycbwulhXkAU0O1AqDulJnYqUkaM27bHWgIIwakqn1bp5jXIy43ugXRN_CktgfExL6B7P0qA/exec'; }
   submitForm(key, formType){ return (e)=>{
     e.preventDefault();
@@ -1950,7 +2088,7 @@ class Component extends DCLogic {
   card(s,idx){ const l=this.LOC[s]; return { slug:s, no:String(idx+1).padStart(2,'0'), name:l.name, status:l.status, byob:l.byob, address:l.address, short:l.short, phone:l.phone, phoneHref:l.phoneHref, reserveUrl:l.reserveUrl, orderUrl:l.orderUrl, reviewUrl:l.reviewUrl, mapUrl:l.mapUrl, tagline:l.tagline, note:l.note, hasNote:!!l.note, img:l.img, objPos:l.objPos||'center', badgeBg:l.byob?'#6E8B5E':'#B23A2E', locHref:'/locations/'+s, menuHref:'/menus/'+s, cateringHref:'/catering-private-events/'+s, contactHref:'/contact/'+s, hoursRows:l.hours.map(h=>({d:h[0],t:h[1]})) }; }
 
   sync(){
-    const routeKeys = ['home','our-story','locations','reservations','order-online','menus','catering-private-events','events','gift-cards-awards','contact','join-team','thank-you'];
+    const routeKeys = ['home','our-story','locations','reservations','order-online','menus','catering-private-events','events','gift-cards-awards','contact','join-team','collab-with-creators','thank-you-signup','thank-you'];
     const locSlugs = ['colts-neck','old-bridge','red-bank'];
     const parts = (location.pathname||'').split('/').filter(Boolean);
     let route = 'home', loc = null;
@@ -1971,7 +2109,7 @@ class Component extends DCLogic {
     const r = this.state.route, loc = this.state.loc;
     const cur = loc ? this.LOC[loc] : null;
     const dd = (k)=> this.state.openDrop===k ? 'block':'none';
-    const flat = cur ? { name:cur.name, status:cur.status, byob:cur.byob, address:cur.address, short:cur.short, phone:cur.phone, phoneHref:cur.phoneHref, reserveUrl:cur.reserveUrl, orderUrl:cur.orderUrl, reviewUrl:cur.reviewUrl, mapUrl:cur.mapUrl, mapEmbed:'https://www.google.com/maps?q='+encodeURIComponent(cur.address)+'&output=embed', tagline:cur.tagline, note:cur.note, hasNote:!!cur.note, hero:cur.hero, img:cur.img, aboutImg:cur.aboutImg||cur.img, aboutPos:cur.aboutPos||cur.objPos||'center', isCN:cur.slug==='colts-neck', reserveLabel:'Reserve '+cur.name, orderLabel:'Order '+cur.name, menuHref:'/menus/'+cur.slug, cateringHref:'/catering-private-events/'+cur.slug, contactHref:'/contact/'+cur.slug, locHref:'/locations/'+cur.slug, hoursRows:cur.hours.map(h=>({d:h[0],t:h[1]})), features:cur.features.map(f=>({t:f})), about:(this.ABOUT[cur.slug]||[]).map(p=>({p})), heroImg:React.createElement('img',{src:cur.hero,alt:'','aria-hidden':'true',loading:'eager',style:{position:'absolute',inset:0,width:'100%',height:'100%',objectFit:'cover',animation:'viaKen 20s ease-in-out infinite alternate'}}) } : { hero:'/assets/hero-poster.jpg', img:'/assets/hero-poster.jpg', heroImg:null };
+    const flat = cur ? { name:cur.name, status:cur.status, byob:cur.byob, address:cur.address, short:cur.short, phone:cur.phone, phoneHref:cur.phoneHref, reserveUrl:cur.reserveUrl, orderUrl:cur.orderUrl, reviewUrl:cur.reviewUrl, mapUrl:cur.mapUrl, mapEmbed:'https://www.google.com/maps?q='+encodeURIComponent(cur.address)+'&output=embed', tagline:cur.tagline, note:cur.note, hasNote:!!cur.note, hero:cur.hero, img:cur.img, aboutImg:cur.aboutImg||cur.img, aboutPos:cur.aboutPos||cur.objPos||'center', isCN:cur.slug==='colts-neck', reserveLabel:'Reserve '+cur.name, orderLabel:'Order '+cur.name, menuHref:'/menus/'+cur.slug, cateringHref:'/catering-private-events/'+cur.slug, contactHref:'/contact/'+cur.slug, locHref:'/locations/'+cur.slug, hoursRows:cur.hours.map(h=>({d:h[0],t:h[1]})), features:cur.features.map(f=>({t:f})), about:(this.ABOUT[cur.slug]||[]).map(p=>({p})), heroImg:React.createElement('img',{src:cur.hero,alt:'','aria-hidden':'true',loading:'eager',style:{position:'absolute',inset:0,width:'100%',height:'100%',objectFit:'cover',animation:'viaKen 20s ease-in-out infinite alternate'}}) } : { hero:'assets/hero-poster.jpg', img:'assets/hero-poster.jpg', heroImg:null };
     const hub = this.order.map((s,i)=>this.card(s,i));
     var ty = (function(self){
       var d = null;
@@ -2005,12 +2143,14 @@ class Component extends DCLogic {
       {key:'order', label:'Order Online', items:this.order.map(s=>({label:this.LOC[s].name, href:this.LOC[s].orderUrl, target:'_blank'}))},
       {key:'menus', label:'Menus', items:this.order.map(s=>({label:this.LOC[s].name, href:'/menus/'+s, target:'_self'}))},
       {key:'catering', label:'Private Events', items:this.order.map(s=>({label:this.LOC[s].name, href:'/catering-private-events/'+s, target:'_self'}))},
-      {key:'contact', label:'Contact', items:this.order.map(s=>({label:this.LOC[s].name, href:'/contact/'+s, target:'_self'}))},
+      {key:'contact', label:'Contact', items:this.order.map(s=>({label:this.LOC[s].name, href:'/contact/'+s, target:'_self'})).concat([{label:'Collab with Us', href:'/collab-with-creators', target:'_self'}])},
     ].map(g=>({ ...g, open:this.state.mobileAcc===g.key?'block':'none', sign:this.state.mobileAcc===g.key?'–':'+', toggle:()=>this.setState(st=>({mobileAcc:st.mobileAcc===g.key?null:g.key})) }));
 
     return {
       isHome:r==='home', isStory:r==='our-story',
       isThankYou:r==='thank-you', isJoinTeam:r==='join-team',
+      isCollab:r==='collab-with-creators', isThankYouSignup:r==='thank-you-signup',
+      collabSrc:'https://collabwithcreators.com/apply?ref=via-sposito&redirectUrl=' + encodeURIComponent('https://viasposito.com/thank-you-signup'),
       isLocationsHub:r==='locations'&&!loc, isLocationDetail:r==='locations'&&!!loc,
       isReservations:r==='reservations', isOrder:r==='order-online',
       isMenusHub:r==='menus'&&!loc, isMenuDetail:r==='menus'&&!!loc,
@@ -2028,8 +2168,8 @@ class Component extends DCLogic {
       ],
       careersFormDisplay:careersDone?'none':'block', careersThanksDisplay:careersDone?'block':'none', submitCareers:this.submitForm('careers','Careers'),
       menuKinds:kinds, isDining:mkind==='dining', isCateringKind:mkind==='catering', isPartyKind:mkind==='party',
-      cateringNote:cat.note, cateringGroups:cat.groups, cateringPdf:'/menus-pdf/Catering Menu - '+(cur?cur.name:'')+'.pdf',
-      partyIntro:party.intro, partyPackages:party.packages, partyExtras:party.extras, partyHasExtras:party.hasExtras, partyFooter:party.footer, partyPdf:'/menus-pdf/Party Packages - '+(cur?cur.name:'')+'.pdf',
+      cateringNote:cat.note, cateringGroups:cat.groups, cateringPdf:'menus-pdf/Catering Menu - '+(cur?cur.name:'')+'.pdf',
+      partyIntro:party.intro, partyPackages:party.packages, partyExtras:party.extras, partyHasExtras:party.hasExtras, partyFooter:party.footer, partyPdf:'menus-pdf/Party Packages - '+(cur?cur.name:'')+'.pdf',
       menuSwitch:this.order.map(s=>({name:this.LOC[s].name, href:'/menus/'+s, active:s===loc, bg:s===loc?'#C6A15B':'transparent', color:s===loc?'#14110D':'#D6CDBA', border:s===loc?'#C6A15B':'rgba(255,255,255,.22)'})),
       currentLoc:loc, locOptions:this.order.map(s=>({slug:s, name:this.LOC[s].name})),
       onLocSelect:(e)=>this.navigate('/menus/'+e.target.value),
@@ -2055,9 +2195,9 @@ class Component extends DCLogic {
         {no:'vii',title:'Homemade Desserts',desc:'Cannoli, Tiramisu, Cheesecake & more.'},
       ],
       eventCards:[
-        {img:'/assets/home/imgi_73_6P2A1396-2-Large.jpg',alt:'Evening wine and dining',tag:'Every Thursday · Colts Neck',title:'Thursday Night Vibes',desc:'Half-priced drinks, live music & the patio, 6–10pm.'},
-        {img:'/assets/home/imgi_66_6P2A1979-Large.jpg',alt:'Cocktails and dessert at the bar',tag:'Bar & Cocktails',title:'Live Music Nights',desc:'Craft cocktails and live music at the full bar.'},
-        {img:'/assets/catering/imgi_49_6P2A8842.jpg',alt:'Seasonal Italian specials',tag:'Seasonal',title:'Chef\u2019s Specials',desc:'Ever-changing specials that keep it exciting.'},
+        {img:'assets/home/imgi_73_6P2A1396-2-Large.jpg',alt:'Evening wine and dining',tag:'Every Thursday · Colts Neck',title:'Thursday Night Vibes',desc:'Half-priced drinks, live music & the patio, 6–10pm.'},
+        {img:'assets/home/imgi_66_6P2A1979-Large.jpg',alt:'Cocktails and dessert at the bar',tag:'Bar & Cocktails',title:'Live Music Nights',desc:'Craft cocktails and live music at the full bar.'},
+        {img:'assets/catering/imgi_49_6P2A8842.jpg',alt:'Seasonal Italian specials',tag:'Seasonal',title:'Chef\u2019s Specials',desc:'Ever-changing specials that keep it exciting.'},
       ],
       liveMusic:(function(){
         var all=[
@@ -2104,9 +2244,5 @@ class Component extends DCLogic {
   }
 }
 </script>
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MB8HNPR4"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
 </body>
 </html>
