@@ -1723,6 +1723,9 @@ class Component extends DCLogic {
   };
 
   componentDidMount(){
+    var cr=document.createElement('script');cr.type='text/javascript';
+    cr.src='//cdn.callrail.com/companies/810798184/e72ef99bbc36bac1eca7/12/swap.js';
+    document.body.appendChild(cr);
     this.sync();
     this._pop = ()=>this.sync();
     window.addEventListener('popstate', this._pop);

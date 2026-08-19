@@ -74,7 +74,6 @@
   @media(max-width:600px){.cwc-apply-frame{min-height:1500px;}}
   @media(max-width:420px){.cwc-apply-frame{min-height:1700px;}}
 </style>
-<<<<<<< HEAD
 <!-- Meta Pixel Code -->
 <script>
 !function(f,b,e,v,n,t,s)
@@ -93,8 +92,6 @@ fbq('track', 'PageView');
 src="https://www.facebook.com/tr?id=173394664260111&ev=PageView&noscript=1"/>
 </noscript>
 <!-- End Meta Pixel Code -->
-=======
->>>>>>> 2d16a909285a99dffb3a37581f1c4ae2e6f03c04
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -1726,6 +1723,9 @@ class Component extends DCLogic {
   };
 
   componentDidMount(){
+    var cr=document.createElement('script');cr.type='text/javascript';
+    cr.src='//cdn.callrail.com/companies/810798184/e72ef99bbc36bac1eca7/12/swap.js';
+    document.body.appendChild(cr);
     this.sync();
     this._pop = ()=>this.sync();
     window.addEventListener('popstate', this._pop);
