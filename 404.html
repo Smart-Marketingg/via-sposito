@@ -798,7 +798,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <div class="rv" style="display:flex;flex-direction:column;">
           <a href="{{ c.orderUrl }}" target="_blank" rel="noopener" class="zoomwrap" style="display:block;overflow:hidden;aspect-ratio:4/3;"><img src="{{ c.img }}" alt="{{ c.name }}" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:{{ c.objPos }};"></a>
           <div style="padding:24px 0 0;display:flex;flex-direction:column;flex:1;">
-            <div style="display:flex;align-items:baseline;gap:14px;"><h2 style="font-size:32px;color:#fff;">{{ c.name }}</h2><span style="font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#9a9075;">{{ c.status }}</span></div>
+            <div style="display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;"><h2 style="font-size:32px;color:#fff;">{{ c.name }}</h2><span style="font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#9a9075;">{{ c.status }}</span></div>
+            <sc-if value="{{ c.hasSpecials }}" hint-placeholder-val="{{ false }}">
+              <a href="#redbank-specials" class="lift" style="display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin-top:12px;padding:8px 14px;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;color:#C6A15B;border:1px solid rgba(198,161,91,.55);" style-hover="background:rgba(198,161,91,.12);">New · Weekly Specials ↓</a>
+            </sc-if>
             <p style="font-size:14px;color:#9a9075;margin:12px 0;flex:1;">{{ c.tagline }}</p>
             <div style="display:flex;gap:10px;">
               <a href="{{ c.orderUrl }}" target="_blank" rel="noopener" class="lift" style="flex:1;text-align:center;padding:15px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#14110D;background:#C6A15B;font-weight:500;" style-hover="background:#d5b473;">Order {{ c.name }}</a>
@@ -807,6 +810,44 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           </div>
         </div>
       </sc-for>
+    </div>
+  </section>
+  <!-- RED BANK WEEKLY SPECIALS -->
+  <section id="redbank-specials" style="background:#F1E9D8;padding:clamp(64px,9vw,110px) clamp(20px,5vw,64px);">
+    <div style="max-width:1160px;margin:0 auto;">
+      <div style="text-align:center;margin-bottom:clamp(36px,5vw,56px);">
+        <div style="font-size:11.5px;letter-spacing:.34em;text-transform:uppercase;color:#8A6A2F;margin-bottom:14px;">Red Bank · Every Week</div>
+        <h2 style="font-size:clamp(34px,4.6vw,58px);color:#14110D;font-weight:500;">Weekly Specials</h2>
+        <p style="color:#6b6250;font-size:15px;max-width:520px;margin:16px auto 0;font-weight:300;">Great food. Great rewards. Only at Via Sposito Red Bank — for pickup or delivery.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;">
+        <div style="background:#FBF6EA;border:1px solid #D2C6AE;padding:34px 28px;display:flex;flex-direction:column;gap:14px;">
+          <div style="width:58px;height:58px;border-radius:50%;background:#14110D;color:#EDE6D6;display:flex;align-items:center;justify-content:center;font-size:13px;letter-spacing:.14em;font-weight:500;">MON</div>
+          <h3 style="font-size:21px;color:#14110D;line-height:1.25;">Double the Points. Double the Reward.</h3>
+          <p style="font-size:14px;color:#6b6250;line-height:1.7;flex:1;">Loyalty members get <strong style="color:#14110D;">double points</strong> every Monday.</p>
+        </div>
+        <div style="background:#FBF6EA;border:1px solid #D2C6AE;padding:34px 28px;display:flex;flex-direction:column;gap:14px;">
+          <div style="width:58px;height:58px;border-radius:50%;background:#14110D;color:#EDE6D6;display:flex;align-items:center;justify-content:center;font-size:13px;letter-spacing:.14em;font-weight:500;">TUE</div>
+          <h3 style="font-size:21px;color:#14110D;line-height:1.25;">20% Off Online Orders</h3>
+          <p style="font-size:14px;color:#6b6250;line-height:1.7;flex:1;">Enjoy <strong style="color:#14110D;">20% off</strong> your online order every Tuesday.</p>
+        </div>
+        <div style="background:#FBF6EA;border:1px solid #D2C6AE;padding:34px 28px;display:flex;flex-direction:column;gap:14px;">
+          <div style="width:58px;height:58px;border-radius:50%;background:#14110D;color:#EDE6D6;display:flex;align-items:center;justify-content:center;font-size:13px;letter-spacing:.14em;font-weight:500;">WED</div>
+          <h3 style="font-size:21px;color:#14110D;line-height:1.25;">Margherita Pizza Night</h3>
+          <div style="align-self:flex-start;padding:6px 12px;background:#4E6A43;color:#fff;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;">2 12&quot; Pizzas for $25</div>
+          <p style="font-size:14px;color:#6b6250;line-height:1.7;flex:1;">Bring home two Margherita 12&quot; pizzas for just <strong style="color:#14110D;">$25 + tax</strong> every Wednesday. <em>Toppings available for additional charge.</em></p>
+        </div>
+        <div style="background:#FBF6EA;border:1px solid #D2C6AE;padding:34px 28px;display:flex;flex-direction:column;gap:14px;">
+          <div style="width:58px;height:58px;border-radius:50%;background:#14110D;color:#EDE6D6;display:flex;align-items:center;justify-content:center;font-size:13px;letter-spacing:.14em;font-weight:500;">THU</div>
+          <h3 style="font-size:21px;color:#14110D;line-height:1.25;">$30 Pasta Night</h3>
+          <div style="align-self:flex-start;padding:6px 12px;background:#4E6A43;color:#fff;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;">2 Pastas. Your Way. Just $30 + Tax</div>
+          <p style="font-size:14px;color:#6b6250;line-height:1.7;flex:1;">Choose two pastas with your choice of <strong style="color:#14110D;">vodka sauce or pomodoro sauce</strong>, then make it your own with <strong style="color:#14110D;">grilled chicken or crispy chicken</strong>.</p>
+        </div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:center;margin-top:clamp(30px,4vw,44px);">
+        <a href="https://order.toasttab.com/online/viasposito-redbank" target="_blank" rel="noopener" class="lift" style="padding:16px 32px;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:#14110D;background:#C6A15B;" style-hover="background:#d5b473;">Order Red Bank</a>
+        <span style="font-size:12px;letter-spacing:.08em;color:#8f8674;">20 Broad Street, Red Bank · Pickup or delivery</span>
+      </div>
     </div>
   </section>
 </div>
@@ -2106,7 +2147,7 @@ class Component extends DCLogic {
     try{ sessionStorage.setItem('viaLastSubmit', JSON.stringify({formType:formType, loc:loc, slug:this.state.loc||''})); }catch(err){}
     this.navigate('/thank-you');
   }; }
-  card(s,idx){ const l=this.LOC[s]; return { slug:s, no:String(idx+1).padStart(2,'0'), name:l.name, status:l.status, byob:l.byob, address:l.address, short:l.short, phone:l.phone, phoneHref:l.phoneHref, reserveUrl:l.reserveUrl, orderUrl:l.orderUrl, reviewUrl:l.reviewUrl, mapUrl:l.mapUrl, tagline:l.tagline, note:l.note, hasNote:!!l.note, img:l.img, objPos:l.objPos||'center', badgeBg:l.byob?'#6E8B5E':'#B23A2E', locHref:'/locations/'+s, menuHref:'/menus/'+s, cateringHref:'/catering-private-events/'+s, contactHref:'/contact/'+s, hoursRows:l.hours.map(h=>({d:h[0],t:h[1]})) }; }
+  card(s,idx){ const l=this.LOC[s]; return { slug:s, hasSpecials:s==='red-bank', no:String(idx+1).padStart(2,'0'), name:l.name, status:l.status, byob:l.byob, address:l.address, short:l.short, phone:l.phone, phoneHref:l.phoneHref, reserveUrl:l.reserveUrl, orderUrl:l.orderUrl, reviewUrl:l.reviewUrl, mapUrl:l.mapUrl, tagline:l.tagline, note:l.note, hasNote:!!l.note, img:l.img, objPos:l.objPos||'center', badgeBg:l.byob?'#6E8B5E':'#B23A2E', locHref:'/locations/'+s, menuHref:'/menus/'+s, cateringHref:'/catering-private-events/'+s, contactHref:'/contact/'+s, hoursRows:l.hours.map(h=>({d:h[0],t:h[1]})) }; }
 
   sync(){
     const routeKeys = ['home','our-story','locations','reservations','order-online','menus','catering-private-events','events','gift-cards-awards','contact','join-team','collab-with-creators','thank-you-signup','thank-you'];
