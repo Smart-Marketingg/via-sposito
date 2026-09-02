@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
+<base href="/">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="support.js"></script>
@@ -1783,7 +1784,7 @@ class Component extends DCLogic {
         this.setState({popupOpen:true});
         const root = this.el || document;
         const p = root.querySelector('[data-popup]');
-        if(p && this.state.route==='home') p.style.display='flex';
+        if(p) p.style.display='flex';
       }, (this.props.popupDelay!=null?this.props.popupDelay:2)*1000);
     }
   }
@@ -1796,7 +1797,7 @@ class Component extends DCLogic {
     this._rt = setTimeout(()=>{
       const root = this.el || document;
       const pop = root.querySelector('[data-popup]');
-      if(pop) pop.style.display = (this.state.popupOpen && this.state.route==='home') ? 'flex' : 'none';
+      if(pop) pop.style.display = this.state.popupOpen ? 'flex' : 'none';
       this.mountCwcSuccess(root);
       const lb = root.querySelector('[data-lightbox-media]');
       if(lb){
@@ -2230,7 +2231,7 @@ class Component extends DCLogic {
       ddLocations:dd('locations'), ddMenus:dd('menus'), ddCatering:dd('catering'), ddContact:dd('contact'),
       toggleMobile:()=>this.setState(s=>({mobileOpen:!s.mobileOpen})), closeMobile:()=>this.setState({mobileOpen:false}),
       mobShift:this.state.mobileOpen?'0':'100%', mobOverlayOpacity:this.state.mobileOpen?'1':'0', mobPointer:this.state.mobileOpen?'auto':'none', mobileGroups,
-      showPopup:!!(this.state.popupOpen && r==='home'),
+      showPopup:!!this.state.popupOpen,
       dismissPopup:()=>{ sessionStorage.setItem('viaPopupDismissed','1'); const root=this.el||document; const p=root.querySelector('[data-popup]'); if(p) p.style.display='none'; clearTimeout(this._pt); this.setState({popupOpen:false}); },
       stop:(e)=>{ e.stopPropagation(); },
       marquee:['Homemade Mozzarella','Coal-Fired Pizza','House-Made Pasta','Dry-Aged Steaks','Fresh Fish','Antipasto','Homemade Bread','Cannoli & Tiramisu'],
