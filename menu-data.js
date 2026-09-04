@@ -560,7 +560,7 @@
         { key: "dinner", label: "Dinner", pdf: "menus-pdf/Dinner Menu - Colts Neck.pdf", sections: cnDinner },
         { key: "dessert", label: "Dessert", pdf: "menus-pdf/Desserts Menu - Colts Neck.pdf", sections: cnDessert },
         { key: "happy-hour", label: "Happy Hour", pdf: "menus-pdf/Happy Hour Menu - Colts Neck.pdf", sections: cnHappyHour },
-        { key: "wine", label: "Wine & Cocktails", pdf: "menus-pdf/Wine & Cocktails Menu - Colts Neck.pdf", sections: cnWine },
+        { key: "wine", label: "Wine & Cocktails", pdf: "menus-pdf/Wine and Cocktails Menu - Colts Neck.pdf", sections: cnWine },
       ],
     },
     "old-bridge": {
