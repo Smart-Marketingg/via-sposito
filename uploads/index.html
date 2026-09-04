@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
+<base href="/">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="support.js"></script>
@@ -211,16 +212,29 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 <!-- ============ POPUP ============ -->
 <div data-popup style="display:none;position:fixed;inset:0;z-index:300;align-items:center;justify-content:center;padding:20px;background:rgba(8,7,5,.74);backdrop-filter:blur(6px);animation:viaFade .4s both;" onClick="{{ dismissPopup }}">
-  <div onClick="{{ stop }}" style="position:relative;width:min(400px,100%);background:#14110D;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.6);border:1px solid rgba(198,161,91,.4);animation:viaPop .5s cubic-bezier(.16,1,.3,1) both;">
-    <button aria-label="Close" onClick="{{ dismissPopup }}" style="position:absolute;top:12px;right:14px;z-index:2;background:rgba(20,17,13,.7);color:#fff;border:none;width:30px;height:30px;border-radius:50%;font-size:18px;cursor:pointer;line-height:1;">×</button>
-    <a href="https://www.carsandsocial.com/event-details/via26" target="_blank" rel="noopener" onClick="{{ dismissPopup }}" style="display:block;">
-      <img src="assets/summer-soiree-flyer.jpeg" alt="Summer Soirée at Via Sposito Colts Neck — Wednesday September 2nd, 6–9:30PM, with Cars &amp; Social. 323 Route 34, Colts Neck NJ." style="display:block;width:100%;max-height:min(62vh,540px);object-fit:cover;object-position:top;">
-    </a>
-    <div style="padding:20px 22px 22px;text-align:center;">
-      <div style="font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:#C6A15B;margin-bottom:6px;text-wrap:balance;">Wednesday · September 2nd · 6–9:30PM</div>
-      <div style="font-family:'Cormorant Garamond',serif;font-size:24px;color:#EDE6D6;margin-bottom:14px;text-wrap:balance;">Summer Soirée at Via&nbsp;Sposito Colts&nbsp;Neck</div>
-      <a href="https://www.carsandsocial.com/event-details/via26" target="_blank" rel="noopener" onClick="{{ dismissPopup }}" class="lift" style="display:block;padding:14px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#14110D;background:#C6A15B;font-weight:500;" style-hover="background:#d5b473;">Reserve Your Experience</a>
-      <div style="margin-top:14px;font-size:11.5px;color:#8a8067;">323 NJ-34, Colts Neck · with Cars &amp; Social</div>
+  <div onClick="{{ stop }}" style="position:relative;width:min(430px,100%);background:linear-gradient(#FBF8F1,#F1E9D8);overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.6);border:1px solid rgba(198,161,91,.4);animation:viaPop .5s cubic-bezier(.16,1,.3,1) both;">
+    <button aria-label="Close" onClick="{{ dismissPopup }}" style="position:absolute;top:12px;right:14px;z-index:2;background:rgba(20,17,13,.55);color:#fff;border:none;width:30px;height:30px;border-radius:50%;font-size:18px;cursor:pointer;line-height:1;">×</button>
+    <div style="height:5px;background:linear-gradient(90deg,#6E8B5E 0 33%,#fff 33% 66%,#B23A2E 66%);"></div>
+    <div style="padding:34px 30px 30px;text-align:center;">
+      <img src="assets/logo-color.png" alt="Via Sposito" style="height:42px;margin:0 auto 6px;">
+      <div style="font-size:10.5px;letter-spacing:.34em;text-transform:uppercase;color:#4E6A43;margin-bottom:20px;">Italian Kitchen · Colts Neck</div>
+      <div style="font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:#B23A2E;margin-bottom:2px;">Every Thursday</div>
+      <div style="font-family:'Sacramento',cursive;font-size:62px;line-height:.8;color:#14110D;">Thursday</div>
+      <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:26px;color:#6E8B5E;margin-top:2px;">Night Vibes</div>
+      <div style="font-size:13px;letter-spacing:.26em;color:#8a8067;margin:10px 0 18px;">6PM – 10PM</div>
+      <p style="font-size:14.5px;color:#4a4436;max-width:300px;margin:0 auto 22px;">Start your weekend at Via. Ladies half-priced drinks, live music, and the kitchen you already love.</p>
+      <div style="display:flex;justify-content:center;gap:22px;margin-bottom:26px;">
+        <div><div style="font-family:'Cormorant Garamond';font-size:19px;font-weight:600;color:#14110D;">½ Price</div><div style="font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:#8a8067;">Drinks</div></div>
+        <div style="width:1px;background:rgba(0,0,0,.12);"></div>
+        <div><div style="font-family:'Cormorant Garamond';font-size:19px;font-weight:600;color:#14110D;">Live</div><div style="font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:#8a8067;">Music</div></div>
+        <div style="width:1px;background:rgba(0,0,0,.12);"></div>
+        <div><div style="font-family:'Cormorant Garamond';font-size:19px;font-weight:600;color:#14110D;">Patio</div><div style="font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:#8a8067;">Open</div></div>
+      </div>
+      <div style="display:flex;gap:10px;">
+        <a href="https://tables.toasttab.com/restaurants/b9334974-750a-4875-a274-af3c2fb11c47/findTime" target="_blank" rel="noopener" onClick="{{ dismissPopup }}" class="lift" style="flex:1;padding:14px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:#4E6A43;font-weight:500;">Reserve Colts Neck</a>
+        <a href="/events" onClick="{{ dismissPopup }}" class="lift" style="flex:1;padding:14px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#14110D;border:1px solid #C6A15B;font-weight:500;">View Events</a>
+      </div>
+      <div style="margin-top:18px;font-size:11.5px;color:#8a8067;">323 NJ-34, Colts Neck · <a href="tel:+17328075700" style="color:#B23A2E;">732.807.5700</a></div>
     </div>
   </div>
 </div>
@@ -1783,7 +1797,7 @@ class Component extends DCLogic {
         this.setState({popupOpen:true});
         const root = this.el || document;
         const p = root.querySelector('[data-popup]');
-        if(p && this.state.route==='home') p.style.display='flex';
+        if(p) p.style.display='flex';
       }, (this.props.popupDelay!=null?this.props.popupDelay:2)*1000);
     }
   }
@@ -1796,7 +1810,7 @@ class Component extends DCLogic {
     this._rt = setTimeout(()=>{
       const root = this.el || document;
       const pop = root.querySelector('[data-popup]');
-      if(pop) pop.style.display = (this.state.popupOpen && this.state.route==='home') ? 'flex' : 'none';
+      if(pop) pop.style.display = this.state.popupOpen ? 'flex' : 'none';
       this.mountCwcSuccess(root);
       const lb = root.querySelector('[data-lightbox-media]');
       if(lb){
@@ -2230,7 +2244,7 @@ class Component extends DCLogic {
       ddLocations:dd('locations'), ddMenus:dd('menus'), ddCatering:dd('catering'), ddContact:dd('contact'),
       toggleMobile:()=>this.setState(s=>({mobileOpen:!s.mobileOpen})), closeMobile:()=>this.setState({mobileOpen:false}),
       mobShift:this.state.mobileOpen?'0':'100%', mobOverlayOpacity:this.state.mobileOpen?'1':'0', mobPointer:this.state.mobileOpen?'auto':'none', mobileGroups,
-      showPopup:!!(this.state.popupOpen && r==='home'),
+      showPopup:!!this.state.popupOpen,
       dismissPopup:()=>{ sessionStorage.setItem('viaPopupDismissed','1'); const root=this.el||document; const p=root.querySelector('[data-popup]'); if(p) p.style.display='none'; clearTimeout(this._pt); this.setState({popupOpen:false}); },
       stop:(e)=>{ e.stopPropagation(); },
       marquee:['Homemade Mozzarella','Coal-Fired Pizza','House-Made Pasta','Dry-Aged Steaks','Fresh Fish','Antipasto','Homemade Bread','Cannoli & Tiramisu'],
