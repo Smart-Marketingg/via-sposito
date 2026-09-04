@@ -648,7 +648,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       </div>
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-bottom:30px;">
         <h3 style="font-size:clamp(24px,3.4vw,38px);">{{ activeLabel }}</h3>
-        <a href="{{ activePdf }}" target="_blank" rel="noopener" class="lift" style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#4E6A43;border:1px solid #4E6A43;padding:11px 18px;" style-hover="background:#4E6A43;color:#fff !important;">Download PDF</a>
+        <sc-if value="{{ hasPdf }}" hint-placeholder-val="{{ false }}"><a href="{{ activePdf }}" target="_blank" rel="noopener" class="lift" style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#4E6A43;border:1px solid #4E6A43;padding:11px 18px;" style-hover="background:#4E6A43;color:#fff !important;">Download PDF</a></sc-if>
       </div>
       <sc-for list="{{ activeSections }}" as="sec" hint-placeholder-count="4">
         <div class="rv" style="margin-bottom:40px;">
@@ -912,7 +912,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <div style="max-width:820px;margin:0 auto;">
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-bottom:36px;">
         <h2 style="font-size:clamp(30px,4.4vw,50px);">{{ activeLabel }}</h2>
-        <a href="{{ activePdf }}" target="_blank" rel="noopener" class="lift" style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#4E6A43;border:1px solid #4E6A43;padding:11px 18px;" style-hover="background:#4E6A43;color:#fff !important;">Download PDF</a>
+        <sc-if value="{{ hasPdf }}" hint-placeholder-val="{{ false }}"><a href="{{ activePdf }}" target="_blank" rel="noopener" class="lift" style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#4E6A43;border:1px solid #4E6A43;padding:11px 18px;" style-hover="background:#4E6A43;color:#fff !important;">Download PDF</a></sc-if>
       </div>
       <sc-for list="{{ activeSections }}" as="sec" hint-placeholder-count="4">
         <div class="rv" style="margin-bottom:44px;">
@@ -2221,7 +2221,7 @@ class Component extends DCLogic {
       isEvents:r==='events', isGift:r==='gift-cards-awards',
       isContactHub:r==='contact'&&!loc, isContactDetail:r==='contact'&&!!loc,
       hdrBg, hdrShadow, cur:flat, hub,
-      menuTabs, activeSections, activeLabel, activePdf,
+      menuTabs, activeSections, activeLabel, activePdf, hasPdf:!!activePdf,
       tyKicker: ty.kicker, tyMessage: ty.message, tyPhoneHref: ty.phoneHref, tyCallLabel: ty.callLabel,
       positions:[
         {no:'i',title:'Bartender',desc:'Craft cocktails and Italian wine at our Colts Neck full bar.'},
