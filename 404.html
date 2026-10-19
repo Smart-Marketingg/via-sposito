@@ -212,29 +212,27 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 <!-- ============ POPUP ============ -->
 <div data-popup style="display:none;position:fixed;inset:0;z-index:300;align-items:center;justify-content:center;padding:20px;background:rgba(8,7,5,.74);backdrop-filter:blur(6px);animation:viaFade .4s both;" onClick="{{ dismissPopup }}">
-  <div onClick="{{ stop }}" style="position:relative;width:min(430px,100%);background:linear-gradient(#FBF8F1,#F1E9D8);overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.6);border:1px solid rgba(198,161,91,.4);animation:viaPop .5s cubic-bezier(.16,1,.3,1) both;">
+  <div onClick="{{ stop }}" style="position:relative;width:min(430px,100%);background:#2A1A12;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.6);border:1px solid rgba(198,161,91,.4);animation:viaPop .5s cubic-bezier(.16,1,.3,1) both;">
+    <div style="position:absolute;inset:-40px;background:url('assets/home/cn-hero.jpg') center/cover;filter:blur(4px) saturate(1.25) sepia(.25);transform:scale(1.06);"></div>
+    <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,20,10,.7) 0%,rgba(60,28,12,.6) 45%,rgba(28,14,8,.88) 100%);"></div>
     <button aria-label="Close" onClick="{{ dismissPopup }}" style="position:absolute;top:12px;right:14px;z-index:2;background:rgba(20,17,13,.55);color:#fff;border:none;width:30px;height:30px;border-radius:50%;font-size:18px;cursor:pointer;line-height:1;">×</button>
-    <div style="height:5px;background:linear-gradient(90deg,#6E8B5E 0 33%,#fff 33% 66%,#B23A2E 66%);"></div>
-    <div style="padding:34px 30px 30px;text-align:center;">
-      <img src="assets/logo-color.png" alt="Via Sposito" style="height:42px;margin:0 auto 6px;">
-      <div style="font-size:10.5px;letter-spacing:.34em;text-transform:uppercase;color:#4E6A43;margin-bottom:20px;">Italian Kitchen · Colts Neck</div>
-      <div style="font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:#B23A2E;margin-bottom:2px;">Every Thursday</div>
-      <div style="font-family:'Sacramento',cursive;font-size:62px;line-height:.8;color:#14110D;">Thursday</div>
-      <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:26px;color:#6E8B5E;margin-top:2px;">Night Vibes</div>
-      <div style="font-size:13px;letter-spacing:.26em;color:#8a8067;margin:10px 0 18px;">6PM – 10PM</div>
-      <p style="font-size:14.5px;color:#4a4436;max-width:300px;margin:0 auto 22px;">Start your weekend at Via. Ladies half-priced drinks, live music, and the kitchen you already love.</p>
-      <div style="display:flex;justify-content:center;gap:22px;margin-bottom:26px;">
-        <div><div style="font-family:'Cormorant Garamond';font-size:19px;font-weight:600;color:#14110D;">½ Price</div><div style="font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:#8a8067;">Drinks</div></div>
-        <div style="width:1px;background:rgba(0,0,0,.12);"></div>
-        <div><div style="font-family:'Cormorant Garamond';font-size:19px;font-weight:600;color:#14110D;">Live</div><div style="font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:#8a8067;">Music</div></div>
-        <div style="width:1px;background:rgba(0,0,0,.12);"></div>
-        <div><div style="font-family:'Cormorant Garamond';font-size:19px;font-weight:600;color:#14110D;">Patio</div><div style="font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:#8a8067;">Open</div></div>
+    <div style="position:relative;padding:34px 30px 28px;text-align:center;color:#fff;">
+      <img src="assets/logo-white.png" alt="Via Sposito" style="height:40px;margin:0 auto 6px;">
+      <div style="font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:#F3E9DA;margin-bottom:22px;">Italian Restaurant</div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:60px;line-height:.85;letter-spacing:.02em;color:#F8F1E6;font-weight:500;">OCTOBER</div>
+      <div style="font-family:'Sacramento',cursive;font-size:64px;line-height:.7;color:#E07A2F;margin-top:-6px;transform:rotate(-4deg);">Feast</div>
+      <div style="display:flex;justify-content:center;align-items:center;gap:14px;margin:22px auto 0;padding:10px 16px;border:1px solid rgba(255,255,255,.75);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#fff;">
+        <span>Wednesday, October 28th</span><span style="width:1px;height:14px;background:rgba(255,255,255,.6);"></span><span>6PM</span>
       </div>
-      <div style="display:flex;gap:10px;">
-        <a href="https://tables.toasttab.com/restaurants/b9334974-750a-4875-a274-af3c2fb11c47/findTime" target="_blank" rel="noopener" onClick="{{ dismissPopup }}" class="lift" style="flex:1;padding:14px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:#4E6A43;font-weight:500;">Reserve Colts Neck</a>
-        <a href="/events" onClick="{{ dismissPopup }}" class="lift" style="flex:1;padding:14px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#14110D;border:1px solid #C6A15B;font-weight:500;">View Events</a>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:24px 0 24px;">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:8px;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><div style="font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:#fff;line-height:1.35;">Live<br>Music</div></div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:8px;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h18"/><path d="M4 17a8 8 0 0 1 16 0"/><path d="M12 9V7"/><circle cx="12" cy="6" r="1"/></svg><div style="font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:#fff;line-height:1.35;">Multi-Course<br>Fall Menu</div></div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:8px;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16l-8 9z"/><path d="M12 13v7"/><path d="M8 20h8"/></svg><div style="font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:#fff;line-height:1.35;">Cocktails</div></div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:8px;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 3 7 5 7 10a7 7 0 0 1-14 0c0-5 4-7 7-10z"/><path d="M12 13v8"/></svg><div style="font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:#fff;line-height:1.35;">Cigars<br>and More</div></div>
       </div>
-      <div style="margin-top:18px;font-size:11.5px;color:#8a8067;">323 NJ-34, Colts Neck · <a href="tel:+17328075700" style="color:#B23A2E;">732.807.5700</a></div>
+      <a href="https://tables.toasttab.com/restaurants/b9334974-750a-4875-a274-af3c2fb11c47/findTime" target="_blank" rel="noopener" onClick="{{ dismissPopup }}" class="lift" style="display:block;padding:15px 18px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#fff;background:#D9731F;border:1px solid rgba(255,255,255,.7);font-weight:500;" style-hover="background:#e4852f;">Book Your Reservations Today</a>
+      <a href="/events" onClick="{{ popupToEvents }}" style="display:inline-block;margin-top:12px;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#F3E9DA;text-decoration:underline;text-underline-offset:3px;">View all events</a>
+      <div style="margin-top:14px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#F3E9DA;">323 Route 34, Colts Neck, 07722 · <a href="tel:+17328075700" style="color:#fff;">732.807.5700</a></div>
     </div>
   </div>
 </div>
@@ -2278,6 +2276,7 @@ class Component extends DCLogic {
       showPopup:!!(this.state.popupOpen && r==='home'),
       dismissPopup:()=>{ sessionStorage.setItem('viaPopupDismissed','1'); const root=this.el||document; const p=root.querySelector('[data-popup]'); if(p) p.style.display='none'; clearTimeout(this._pt); this.setState({popupOpen:false}); },
       stop:(e)=>{ e.stopPropagation(); },
+      popupToEvents:(e)=>{ e.preventDefault(); e.stopPropagation(); sessionStorage.setItem('viaPopupDismissed','1'); clearTimeout(this._pt); const root=this.el||document; const p=root.querySelector('[data-popup]'); if(p) p.style.display='none'; this.state.popupOpen=false; this.navigate('/events'); },
       marquee:['Homemade Mozzarella','Coal-Fired Pizza','House-Made Pasta','Dry-Aged Steaks','Fresh Fish','Antipasto','Homemade Bread','Cannoli & Tiramisu'],
       highlights:[
         {no:'i',title:'Homemade Mozzarella',desc:'Pulled fresh by hand every morning.'},
