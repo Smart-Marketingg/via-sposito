@@ -1680,7 +1680,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;100%&quot;,&quot;height&quot;:760},&quot;popupEnabled&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Popup&quot;},&quot;popupDelay&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:2,&quot;min&quot;:0,&quot;max&quot;:10,&quot;step&quot;:1,&quot;unit&quot;:&quot;s&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Popup&quot;}}">
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;100%&quot;,&quot;height&quot;:760},&quot;popupExpires&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;2026-10-29T03:59:59Z&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Popup&quot;},&quot;popupEnabled&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Popup&quot;},&quot;popupDelay&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:2,&quot;min&quot;:0,&quot;max&quot;:10,&quot;step&quot;:1,&quot;unit&quot;:&quot;s&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Popup&quot;}}">
 class Component extends DCLogic {
   state = { route:'home', loc:null, scrolled:false, mobileOpen:false, openDrop:null, mobileAcc:null, popupOpen:false, menuTab:{}, menuKind:{}, submitted:{}, lightbox:null };
 
@@ -1818,7 +1818,10 @@ class Component extends DCLogic {
       window.addEventListener('message', this._cwcMsg);
     }
     this.afterRender();
-    const enabled = this.props.popupEnabled !== false;
+    // Popup auto-expires: hidden once the event date has passed (Eastern Time), no redeploy needed.
+    const expires = this.props.popupExpires || '2026-10-29T03:59:59Z';
+    const live = Date.now() < Date.parse(expires);
+    const enabled = this.props.popupEnabled !== false && live;
     if(enabled && !sessionStorage.getItem('viaPopupDismissed')){
       this._pt = setTimeout(()=>{
         if(sessionStorage.getItem('viaPopupDismissed')) return;
