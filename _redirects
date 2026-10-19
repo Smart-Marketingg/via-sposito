@@ -1,1 +1,8 @@
+# Hosting-only pages
+/index.html    /    301
+/admin         /crm 200
+/admin/        /crm 200
+/crm.html      /admin 301
+
+# Clean URLs for the single-page site (must stay last)
 /*    /index.html   200

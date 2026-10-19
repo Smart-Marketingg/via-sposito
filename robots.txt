@@ -1,4 +1,10 @@
 User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /admin/
+Disallow: /crm
+Disallow: /crm.html
+Disallow: /thank-you
+Disallow: /thank-you-signup
 
 Sitemap: https://viasposito.com/sitemap.xml

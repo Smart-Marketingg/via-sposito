@@ -1,5 +1,12 @@
 RewriteEngine On
 RewriteBase /
+RewriteRule ^admin/?$ /crm.html [L]
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule . /index.html [L]
+<Files "crm.html">
+  Header set X-Robots-Tag "noindex, nofollow"
+  Header set Cache-Control "no-store"
+  Header set X-Frame-Options "DENY"
+  Header set Referrer-Policy "no-referrer"
+</Files>

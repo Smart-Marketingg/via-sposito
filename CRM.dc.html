@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<script>(function(){try{if(document.querySelector('base'))return;var b=document.createElement('base');b.href=location.href.split('#')[0].split('?')[0].replace(/[^/]*$/,'');document.head.insertBefore(b,document.head.firstChild);}catch(e){}})();</script>
+<title>CRM | Via Sposito</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="config.js"></script>
+<script src="crm-store.js"></script>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{background:#14110D;color:#D6CDBA;font-family:'Jost',sans-serif;font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;}
+  h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:500;line-height:1.1;}
+  a{color:#C6A15B;text-decoration:none;}a:hover{color:#d5b473;}
+  button,input,select,textarea{font-family:'Jost',sans-serif;font-size:14px;color:#EDE6D6;}
+  button{cursor:pointer;}
+  input::placeholder,textarea::placeholder{color:#6f6755;}
+  select option{background:#17130E;color:#EDE6D6;}
+  input[type=date]::-webkit-calendar-picker-indicator{filter:invert(.8);}
+  :focus-visible{outline:2px solid #C6A15B;outline-offset:2px;}
+  [data-layout]{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start;}
+  [data-layout="split"]{grid-template-columns:minmax(0,1fr) 380px;}
+  [data-panel="side"]{position:fixed;top:84px;right:max(clamp(16px,3vw,32px),calc((100vw - 1400px)/2 + 32px));width:380px;max-height:calc(100vh - 100px);overflow:auto;z-index:50;}
+  [data-panel="drawer"]{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);z-index:60;overflow:auto;box-shadow:-30px 0 80px rgba(0,0,0,.6);}
+  [data-cards]{display:none;}
+  [data-board]{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;}
+  [data-locboard]{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
+  [data-stepper]{display:grid;grid-template-columns:repeat(5,1fr);}
+  @keyframes crmFade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @media (max-width:980px){
+    [data-layout="split"]{grid-template-columns:minmax(0,1fr);}
+    [data-panel]{position:fixed!important;inset:0!important;width:100%!important;max-height:none!important;z-index:70;}
+    [data-board]{grid-template-columns:1fr;}
+    [data-locboard]{grid-template-columns:1fr;}
+    [data-table]{display:none;}
+    [data-cards]{display:grid;}
+    [data-overview]{grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+    [data-toolbar]{flex-direction:column;align-items:stretch!important;}
+    [data-toolbar] > *{width:100%;}
+    [data-hdr-actions] span[data-label]{display:none;}
+  }
+</style>
+</helmet>
+
+<div style="min-height:100vh;background:#14110D;overflow-x:hidden;">
+
+<!-- ============ SIGN IN ============ -->
+<sc-if value="{{ showSignIn }}" hint-placeholder-val="{{ true }}">
+<div style="min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at top,#1d1710 0%,#14110D 60%);">
+  <div style="width:min(420px,100%);background:#17130E;border:1px solid rgba(198,161,91,.25);padding:40px 34px;animation:crmFade .5s both;">
+    <div style="height:4px;background:linear-gradient(90deg,#6E8B5E 0 33%,#fff 33% 66%,#B23A2E 66%);margin:-40px -34px 32px;"></div>
+    <img src="assets/logo-white.png" alt="Via Sposito" style="height:40px;display:block;">
+    <div style="font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:#C6A15B;margin-top:12px;">Guest &amp; Lead CRM</div>
+    <h1 style="font-size:36px;color:#fff;margin-top:14px;">Sign in</h1>
+    <sc-if value="{{ phaseSignin }}" hint-placeholder-val="{{ true }}">
+      <p style="color:#9a9075;font-size:13.5px;margin-top:8px;">Enter an approved email address and we will send you a one-time sign-in link.</p>
+      <form onSubmit="{{ sendLink }}" style="display:grid;gap:18px;margin-top:26px;">
+        <div><label for="crm-email" style="display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8f8674;margin-bottom:8px;">Email</label><input id="crm-email" type="email" required autocomplete="email" value="{{ email }}" onChange="{{ setEmail }}" placeholder="you@viasposito.com" style="width:100%;padding:11px 2px;background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,.2);color:#EDE6D6;font-size:15px;" style-focus="border-bottom-color:#C6A15B;outline:none;"></div>
+        <label style="display:flex;align-items:flex-start;gap:10px;font-size:13px;color:#B0A890;cursor:pointer;"><input type="checkbox" checked="{{ remember }}" onChange="{{ toggleRemember }}" style="margin-top:3px;accent-color:#C6A15B;width:16px;height:16px;">Keep me signed in on this device for 30 days</label>
+        <sc-if value="{{ hasError }}"><div style="font-size:13px;color:#e0786c;border:1px solid rgba(178,58,46,.5);padding:10px 12px;">{{ error }}</div></sc-if>
+        <button type="submit" disabled="{{ busy }}" style="padding:15px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#14110D;background:#C6A15B;border:none;font-weight:500;" style-hover="background:#d5b473;">{{ sendLabel }}</button>
+      </form>
+      <sc-if value="{{ showDemo }}"><button onClick="{{ startDemo }}" style="margin-top:14px;width:100%;padding:13px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#C6A15B;background:transparent;border:1px solid rgba(198,161,91,.5);" style-hover="background:rgba(198,161,91,.1);">Preview with sample data</button></sc-if>
+    </sc-if>
+    <sc-if value="{{ phaseSent }}">
+      <div style="margin-top:22px;border:1px solid rgba(198,161,91,.3);padding:18px;">
+        <div style="font-family:'Cormorant Garamond';font-size:24px;color:#fff;">Check your inbox</div>
+        <p style="color:#9a9075;font-size:13.5px;margin-top:6px;">If <strong style="color:#D6CDBA;">{{ email }}</strong> is approved, a sign-in link is on its way. It expires in 15 minutes and works once. Check spam if it does not arrive.</p>
+      </div>
+      <button onClick="{{ backToSignin }}" style="margin-top:16px;background:none;border:none;color:#C6A15B;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:0;">Use a different email</button>
+    </sc-if>
+    <sc-if value="{{ phaseLoading }}">
+      <p style="color:#9a9075;font-size:13.5px;margin-top:10px;">{{ loadingLabel }}</p>
+    </sc-if>
+  </div>
+</div>
+</sc-if>
+
+<!-- ============ APP ============ -->
+<sc-if value="{{ showApp }}">
+<header style="position:sticky;top:0;z-index:40;background:rgba(20,17,13,.94);backdrop-filter:blur(10px);border-bottom:1px solid rgba(198,161,91,.2);">
+  <div style="max-width:1400px;margin:0 auto;padding:12px clamp(16px,3vw,32px);display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+    <img src="assets/logo-white.png" alt="Via Sposito" style="height:30px;">
+    <div style="font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:#C6A15B;">CRM</div>
+    <div style="flex:1;min-width:120px;display:flex;align-items:center;gap:8px;font-size:12px;color:#8f8674;"><span style="width:7px;height:7px;border-radius:50%;background:{{ syncDot }};flex:none;"></span><span>{{ syncLabel }}</span></div>
+    <div data-hdr-actions style="display:flex;gap:8px;">
+      <button onClick="{{ refresh }}" title="Refresh" style="display:flex;align-items:center;gap:7px;padding:9px 13px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#D6CDBA;background:transparent;border:1px solid rgba(255,255,255,.2);" style-hover="border-color:#C6A15B;color:#fff;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg><span data-label>Refresh</span></button>
+      <button onClick="{{ exportCsv }}" title="Export CSV" style="display:flex;align-items:center;gap:7px;padding:9px 13px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#D6CDBA;background:transparent;border:1px solid rgba(255,255,255,.2);" style-hover="border-color:#C6A15B;color:#fff;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span data-label>Export CSV</span></button>
+      <button onClick="{{ lock }}" title="Lock" style="display:flex;align-items:center;gap:7px;padding:9px 13px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#14110D;background:#C6A15B;border:1px solid #C6A15B;" style-hover="background:#d5b473;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span data-label>Lock</span></button>
+    </div>
+  </div>
+</header>
+
+<main style="max-width:1400px;margin:0 auto;padding:24px clamp(16px,3vw,32px) 80px;">
+  <sc-if value="{{ isDemo }}"><div style="margin-bottom:16px;padding:10px 14px;border:1px solid rgba(198,161,91,.35);font-size:12.5px;color:#C6A15B;">Preview mode: showing sample data. Nothing here is saved.</div></sc-if>
+
+  <!-- overview -->
+  <div data-overview style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;">
+    <sc-for list="{{ overview }}" as="o" hint-placeholder-count="5">
+      <button onClick="{{ o.onClick }}" style="text-align:left;background:#17130E;border:1px solid rgba(198,161,91,.18);padding:16px 18px;" style-hover="border-color:rgba(198,161,91,.5);">
+        <div style="font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#8f8674;">{{ o.label }}</div>
+        <div style="font-family:'Cormorant Garamond';font-size:38px;line-height:1;color:#fff;margin-top:8px;">{{ o.value }}</div>
+      </button>
+    </sc-for>
+  </div>
+
+  <!-- toolbar -->
+  <div data-toolbar style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:22px;padding:14px 0;border-top:1px solid rgba(198,161,91,.2);border-bottom:1px solid rgba(198,161,91,.2);">
+    <div style="display:flex;border:1px solid rgba(198,161,91,.4);">
+      <button onClick="{{ viewList }}" style="padding:9px 16px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;border:none;background:{{ listBg }};color:{{ listFg }};">List</button>
+      <button onClick="{{ viewBoard }}" style="padding:9px 16px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;border:none;background:{{ boardBg }};color:{{ boardFg }};">Pipeline</button>
+      <button onClick="{{ viewLocs }}" style="padding:9px 16px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;border:none;background:{{ locsBg }};color:{{ locsFg }};">Locations</button>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;">
+      <sc-for list="{{ formTabs }}" as="ft" hint-placeholder-count="4">
+        <button onClick="{{ ft.onClick }}" style="padding:9px 12px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;border:1px solid {{ ft.border }};background:{{ ft.bg }};color:{{ ft.fg }};">{{ ft.label }} <span style="opacity:.7;">{{ ft.count }}</span></button>
+      </sc-for>
+    </div>
+    <select value="{{ stage }}" onChange="{{ setStage }}" aria-label="Stage" style="padding:9px 10px;background:#17130E;border:1px solid rgba(255,255,255,.2);font-size:12.5px;">
+      <sc-for list="{{ stageOptions }}" as="so" hint-placeholder-count="6"><option value="{{ so.value }}">{{ so.label }}</option></sc-for>
+    </select>
+    <select value="{{ date }}" onChange="{{ setDate }}" aria-label="Date" style="padding:9px 10px;background:#17130E;border:1px solid rgba(255,255,255,.2);font-size:12.5px;">
+      <sc-for list="{{ dateOptions }}" as="d" hint-placeholder-count="11"><option value="{{ d.value }}">{{ d.label }}</option></sc-for>
+    </select>
+    <sc-if value="{{ isCustom }}">
+      <div style="display:flex;gap:6px;align-items:center;">
+        <input type="date" value="{{ from }}" onChange="{{ setFrom }}" aria-label="From" style="padding:8px 10px;background:#17130E;border:1px solid rgba(255,255,255,.2);font-size:12.5px;">
+        <span style="color:#8f8674;">to</span>
+        <input type="date" value="{{ to }}" onChange="{{ setTo }}" aria-label="To" style="padding:8px 10px;background:#17130E;border:1px solid rgba(255,255,255,.2);font-size:12.5px;">
+      </div>
+    </sc-if>
+    <input type="search" value="{{ q }}" onChange="{{ setQ }}" placeholder="Search name, email, phone, message" style="flex:1;min-width:200px;padding:9px 12px;background:#17130E;border:1px solid rgba(255,255,255,.2);font-size:13px;">
+    <sc-if value="{{ hasFilters }}"><button onClick="{{ clearFilters }}" style="padding:9px 12px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;background:none;border:none;color:#C6A15B;">Clear filters</button></sc-if>
+  </div>
+
+  <!-- LIST VIEW -->
+  <sc-if value="{{ isList }}" hint-placeholder-val="{{ true }}">
+    <div data-layout="{{ layoutMode }}" style="margin-top:20px;">
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;"><div style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#8f8674;">{{ resultLabel }}</div></div>
+        <sc-if value="{{ isEmpty }}"><div style="padding:60px 20px;text-align:center;border:1px dashed rgba(198,161,91,.3);color:#8f8674;">No submissions match these filters.</div></sc-if>
+        <sc-if value="{{ notEmpty }}" hint-placeholder-val="{{ true }}">
+          <table data-table style="width:100%;border-collapse:collapse;background:#17130E;border:1px solid rgba(198,161,91,.18);">
+            <thead><tr style="font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#8f8674;text-align:left;">
+              <th style="padding:12px 14px;border-bottom:1px solid rgba(198,161,91,.2);font-weight:500;">Contact</th>
+              <th style="padding:12px 14px;border-bottom:1px solid rgba(198,161,91,.2);font-weight:500;">Form</th>
+              <th style="padding:12px 14px;border-bottom:1px solid rgba(198,161,91,.2);font-weight:500;">Interest</th>
+              <th style="padding:12px 14px;border-bottom:1px solid rgba(198,161,91,.2);font-weight:500;">Stage</th>
+              <th style="padding:12px 14px;border-bottom:1px solid rgba(198,161,91,.2);font-weight:500;white-space:nowrap;">Received</th>
+            </tr></thead>
+            <tbody>
+              <sc-for list="{{ rows }}" as="r" hint-placeholder-count="6">
+                <tr onClick="{{ r.select }}" style="cursor:pointer;background:{{ r.rowBg }};" style-hover="background:rgba(198,161,91,.08);">
+                  <td style="padding:13px 14px;border-bottom:1px solid rgba(255,255,255,.06);vertical-align:top;"><div style="color:#fff;font-size:14.5px;">{{ r.name }}</div><div style="font-size:12px;color:#8f8674;">{{ r.contactLine }}</div></td>
+                  <td style="padding:13px 14px;border-bottom:1px solid rgba(255,255,255,.06);vertical-align:top;"><div>{{ r.form }}</div><div style="font-size:12px;color:#8f8674;">{{ r.location }}</div></td>
+                  <td style="padding:13px 14px;border-bottom:1px solid rgba(255,255,255,.06);vertical-align:top;color:#B0A890;">{{ r.topic }}</td>
+                  <td style="padding:13px 14px;border-bottom:1px solid rgba(255,255,255,.06);vertical-align:top;"><span style="display:inline-block;padding:3px 9px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;border:1px solid {{ r.stageColor }};color:{{ r.stageColor }};white-space:nowrap;">{{ r.stage }}</span></td>
+                  <td style="padding:13px 14px;border-bottom:1px solid rgba(255,255,255,.06);vertical-align:top;white-space:nowrap;color:#B0A890;font-size:13px;">{{ r.received }}</td>
+                </tr>
+              </sc-for>
+            </tbody>
+          </table>
+          <div data-cards style="gap:10px;">
+            <sc-for list="{{ rows }}" as="r" hint-placeholder-count="3">
+              <button onClick="{{ r.select }}" style="text-align:left;background:#17130E;border:1px solid rgba(198,161,91,.18);padding:14px 16px;display:grid;gap:6px;">
+                <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;"><div style="color:#fff;font-size:15px;">{{ r.name }}</div><div style="font-size:11.5px;color:#8f8674;white-space:nowrap;">{{ r.received }}</div></div>
+                <div style="font-size:12.5px;color:#B0A890;">{{ r.form }} · {{ r.location }}</div>
+                <div style="font-size:12.5px;color:#8f8674;">{{ r.topic }}</div>
+                <span style="justify-self:start;padding:3px 9px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;border:1px solid {{ r.stageColor }};color:{{ r.stageColor }};">{{ r.stage }}</span>
+              </button>
+            </sc-for>
+          </div>
+        </sc-if>
+      </div>
+      <sc-if value="{{ hasSel }}"><div data-panel-slot></div></sc-if>
+    </div>
+  </sc-if>
+
+  <!-- PIPELINE VIEW -->
+  <sc-if value="{{ isBoard }}">
+    <div style="margin-top:20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;">
+      <div style="display:flex;flex-wrap:wrap;gap:6px;">
+        <sc-for list="{{ pipeTabs }}" as="pt" hint-placeholder-count="3">
+          <button onClick="{{ pt.onClick }}" style="padding:9px 14px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;border:1px solid {{ pt.border }};background:{{ pt.bg }};color:{{ pt.fg }};">{{ pt.label }} <span style="opacity:.7;">{{ pt.count }}</span></button>
+        </sc-for>
+      </div>
+      <div style="font-size:12.5px;color:#B0A890;"><span style="font-family:'Cormorant Garamond';font-size:22px;color:#fff;">{{ convPct }}</span> {{ convLabel }}</div>
+    </div>
+    <div data-board style="margin-top:16px;">
+      <sc-for list="{{ columns }}" as="c" hint-placeholder-count="5">
+        <div data-status="{{ c.status }}" onDragOver="{{ c.onDragOver }}" onDragLeave="{{ c.onDragLeave }}" onDrop="{{ c.onDrop }}" style="background:{{ c.bg }};border:1px solid {{ c.border }};min-height:220px;display:flex;flex-direction:column;">
+          <div style="padding:12px 14px;border-bottom:1px solid rgba(198,161,91,.2);display:flex;justify-content:space-between;align-items:center;"><div style="font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#C6A15B;">{{ c.label }}</div><div style="font-family:'Cormorant Garamond';font-size:20px;color:#fff;">{{ c.count }}</div></div>
+          <div style="padding:10px;display:grid;gap:8px;align-content:start;flex:1;">
+            <sc-for list="{{ c.cards }}" as="k" hint-placeholder-count="1">
+              <div draggable="true" data-id="{{ k.id }}" onDragStart="{{ k.dragStart }}" onDragEnd="{{ k.dragEnd }}" onClick="{{ k.select }}" style="background:#14110D;border:1px solid {{ k.border }};padding:12px 13px;cursor:grab;" style-hover="border-color:#C6A15B;">
+                <div style="color:#fff;font-size:14px;">{{ k.name }}</div>
+                <div style="font-size:12px;color:#8f8674;margin-top:2px;">{{ k.topic }}</div>
+                <div style="display:flex;justify-content:space-between;gap:8px;margin-top:8px;font-size:11px;color:#8f8674;"><span>{{ k.location }}</span><span>{{ k.received }}</span></div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </sc-if>
+  <!-- LOCATIONS VIEW -->
+  <sc-if value="{{ isLocs }}">
+    <div style="margin-top:20px;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px;"><div style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#8f8674;">{{ resultLabel }} · grouped by location</div><div style="font-size:12px;color:#8f8674;">Drag a card to another column to reassign its location</div></div>
+    <div data-locboard style="margin-top:12px;">
+      <sc-for list="{{ locColumns }}" as="lc" hint-placeholder-count="3">
+        <div onDragOver="{{ lc.onDragOver }}" onDragLeave="{{ lc.onDragLeave }}" onDrop="{{ lc.onDrop }}" style="background:{{ lc.bg }};border:1px solid {{ lc.border }};min-height:260px;display:flex;flex-direction:column;">
+          <div style="padding:14px 16px;border-bottom:1px solid rgba(198,161,91,.2);display:flex;justify-content:space-between;align-items:center;gap:10px;">
+            <div><div style="font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#C6A15B;">{{ lc.kicker }}</div><div style="font-family:'Cormorant Garamond';font-size:26px;color:#fff;line-height:1.1;">{{ lc.label }}</div></div>
+            <div style="text-align:right;"><div style="font-family:'Cormorant Garamond';font-size:26px;color:#fff;line-height:1;">{{ lc.count }}</div><div style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#8f8674;">{{ lc.newLabel }}</div></div>
+          </div>
+          <div style="padding:10px;display:grid;gap:8px;align-content:start;flex:1;">
+            <sc-for list="{{ lc.cards }}" as="k" hint-placeholder-count="2">
+              <div draggable="true" data-id="{{ k.id }}" onDragStart="{{ k.dragStart }}" onDragEnd="{{ k.dragEnd }}" onClick="{{ k.select }}" style="background:#14110D;border:1px solid {{ k.border }};padding:12px 13px;cursor:grab;" style-hover="border-color:#C6A15B;">
+                <div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline;"><div style="color:#fff;font-size:14px;">{{ k.name }}</div><div style="font-size:11px;color:#8f8674;white-space:nowrap;">{{ k.received }}</div></div>
+                <div style="font-size:12px;color:#B0A890;margin-top:2px;">{{ k.form }}<sc-if value="{{ k.hasTopic }}"> · {{ k.topic }}</sc-if></div>
+                <span style="display:inline-block;margin-top:8px;padding:2px 8px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;border:1px solid {{ k.stageColor }};color:{{ k.stageColor }};">{{ k.stage }}</span>
+              </div>
+            </sc-for>
+            <sc-if value="{{ lc.isEmpty }}"><div style="padding:24px 10px;text-align:center;font-size:12.5px;color:#6f6755;">Nothing here yet</div></sc-if>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </sc-if>
+</main>
+
+<!-- DETAIL PANEL (drawer / full-screen) -->
+<sc-if value="{{ showDrawer }}">
+  <div onClick="{{ closeSel }}" style="position:fixed;inset:0;z-index:55;background:rgba(8,7,5,.6);backdrop-filter:blur(3px);"></div>
+</sc-if>
+<sc-if value="{{ hasSel }}">
+  <aside data-panel="{{ panelMode }}" style="background:#17130E;border:1px solid rgba(198,161,91,.3);animation:crmFade .3s both;">
+    <div style="padding:22px 22px 26px;display:grid;gap:18px;">
+      <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start;">
+        <div>
+          <div style="font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#C6A15B;">{{ sel.form }} · {{ sel.location }}</div>
+          <h2 style="font-size:30px;color:#fff;margin-top:6px;">{{ sel.name }}</h2>
+          <div style="font-size:12px;color:#8f8674;margin-top:4px;">Received {{ sel.receivedLong }}</div>
+        </div>
+        <button aria-label="Close" onClick="{{ closeSel }}" style="background:rgba(255,255,255,.08);border:none;color:#fff;width:32px;height:32px;font-size:18px;line-height:1;flex:none;">×</button>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <sc-if value="{{ sel.hasEmail }}"><a href="{{ sel.mailto }}" style="padding:10px 14px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#14110D;background:#C6A15B;font-weight:500;" style-hover="background:#d5b473;">Reply by email</a></sc-if>
+        <sc-if value="{{ sel.hasPhone }}"><a href="{{ sel.tel }}" style="padding:10px 14px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#D6CDBA;border:1px solid rgba(255,255,255,.25);" style-hover="border-color:#C6A15B;color:#fff;">Call</a></sc-if>
+        <sc-if value="{{ sel.hasResume }}"><a href="{{ sel.resumeUrl }}" target="_blank" rel="noopener noreferrer" style="padding:10px 14px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#D6CDBA;border:1px solid rgba(255,255,255,.25);" style-hover="border-color:#C6A15B;color:#fff;">Open resume</a></sc-if>
+      </div>
+      <div>
+        <div style="font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#8f8674;margin-bottom:8px;">Stage</div>
+        <div data-stepper style="gap:4px;">
+          <sc-for list="{{ steps }}" as="s" hint-placeholder-count="5">
+            <button onClick="{{ s.onClick }}" title="{{ s.label }}" style="display:grid;gap:6px;background:none;border:none;padding:0;text-align:left;">
+              <div style="height:4px;background:{{ s.bar }};"></div>
+              <div style="font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:{{ s.fg }};line-height:1.25;">{{ s.label }}</div>
+            </button>
+          </sc-for>
+        </div>
+      </div>
+      <div style="display:grid;gap:0;border-top:1px solid rgba(255,255,255,.08);">
+        <sc-for list="{{ sel.fieldRows }}" as="f" hint-placeholder-count="4">
+          <div style="display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:13px;"><div style="font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#8f8674;padding-top:2px;">{{ f.k }}</div><div style="color:#EDE6D6;word-break:break-word;">{{ f.v }}</div></div>
+        </sc-for>
+      </div>
+      <sc-if value="{{ sel.hasMessage }}">
+        <div><div style="font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#8f8674;margin-bottom:8px;">Message</div><div style="background:#14110D;border:1px solid rgba(198,161,91,.18);padding:14px;font-size:13.5px;color:#D6CDBA;white-space:pre-wrap;">{{ sel.message }}</div></div>
+      </sc-if>
+      <div>
+        <div style="font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#8f8674;margin-bottom:8px;">Notes</div>
+        <div style="display:grid;gap:8px;">
+          <sc-for list="{{ sel.noteRows }}" as="n" hint-placeholder-count="0">
+            <div style="border-left:2px solid #4E6A43;padding:6px 12px;font-size:13px;"><div style="color:#EDE6D6;white-space:pre-wrap;">{{ n.text }}</div><div style="font-size:11px;color:#8f8674;margin-top:2px;">{{ n.when }}</div></div>
+          </sc-for>
+        </div>
+        <form onSubmit="{{ addNote }}" style="display:grid;gap:8px;margin-top:10px;">
+          <textarea value="{{ noteText }}" onChange="{{ setNote }}" rows="2" placeholder="Add a note" style="width:100%;padding:10px 12px;background:#14110D;border:1px solid rgba(255,255,255,.2);font-size:13px;resize:vertical;" style-focus="border-color:#C6A15B;outline:none;"></textarea>
+          <button type="submit" style="justify-self:start;padding:9px 14px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:#4E6A43;border:none;" style-hover="background:#5a7a4d;">Save note</button>
+        </form>
+      </div>
+      <div style="border-top:1px solid rgba(255,255,255,.08);padding-top:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+        <sc-if value="{{ sel.hasPage }}"><a href="{{ sel.page }}" target="_blank" rel="noopener noreferrer" style="font-size:11.5px;color:#8f8674;">Submitted from {{ sel.pagePath }}</a></sc-if>
+        <sc-if value="{{ notConfirm }}" hint-placeholder-val="{{ true }}"><button onClick="{{ askDelete }}" style="background:none;border:none;color:#B23A2E;font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:0;">Delete</button></sc-if>
+        <sc-if value="{{ confirmDel }}"><div style="display:flex;gap:8px;align-items:center;font-size:12.5px;color:#D6CDBA;">Delete permanently? <button onClick="{{ doDelete }}" style="padding:7px 12px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:#B23A2E;border:none;">Yes, delete</button><button onClick="{{ cancelDelete }}" style="padding:7px 12px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#D6CDBA;background:none;border:1px solid rgba(255,255,255,.25);">Cancel</button></div></sc-if>
+      </div>
+    </div>
+  </aside>
+</sc-if>
+
+<sc-if value="{{ hasToast }}"><div style="position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:90;background:#EDE6D6;color:#14110D;padding:10px 16px;font-size:12.5px;letter-spacing:.04em;box-shadow:0 20px 40px rgba(0,0,0,.5);">{{ toast }}</div></sc-if>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { phase:'loading', email:'', remember:false, busy:false, error:'', sync:'idle', syncAt:null, records:[], view:'list', form:'All', pipe:'Contact', stage:'All', date:'any', from:'', to:'', q:'', selId:null, confirmDel:false, noteText:'', dragId:null, overCol:null, toast:'' };
+  STATUSES = ['New','Contacted','Scheduled','Won','Closed'];
+  PIPES = {
+    'Contact':        { labels:['New inquiry','Contacted','Visit booked','Guest','Closed'], won:'became guests' },
+    'Private Events': { labels:['New inquiry','Contacted','Tasting booked','Booked','Closed'], won:'booked' },
+    'Careers':        { labels:['Applied','Contacted','Interview','Hired','Not a fit'], won:'hired' }
+  };
+  COLORS = { New:'#C6A15B', Contacted:'#D6CDBA', Scheduled:'#8FB07D', Won:'#6E8B5E', Closed:'#8f8674' };
+  FORMS = ['Contact','Private Events','Careers'];
+  LOCS = ['Colts Neck','Old Bridge','Red Bank'];
+  locOf(r){ const s = String(r.location||'').toLowerCase(); return this.LOCS.filter(l=>s.indexOf(l.toLowerCase())>-1)[0] || ''; }
+
+  componentDidMount(){
+    const S = window.CRMStore;
+    const m = /(?:^|[#&])t=([A-Za-z0-9_-]+)/.exec(location.hash || '');
+    if(m){
+      history.replaceState(null, '', location.pathname + location.search);
+      this.setState({ phase:'loading', loadingLabel:'Signing you in...' });
+      S.redeem(m[1]).then(()=>this.load()).catch(e=>this.setState({ phase:'signin', error: e.message || 'That link is invalid or has expired. Request a new one.' }));
+    } else if(S.session()){ this.load(); }
+    else this.setState({ phase:'signin' });
+    this._act = ()=>{ this._last = Date.now(); };
+    ['click','keydown','mousemove','touchstart'].forEach(ev=>document.addEventListener(ev, this._act, {passive:true}));
+    this._last = Date.now();
+    this._idle = setInterval(()=>{ const s=S.session(); if(this.state.phase==='app' && s && !s.remember && Date.now()-this._last > 30*60e3) this.lock('Signed out after 30 minutes of inactivity.'); }, 30e3);
+  }
+  componentWillUnmount(){ clearInterval(this._idle); ['click','keydown','mousemove','touchstart'].forEach(ev=>document.removeEventListener(ev, this._act)); }
+
+  load(){
+    const S = window.CRMStore;
+    this.setState({ phase:'app', sync:'syncing' });
+    return S.pull().then(recs=>this.setState({ records:recs, sync:'ok', syncAt:new Date(), error:'' }))
+      .catch(e=>{ if(e.code==='NOAUTH'){ this.setState({ phase:'signin', error:'Your session has ended. Sign in again.', records:[] }); } else this.setState({ sync:'error', error:e.message }); });
+  }
+  lock(msg){ window.CRMStore.logout(); this.setState({ phase:'signin', records:[], selId:null, error:'', toast:'' }); if(msg) this.toast(msg); }
+  toast(msg){ clearTimeout(this._tt); this.setState({ toast:msg }); this._tt = setTimeout(()=>this.setState({ toast:'' }), 2600); }
+  save(id, patch, label){
+    this.setState({ sync:'syncing' });
+    return window.CRMStore.update(id, patch).then(()=>{ this.setState({ sync:'ok', syncAt:new Date() }); if(label) this.toast(label); })
+      .catch(e=>{ this.setState({ sync:'error' }); this.toast(e.code==='NOAUTH' ? 'Session ended. Sign in again.' : 'Could not save: '+e.message); if(e.code==='NOAUTH') this.setState({ phase:'signin' }); });
+  }
+
+  /* ---- filters ---- */
+  range(){
+    const now = new Date(), d0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const day = 864e5, dow = (d0.getDay()+6)%7;
+    switch(this.state.date){
+      case '24h': return [new Date(now - day), null];
+      case 'today': return [d0, null];
+      case '7d': return [new Date(d0 - 6*day), null];
+      case 'week': return [new Date(d0 - dow*day), null];
+      case '30d': return [new Date(d0 - 29*day), null];
+      case 'month': return [new Date(now.getFullYear(), now.getMonth(), 1), null];
+      case 'lastmonth': return [new Date(now.getFullYear(), now.getMonth()-1, 1), new Date(now.getFullYear(), now.getMonth(), 1)];
+      case '90d': return [new Date(d0 - 89*day), null];
+      case 'year': return [new Date(now.getFullYear(), 0, 1), null];
+      case 'custom': { const f = this.state.from ? new Date(this.state.from+'T00:00:00') : null; const t = this.state.to ? new Date(new Date(this.state.to+'T00:00:00').getTime()+day) : null; return [f, t]; }
+      default: return [null, null];
+    }
+  }
+  inRange(r){ const [f,t] = this.range(); const d = new Date(r.submittedAt).getTime(); if(isNaN(d)) return !f && !t; return (!f || d >= f.getTime()) && (!t || d < t.getTime()); }
+  matchesQ(r){ const q = this.state.q.trim().toLowerCase(); if(!q) return true; return [r.name, r.email, r.phone, r.topic, r.message, r.location].concat(Object.values(r.fields||{})).join(' ').toLowerCase().indexOf(q) > -1; }
+  filtered(){
+    const s = this.state;
+    return s.records.filter(r => (s.form==='All' || r.form===s.form) && (s.stage==='All' || r.status===s.stage) && this.inRange(r) && this.matchesQ(r))
+      .sort((a,b)=> new Date(b.submittedAt) - new Date(a.submittedAt));
+  }
+  stageLabel(r){ const p = this.PIPES[r.form] || this.PIPES.Contact; return p.labels[this.STATUSES.indexOf(r.status)] || r.status; }
+  fmt(iso, long){ const d = new Date(iso); if(isNaN(d)) return '—'; const o = long ? {month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'} : {month:'short',day:'numeric'}; const s = d.toLocaleString('en-US', o); if(long) return s; const now = Date.now(), h = (now-d)/36e5; if(h < 1) return Math.max(1,Math.round(h*60))+'m ago'; if(h < 24) return Math.round(h)+'h ago'; return s; }
+  safeResume(u){ u = String(u||''); return (/^https:\/\/(drive|docs)\.google\.com\//.test(u) || /^data:(application\/pdf|application\/msword|application\/vnd\.openxmlformats-officedocument\.wordprocessingml\.document);base64,/.test(u)) ? u : ''; }
+  csv(rows){
+    const esc = v => { v = String(v==null?'':v); return /[",\n]/.test(v) ? '"'+v.replace(/"/g,'""')+'"' : v; };
+    const head = ['ID','Received','Form','Location','Name','Email','Phone','Interest','Stage','Message','Resume','Page','Notes'];
+    const lines = rows.map(r=>[r.id, r.submittedAt, r.form, r.location, r.name, r.email, r.phone, r.topic, this.stageLabel(r), r.message, r.resumeUrl, r.page, (r.notes||[]).map(n=>n.at+': '+n.text).join(' | ')].map(esc).join(','));
+    const blob = new Blob(['\ufeff'+[head.join(',')].concat(lines).join('\r\n')], {type:'text/csv;charset=utf-8'});
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'via-sposito-leads-'+new Date().toISOString().slice(0,10)+'.csv'; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+
+  renderVals(){
+    const s = this.state, S = window.CRMStore, me = this;
+    const sess = S ? S.session() : null;
+    const recs = s.records, list = this.filtered();
+    const sel = s.selId ? recs.filter(r=>r.id===s.selId)[0] : null;
+    const dateOn = s.date !== 'any';
+    const weekStart = (()=>{ const n=new Date(), d0=new Date(n.getFullYear(),n.getMonth(),n.getDate()); return new Date(d0 - ((d0.getDay()+6)%7)*864e5); })();
+    const overview = [
+      { label:'New', value: recs.filter(r=>r.status==='New').length, onClick:()=>this.setState({ stage:'New', form:'All', view:'list' }) },
+      { label: dateOn ? 'In range' : 'This week', value: recs.filter(r=> dateOn ? this.inRange(r) : new Date(r.submittedAt) >= weekStart).length, onClick:()=>this.setState({ date: dateOn ? s.date : 'week', view:'list' }) }
+    ].concat(this.FORMS.map(f=>({ label:f, value: recs.filter(r=>r.form===f).length, onClick:()=>this.setState({ form:f, pipe:f }) })));
+    const tab = (label, active, count, onClick)=>({ label, count, onClick, border: active ? '#C6A15B' : 'rgba(255,255,255,.2)', bg: active ? '#C6A15B' : 'transparent', fg: active ? '#14110D' : '#D6CDBA' });
+    const formTabs = [tab('All', s.form==='All', recs.length, ()=>this.setState({form:'All'}))].concat(this.FORMS.map(f=>tab(f, s.form===f, recs.filter(r=>r.form===f).length, ()=>this.setState({form:f, pipe:f}))));
+    const pipeTabs = this.FORMS.map(f=>tab(f, s.pipe===f, recs.filter(r=>r.form===f && this.inRange(r) && this.matchesQ(r)).length, ()=>this.setState({pipe:f})));
+    const pipeRecs = recs.filter(r=>r.form===s.pipe && this.inRange(r) && this.matchesQ(r) && (s.stage==='All' || r.status===s.stage));
+    const P = this.PIPES[s.pipe];
+    const won = pipeRecs.filter(r=>r.status==='Won').length;
+    const rowOf = r => ({ id:r.id, name:r.name||'(no name)', contactLine:[r.email, r.phone].filter(Boolean).join(' · '), form:r.form, location:r.location||'—', topic:r.topic||'—', stage:this.stageLabel(r), stageColor:this.COLORS[r.status]||'#C6A15B', received:this.fmt(r.submittedAt), rowBg: r.id===s.selId ? 'rgba(198,161,91,.12)' : 'transparent', select:()=>this.setState({ selId:r.id, confirmDel:false, noteText:'' }),
+      border: r.id===s.selId ? '#C6A15B' : 'rgba(198,161,91,.25)', dragStart:(e)=>{ me.setState({dragId:r.id}); try{ e.dataTransfer.setData('text/plain', r.id); e.dataTransfer.effectAllowed='move'; }catch(x){} }, dragEnd:()=>me.setState({dragId:null, overCol:null}) });
+    const columns = this.STATUSES.map((st,i)=>{ const cards = pipeRecs.filter(r=>r.status===st).sort((a,b)=>new Date(b.submittedAt)-new Date(a.submittedAt)).map(rowOf); const over = s.overCol===st; return { status:st, label:P.labels[i], count:cards.length, cards, bg: over ? 'rgba(198,161,91,.1)' : '#17130E', border: over ? '#C6A15B' : 'rgba(198,161,91,.18)',
+      onDragOver:(e)=>{ e.preventDefault(); try{ e.dataTransfer.dropEffect='move'; }catch(x){} if(s.overCol!==st) me.setState({overCol:st}); }, onDragLeave:()=>{ if(s.overCol===st) me.setState({overCol:null}); },
+      onDrop:(e)=>{ e.preventDefault(); let id = s.dragId; try{ id = e.dataTransfer.getData('text/plain') || id; }catch(x){} me.setState({dragId:null, overCol:null}); const r = recs.filter(x=>x.id===id)[0]; if(r && r.status!==st){ r.status = st; me.setState({records:recs.slice()}); me.save(id, {status:st}, 'Moved to '+P.labels[i]); } } }; });
+    const stageOptions = [{value:'All',label:'All stages'}].concat(this.STATUSES.map((st,i)=>({ value:st, label: s.form==='All' && s.view==='list' ? st : (this.PIPES[s.view==='board' ? s.pipe : s.form]||P).labels[i] })));
+    const dateOptions = [['any','Any time'],['24h','Last 24 hours'],['today','Today'],['7d','Last 7 days'],['week','This week'],['30d','Last 30 days'],['month','This month'],['lastmonth','Last month'],['90d','Last 90 days'],['year','This year'],['custom','Custom range']].map(([value,label])=>({value,label}));
+    const selP = sel ? (this.PIPES[sel.form]||P) : P;
+    const steps = this.STATUSES.map((st,i)=>{ const idx = sel ? this.STATUSES.indexOf(sel.status) : -1; const done = i <= idx; return { label:selP.labels[i], bar: done ? (i===idx ? '#C6A15B' : '#6E8B5E') : 'rgba(255,255,255,.12)', fg: i===idx ? '#fff' : (done ? '#B0A890' : '#6f6755'), onClick:()=>{ if(!sel || sel.status===st) return; sel.status = st; me.setState({records:recs.slice()}); me.save(sel.id, {status:st}, 'Stage: '+selP.labels[i]); } }; });
+    const skip = /^(name|e-?mail|phone|message|details|about|website|preferred location|location)$/i;
+    const selView = sel ? { form:sel.form, location:sel.location||'General', name:sel.name||'(no name)', receivedLong:this.fmt(sel.submittedAt,true), hasEmail:!!sel.email, hasPhone:!!sel.phone, mailto:'mailto:'+sel.email+'?subject='+encodeURIComponent('Via Sposito - Re: your '+(sel.form==='Careers'?'application':'inquiry')), tel:'tel:'+String(sel.phone||'').replace(/[^\d+]/g,''),
+      hasResume: !!this.safeResume(sel.resumeUrl), resumeUrl:this.safeResume(sel.resumeUrl), hasMessage:!!sel.message, message:sel.message,
+      fieldRows:[{k:'Email',v:sel.email||'—'},{k:'Phone',v:sel.phone||'—'}].concat(Object.keys(sel.fields||{}).filter(k=>!skip.test(k) && String(sel.fields[k]).trim() && k.indexOf('resume')!==0).map(k=>({k, v:String(sel.fields[k])})), sel.resumeName ? [{k:'Resume', v:sel.resumeName}] : []),
+      noteRows:(sel.notes||[]).slice().reverse().map(n=>({ text:n.text, when:this.fmt(n.at,true) })), hasPage:!!sel.page, page:sel.page, pagePath:(()=>{ try{ return new URL(sel.page).pathname; }catch(e){ return sel.page; } })() } : {};
+    const hasFilters = s.form!=='All' || s.stage!=='All' || dateOn || !!s.q;
+    const syncMap = { idle:['#8f8674','Not synced'], syncing:['#C6A15B','Syncing...'], ok:['#6E8B5E', (S && S.isDemo && S.isDemo()) ? 'Sample data' : 'Synced '+(s.syncAt ? s.syncAt.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}) : '')], error:['#B23A2E','Sync failed'] };
+    const isList = s.view==='list', isBoard = s.view==='board', isLocs = s.view==='locs';
+    const locBase = recs.filter(r => (s.form==='All' || r.form===s.form) && (s.stage==='All' || r.status===s.stage) && this.inRange(r) && this.matchesQ(r));
+    const unassigned = locBase.filter(r=>!this.locOf(r));
+    const locColumns = this.LOCS.map(L=>{ const cards = locBase.filter(r=>this.locOf(r)===L).sort((a,b)=>new Date(b.submittedAt)-new Date(a.submittedAt)).map(r=>Object.assign(rowOf(r), {hasTopic:!!r.topic})); const over = s.overCol==='loc:'+L; const fresh = locBase.filter(r=>this.locOf(r)===L && r.status==='New').length;
+      return { label:L, kicker: L==='Colts Neck' ? 'Full bar' : 'BYOB', count:cards.length, newLabel: fresh+' new', cards, isEmpty:!cards.length, bg: over ? 'rgba(198,161,91,.1)' : '#17130E', border: over ? '#C6A15B' : 'rgba(198,161,91,.18)',
+        onDragOver:(e)=>{ e.preventDefault(); if(s.overCol!=='loc:'+L) me.setState({overCol:'loc:'+L}); }, onDragLeave:()=>{ if(s.overCol==='loc:'+L) me.setState({overCol:null}); },
+        onDrop:(e)=>{ e.preventDefault(); let id = s.dragId; try{ id = e.dataTransfer.getData('text/plain') || id; }catch(x){} me.setState({dragId:null, overCol:null}); const r = recs.filter(x=>x.id===id)[0]; if(r && me.locOf(r)!==L){ r.location = L; me.setState({records:recs.slice()}); me.save(id, {location:L}, 'Moved to '+L); } } }; });
+    if(unassigned.length) locColumns.push({ label:'Unassigned', kicker:'No location given', count:unassigned.length, newLabel:unassigned.filter(r=>r.status==='New').length+' new', cards:unassigned.sort((a,b)=>new Date(b.submittedAt)-new Date(a.submittedAt)).map(r=>Object.assign(rowOf(r),{hasTopic:!!r.topic})), isEmpty:false, bg:'#17130E', border:'rgba(198,161,91,.18)', onDragOver:(e)=>e.preventDefault(), onDragLeave:()=>{}, onDrop:(e)=>e.preventDefault() });
+    const hasEndpoint = S ? S.hasEndpoint() : false;
+    return {
+      showSignIn: s.phase!=='app', showApp: s.phase==='app', phaseSignin: s.phase==='signin', phaseSent: s.phase==='sent', phaseLoading: s.phase==='loading', loadingLabel: s.loadingLabel || 'Loading...',
+      email:s.email, remember:s.remember, busy:s.busy, hasError:!!s.error, error:s.error, sendLabel: s.busy ? 'Sending...' : 'Email me a sign-in link',
+      showDemo: !hasEndpoint || /preview=sample/.test(location.search),
+      setEmail:(e)=>this.setState({email:e.target.value}), toggleRemember:(e)=>this.setState({remember:e.target.checked}),
+      sendLink:(e)=>{ e.preventDefault(); if(!S || !hasEndpoint){ this.setState({error:'No form endpoint is configured yet. Add the Apps Script URL to config.js.'}); return; } this.setState({busy:true, error:''}); S.requestLink(s.email, s.remember).then(()=>this.setState({busy:false, phase:'sent'})).catch(err=>this.setState({busy:false, error: err.message || 'Could not send the link. Try again in a moment.'})); },
+      backToSignin:()=>this.setState({phase:'signin', error:''}),
+      startDemo:()=>{ S.startDemo().then(recs=>this.setState({phase:'app', records:recs, sync:'ok', syncAt:new Date()})); },
+      isDemo: !!(S && S.isDemo && S.isDemo()),
+      syncDot: syncMap[s.sync][0], syncLabel: syncMap[s.sync][1],
+      refresh:()=>this.load(), lock:()=>this.lock(), exportCsv:()=>{ const rows = isList ? list : (isLocs ? locBase : pipeRecs); if(!rows.length){ this.toast('Nothing to export for this filter.'); return; } this.csv(rows); this.toast('Exported '+rows.length+' record'+(rows.length===1?'':'s')+'.'); },
+      overview, formTabs, pipeTabs, stageOptions, dateOptions,
+      isList, isBoard, isLocs, viewList:()=>this.setState({view:'list'}), viewBoard:()=>this.setState({view:'board', pipe: s.form==='All' ? s.pipe : s.form}), viewLocs:()=>this.setState({view:'locs'}),
+      locsBg: isLocs ? '#C6A15B' : 'transparent', locsFg: isLocs ? '#14110D' : '#D6CDBA', locColumns,
+      listBg: isList ? '#C6A15B' : 'transparent', listFg: isList ? '#14110D' : '#D6CDBA', boardBg: isBoard ? '#C6A15B' : 'transparent', boardFg: isBoard ? '#14110D' : '#D6CDBA',
+      stage:s.stage, setStage:(e)=>this.setState({stage:e.target.value}), date:s.date, setDate:(e)=>this.setState({date:e.target.value}), isCustom: s.date==='custom', from:s.from, to:s.to, setFrom:(e)=>this.setState({from:e.target.value}), setTo:(e)=>this.setState({to:e.target.value}),
+      q:s.q, setQ:(e)=>this.setState({q:e.target.value}), hasFilters, clearFilters:()=>this.setState({form:'All', stage:'All', date:'any', from:'', to:'', q:''}),
+      resultLabel: (isLocs ? locBase.length : list.length)+' submission'+((isLocs ? locBase.length : list.length)===1?'':'s'), isEmpty: list.length===0, notEmpty: list.length>0, rows: list.map(rowOf),
+      layoutMode: sel && isList ? 'split' : 'single', hasSel: !!sel, showDrawer: !!sel && !isList, panelMode: isList ? 'side' : 'drawer',
+      sel: selView, steps, closeSel:()=>this.setState({selId:null, confirmDel:false}),
+      convPct: pipeRecs.length ? Math.round(100*won/pipeRecs.length)+'%' : '0%', convLabel: P.won+' · '+won+' of '+pipeRecs.length, columns,
+      noteText:s.noteText, setNote:(e)=>this.setState({noteText:e.target.value}),
+      addNote:(e)=>{ e.preventDefault(); const text = s.noteText.trim(); if(!sel || !text) return; const notes = (sel.notes||[]).concat([{at:new Date().toISOString(), text}]); sel.notes = notes; this.setState({records:recs.slice(), noteText:''}); this.save(sel.id, {notes}, 'Note saved.'); },
+      notConfirm: !s.confirmDel, confirmDel: s.confirmDel, askDelete:()=>this.setState({confirmDel:true}), cancelDelete:()=>this.setState({confirmDel:false}),
+      doDelete:()=>{ if(!sel) return; const id = sel.id; this.setState({records: recs.filter(r=>r.id!==id), selId:null, confirmDel:false, sync:'syncing'}); S.remove(id).then(()=>{ this.setState({sync:'ok', syncAt:new Date()}); this.toast('Deleted.'); }).catch(err=>{ this.setState({sync:'error'}); this.toast('Could not delete: '+err.message); }); },
+      hasToast: !!s.toast, toast:s.toast
+    };
+  }
+}
+</script>
+</body>
+</html>

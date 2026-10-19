@@ -9,6 +9,7 @@
 <body>
 <x-dc>
 <helmet>
+<script>(function(){try{var p=(location.pathname||'').replace(/\/+$/,'');if(p==='/admin'){window.vsAdminFallback=1;location.replace('/crm.html'+location.search+location.hash);}}catch(e){}})();</script>
 <script>(function(){try{if(document.querySelector('base'))return;var b=document.createElement('base');b.href=location.href.split('#')[0].split('?')[0].replace(/[^/]*$/,'');document.head.insertBefore(b,document.head.firstChild);}catch(e){}})();</script>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
@@ -17,6 +18,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Jost:wght@300;400;500;600&family=Sacramento&display=swap" rel="stylesheet">
+<script src="config.js"></script>
+<script src="crm-store.js"></script>
 <script src="menu-data.js"></script>
 <script src="catering-data.js"></script>
 <style>
@@ -1115,7 +1118,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <div style="display:{{ cateringFormDisplay }};">
           <h3 style="font-size:28px;color:#fff;margin-bottom:6px;">Request a Quote</h3>
           <p style="font-size:13px;color:#9a9075;margin-bottom:24px;">Tell us about your event and our {{ cur.name }} team will follow up shortly.</p>
-          <form onSubmit="{{ submitCatering }}" style="display:grid;gap:18px;">
+          <form onSubmit="{{ submitCatering }}" style="display:grid;gap:18px;position:relative;">
+            <div aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden;"><label for="cat-website">Website</label><input id="cat-website" type="text" name="website" tabindex="-1" autocomplete="off"></div>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
               <div><label for="cat-name" style="display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8f8674;margin-bottom:8px;">Name <span aria-hidden="true" style="color:#B23A2E">*</span></label><input id="cat-name" name="Name" required="required" style="width:100%;padding:11px 2px;background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,.2);color:#EDE6D6;font-size:14px;" style-focus="border-bottom-color:#C6A15B;outline:none;"></div>
               <div><label for="cat-phone" style="display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8f8674;margin-bottom:8px;">Phone <span aria-hidden="true" style="color:#B23A2E">*</span></label><input id="cat-phone" name="Phone" type="tel" required="required" style="width:100%;padding:11px 2px;background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,.2);color:#EDE6D6;font-size:14px;" style-focus="border-bottom-color:#C6A15B;outline:none;"></div>
@@ -1453,7 +1457,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <div style="display:{{ contactFormDisplay }};">
           <h3 style="font-size:28px;color:#fff;margin-bottom:6px;">Send a Message</h3>
           <p style="font-size:13px;color:#9a9075;margin-bottom:24px;">Questions for our {{ cur.name }} team? We'll get back to you soon.</p>
-          <form onSubmit="{{ submitContact }}" style="display:grid;gap:18px;">
+          <form onSubmit="{{ submitContact }}" style="display:grid;gap:18px;position:relative;">
+            <div aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden;"><label for="ct-website">Website</label><input id="ct-website" type="text" name="website" tabindex="-1" autocomplete="off"></div>
             <div><label for="ct-name" style="display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8f8674;margin-bottom:8px;">Name <span aria-hidden="true" style="color:#B23A2E">*</span></label><input id="ct-name" name="Name" required="required" style="width:100%;padding:11px 2px;background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,.2);color:#EDE6D6;font-size:14px;" style-focus="border-bottom-color:#C6A15B;outline:none;"></div>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
               <div><label for="ct-phone" style="display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8f8674;margin-bottom:8px;">Phone</label><input id="ct-phone" name="Phone" type="tel" style="width:100%;padding:11px 2px;background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,.2);color:#EDE6D6;font-size:14px;" style-focus="border-bottom-color:#C6A15B;outline:none;"></div>
@@ -1572,7 +1577,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <div style="display:{{ careersFormDisplay }};">
           <h3 style="font-size:28px;color:#fff;margin-bottom:6px;">Apply Now</h3>
           <p style="font-size:13px;color:#9a9075;margin-bottom:24px;">Tell us a bit about yourself and our management team will be in touch.</p>
-          <form onSubmit="{{ submitCareers }}" style="display:grid;gap:18px;">
+          <form onSubmit="{{ submitCareers }}" style="display:grid;gap:18px;position:relative;">
+            <div aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden;"><label for="jt-website">Website</label><input id="jt-website" type="text" name="website" tabindex="-1" autocomplete="off"></div>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
               <div><label for="jt-name" style="display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8f8674;margin-bottom:8px;">Name <span aria-hidden="true" style="color:#B23A2E">*</span></label><input id="jt-name" name="Name" required="required" style="width:100%;padding:11px 2px;background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,.2);color:#EDE6D6;font-size:14px;" style-focus="border-bottom-color:#C6A15B;outline:none;"></div>
               <div><label for="jt-phone" style="display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8f8674;margin-bottom:8px;">Phone <span aria-hidden="true" style="color:#B23A2E">*</span></label><input id="jt-phone" name="Phone" type="tel" required="required" style="width:100%;padding:11px 2px;background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,.2);color:#EDE6D6;font-size:14px;" style-focus="border-bottom-color:#C6A15B;outline:none;"></div>
@@ -1587,6 +1593,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
               <div><label for="jt-experience" style="display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8f8674;margin-bottom:8px;">Years of Experience</label><input id="jt-experience" name="Years of Experience" type="number" min="0" style="width:100%;padding:11px 2px;background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,.2);color:#EDE6D6;font-size:14px;" style-focus="border-bottom-color:#C6A15B;outline:none;"></div>
             </div>
             <div><label for="jt-msg" style="display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8f8674;margin-bottom:8px;">Tell Us About Yourself</label><textarea id="jt-msg" name="About" rows="4" style="width:100%;padding:11px 2px;background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,.2);color:#EDE6D6;font-size:14px;resize:vertical;" style-focus="border-bottom-color:#C6A15B;outline:none;"></textarea></div>
+            <div><label for="jt-resume" style="display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8f8674;margin-bottom:8px;">Resume <span style="text-transform:none;letter-spacing:0;color:#6f6755;">(PDF or Word, up to 10MB)</span></label><input id="jt-resume" name="Resume" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" style="width:100%;padding:11px 2px;background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,.2);color:#EDE6D6;font-size:13px;font-family:'Jost';" style-focus="border-bottom-color:#C6A15B;outline:none;"></div>
             <button type="submit" class="lift" style="padding:16px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:#4E6A43;border:none;font-weight:500;font-family:'Jost';cursor:pointer;" style-hover="background:#5a7a4d;">Submit Application</button>
             <div style="font-size:11px;color:#8f8674;letter-spacing:.04em;"><span style="color:#B23A2E">*</span> Required field</div>
           </form>
@@ -2152,7 +2159,7 @@ class Component extends DCLogic {
     try{ if(typeof window.fbq === 'function') window.fbq('track','Lead',{ content_name:'Collab with Creators', cwc_ref:'via-sposito' }); }catch(e){}
   }
 
-  SHEET_ENDPOINT(){ return 'https://script.google.com/macros/s/AKfycbwulhXkAU0O1AqDulJnYqUkaM27bHWgIIwakqn1bp5jXIy43ugXRN_CktgfExL6B7P0qA/exec'; }
+  SHEET_ENDPOINT(){ return (typeof window.FN_FORM_ENDPOINT==='string') ? window.FN_FORM_ENDPOINT : ''; }
   submitForm(key, formType){ return (e)=>{
     e.preventDefault();
     const form = e.target;
@@ -2163,22 +2170,28 @@ class Component extends DCLogic {
       return;
     }
     const loc = this.state.loc ? (this.LOC[this.state.loc]||{}).name : (function(){
-      try{ var f=form.querySelector('[name="Preferred Location"]'); return f && f.value ? f.value : ''; }catch(err){ return ''; }
+      try{ var f=form.querySelector('[name="Preferred Location"],[name="Location"]'); return f && f.value ? f.value : ''; }catch(err){ return ''; }
     })();
-    const payload = { formType: formType, location: loc, formId: (formType+'-'+(this.state.loc||'general')).toLowerCase().replace(/[^a-z0-9]+/g,'-'), pageUrl: location.href, submittedAt: new Date().toISOString(), fields: {} };
-    try{
-      const fd = new FormData(form);
-      fd.forEach(function(v,k){ payload.fields[k] = typeof v==='string'? v : ''; });
-    }catch(err){}
-    const url = this.SHEET_ENDPOINT();
-    if(url && url.indexOf('http')===0){
-      try{
-        fetch(url, { method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(payload) });
-      }catch(err){}
-    }
-    this.setState(s=>({submitted:{...s.submitted,[key]:true}}));
-    try{ sessionStorage.setItem('viaLastSubmit', JSON.stringify({formType:formType, loc:loc, slug:this.state.loc||''})); }catch(err){}
-    this.navigate('/thank-you');
+    const fields = { __meta:{ location: loc, formId: (formType+'-'+(this.state.loc||'general')).toLowerCase().replace(/[^a-z0-9]+/g,'-') } };
+    let file = null;
+    try{ const fd = new FormData(form); fd.forEach(function(v,k){ if(typeof v==='string') fields[k]=v; else if(v && v.size) file=v; }); }catch(err){}
+    const finish = ()=>{
+      const send = window.CRMStore ? window.CRMStore.submit(formType, fields) : Promise.resolve();
+      Promise.resolve(send).catch(function(){}).then(()=>{
+        this.setState(s=>({submitted:{...s.submitted,[key]:true}}));
+        try{ sessionStorage.setItem('viaLastSubmit', JSON.stringify({formType:formType, loc:loc, slug:this.state.loc||''})); sessionStorage.setItem('fn-thanks', formType); }catch(err){}
+        this.navigate('/thank-you');
+      });
+    };
+    if(file){
+      if(file.size > 10*1024*1024){ alert('Please attach a resume under 10MB.'); return; }
+      if(!/\.(pdf|docx?)$/i.test(file.name)){ alert('Please attach a PDF or Word document.'); return; }
+      const btn = form.querySelector('button[type="submit"]'); if(btn){ btn.disabled=true; btn.textContent='Uploading...'; }
+      const rd = new FileReader();
+      rd.onload = ()=>{ fields.resumeName=file.name; fields.resumeType=file.type||''; fields.resumeData=String(rd.result).split(',')[1]||''; finish(); };
+      rd.onerror = ()=>{ if(btn){ btn.disabled=false; btn.textContent='Submit Application'; } alert('Could not read that file. Please try again.'); };
+      rd.readAsDataURL(file);
+    } else finish();
   }; }
   card(s,idx){ const l=this.LOC[s]; return { slug:s, hasSpecials:s==='red-bank', no:String(idx+1).padStart(2,'0'), name:l.name, status:l.status, byob:l.byob, address:l.address, short:l.short, phone:l.phone, phoneHref:l.phoneHref, reserveUrl:l.reserveUrl, orderUrl:l.orderUrl, reviewUrl:l.reviewUrl, mapUrl:l.mapUrl, tagline:l.tagline, note:l.note, hasNote:!!l.note, img:l.img, objPos:l.objPos||'center', badgeBg:l.byob?'#6E8B5E':'#B23A2E', locHref:'/locations/'+s, menuHref:'/menus/'+s, cateringHref:'/catering-private-events/'+s, contactHref:'/contact/'+s, hoursRows:l.hours.map(h=>({d:h[0],t:h[1]})) }; }
 
