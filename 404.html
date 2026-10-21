@@ -63,6 +63,8 @@
   [data-el=footgrid]{display:grid;grid-template-columns:1fr;}
   [data-splitgrid]{display:grid;grid-template-columns:1fr;}
   [data-locrow]{display:grid;grid-template-columns:1fr;}
+  [data-specialsgrid]{display:grid;grid-template-columns:1fr;}
+  @media(min-width:720px){[data-specialsgrid]{grid-template-columns:minmax(0,.85fr) minmax(0,1.5fr);gap:0 28px;}}
   @media(min-width:760px){[data-el=footgrid]{grid-template-columns:1.2fr 2fr;}}
   @media(min-width:820px){[data-splitgrid]{grid-template-columns:1fr 1fr;}}
   @media(min-width:900px){[data-locrow]{grid-template-columns:1.15fr 1fr;}}
@@ -212,6 +214,58 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <a href="/locations" onClick="{{ closeMobile }}" style="text-align:center;padding:13px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#EDE6D6;border:1px solid rgba(255,255,255,.25);">Directions</a>
   </div>
 </aside>
+
+
+<!-- ============ WEEKLY SPECIALS POPUP (Order Online · Red Bank + Old Bridge) ============ -->
+<sc-if value="{{ showSpecials }}">
+<div onClick="{{ dismissSpecials }}" style="position:fixed;inset:0;z-index:310;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(8,6,4,.78);backdrop-filter:blur(4px);">
+  <div onClick="{{ stop }}" role="dialog" aria-label="Weekly Specials" style="position:relative;width:min(860px,100%);max-height:calc(100vh - 32px);overflow:auto;background:#F3E9D6 radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.5),transparent 60%);box-shadow:0 40px 90px rgba(0,0,0,.65);border:1px solid rgba(198,161,91,.5);animation:viaPop .5s cubic-bezier(.16,1,.3,1) both;">
+    <button aria-label="Close" onClick="{{ dismissSpecials }}" style="position:absolute;top:10px;right:12px;z-index:2;background:rgba(243,233,214,.9);color:#4A1418;border:none;width:30px;height:30px;border-radius:50%;font-size:20px;cursor:pointer;line-height:1;">×</button>
+    <div style="background:#4A1418 url('assets/home/cn-hero.jpg') center/cover;position:relative;padding:14px 24px 12px;text-align:center;">
+      <div style="position:absolute;inset:0;background:rgba(58,14,16,.82);"></div>
+      <div style="position:relative;display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;">
+        <img src="assets/logo-white.png" alt="Via Sposito" style="height:34px;">
+        <div style="display:flex;align-items:center;justify-content:center;gap:10px;color:#F3E9D6;font-family:'Cormorant Garamond';font-size:12px;letter-spacing:.3em;text-transform:uppercase;"><span style="width:24px;height:1px;background:#C6A15B;"></span>Italian Kitchen<span style="width:24px;height:1px;background:#C6A15B;"></span></div>
+      </div>
+    </div>
+    <div data-specialsgrid style="padding:16px 26px 6px;align-items:center;">
+    <div style="text-align:center;padding:6px 0 10px;">
+      <div style="font-family:'Cormorant Garamond';font-weight:700;font-size:clamp(34px,5vw,46px);letter-spacing:.3em;line-height:.9;color:#1A0E0C;text-indent:.3em;">WEEKLY</div>
+      <div style="font-family:'Sacramento',cursive;font-size:clamp(40px,6vw,56px);line-height:.8;color:#4A1418;margin-top:2px;">Specials</div>
+      <div style="font-family:'Cormorant Garamond';font-weight:700;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:#1A0E0C;margin-top:10px;">Red Bank &amp; Old Bridge</div>
+      <div style="font-family:'Sacramento',cursive;font-size:22px;line-height:1.1;color:#4A1418;margin-top:14px;">Great food. Great rewards.<br>Only at Via Sposito.</div>
+    </div>
+    <div>
+          <div style="display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid rgba(74,20,24,.18);">
+            <div style="flex:none;width:58px;height:58px;border-radius:50%;background:#4A1418;border:3px solid #F3E9D6;box-shadow:0 0 0 2px #4A1418;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#F7EEDC;font-family:'Cormorant Garamond';font-weight:700;font-size:17px;letter-spacing:.04em;line-height:1;">MON<span style="font-size:8px;margin-top:2px;">★</span></div>
+            <div><div style="font-family:'Cormorant Garamond';font-weight:700;font-size:18px;line-height:1.05;color:#4A1418;text-transform:uppercase;letter-spacing:.01em;">Double the Points.<br>Double the Reward.</div><div style="font-size:12px;color:#4a4036;margin-top:3px;line-height:1.4;">Loyalty members get <strong style="color:#1A0E0C">double points</strong> every Monday.</div></div>
+            <div style="width:56px;height:56px;border-radius:50%;background:#E6D7BC;display:flex;align-items:center;justify-content:center;color:#4A1418;"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#4A1418" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4"/><path d="M5 12v8h14v-8"/><path d="M12 8v12"/><path d="M12 8c-2-3-6-3-6-1s3 1 6 1Zm0 0c2-3 6-3 6-1s-3 1-6 1Z"/></svg></div>
+          </div>
+          <div style="display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid rgba(74,20,24,.18);">
+            <div style="flex:none;width:58px;height:58px;border-radius:50%;background:#4A1418;border:3px solid #F3E9D6;box-shadow:0 0 0 2px #4A1418;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#F7EEDC;font-family:'Cormorant Garamond';font-weight:700;font-size:17px;letter-spacing:.04em;line-height:1;">TUE<span style="font-size:8px;margin-top:2px;">★</span></div>
+            <div><div style="font-family:'Cormorant Garamond';font-weight:700;font-size:18px;line-height:1.05;color:#4A1418;text-transform:uppercase;letter-spacing:.01em;">Enjoy 20% Off<br>Online Orders</div><div style="font-size:12px;color:#4a4036;margin-top:3px;line-height:1.4;">Enjoy <strong style="color:#1A0E0C">20% off</strong> your online order every Tuesday.</div></div>
+            <div style="width:56px;height:56px;border-radius:50%;background:#E6D7BC;display:flex;align-items:center;justify-content:center;color:#4A1418;"><div style="font-family:'Cormorant Garamond';font-weight:700;font-size:22px;line-height:.9;text-align:center;">20<span style="font-size:12px;">%</span><div style="font-size:10px;letter-spacing:.08em;">OFF</div></div></div>
+          </div>
+          <div style="display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid rgba(74,20,24,.18);">
+            <div style="flex:none;width:58px;height:58px;border-radius:50%;background:#4A1418;border:3px solid #F3E9D6;box-shadow:0 0 0 2px #4A1418;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#F7EEDC;font-family:'Cormorant Garamond';font-weight:700;font-size:17px;letter-spacing:.04em;line-height:1;">WED<span style="font-size:8px;margin-top:2px;">★</span></div>
+            <div><div style="font-family:'Cormorant Garamond';font-weight:700;font-size:18px;line-height:1.05;color:#4A1418;text-transform:uppercase;letter-spacing:.01em;">Margherita<br>Pizza Night</div><div style="display:inline-block;margin-top:6px;padding:3px 9px;background:#4A1418;color:#F7EEDC;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;">2 12&quot; Pizzas for $25</div><div style="font-size:12px;color:#4a4036;margin-top:3px;line-height:1.4;">Bring home two Margherita 12&quot; pizzas for just <strong style="color:#1A0E0C">$25 + tax</strong> every Wednesday. <em>Toppings available for additional charge.</em></div></div>
+            <div style="width:62px;height:62px;border-radius:50%;overflow:hidden;flex:none;"><img src="assets/home/imgi_62_R6_L0658.jpg" alt="Margherita pizza" style="width:100%;height:100%;object-fit:cover;"></div>
+          </div>
+          <div style="display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 0;">
+            <div style="flex:none;width:58px;height:58px;border-radius:50%;background:#4A1418;border:3px solid #F3E9D6;box-shadow:0 0 0 2px #4A1418;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#F7EEDC;font-family:'Cormorant Garamond';font-weight:700;font-size:17px;letter-spacing:.04em;line-height:1;">THU<span style="font-size:8px;margin-top:2px;">★</span></div>
+            <div><div style="font-family:'Cormorant Garamond';font-weight:700;font-size:18px;line-height:1.05;color:#4A1418;text-transform:uppercase;letter-spacing:.01em;">$30 Pasta Night</div><div style="display:inline-block;margin-top:6px;padding:3px 9px;background:#4A1418;color:#F7EEDC;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;">2 Pastas. Your Way. Just $30 + Tax</div><div style="font-size:12px;color:#4a4036;margin-top:3px;line-height:1.4;">Choose two pastas with <strong style="color:#1A0E0C">vodka or pomodoro sauce</strong>, then add <strong style="color:#1A0E0C">grilled or crispy chicken</strong>.</div></div>
+            <div style="width:62px;height:62px;border-radius:50%;overflow:hidden;flex:none;"><img src="assets/home/imgi_54_6P2A4422-scaled.jpg" alt="Pasta" style="width:100%;height:100%;object-fit:cover;"></div>
+          </div>
+    </div>
+    </div>
+    <div style="margin-top:8px;background:#4A1418;padding:12px 26px;display:flex;align-items:center;justify-content:center;gap:10px 14px;flex-wrap:wrap;">
+      <div style="font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#D9C7A6;width:100%;text-align:center;">Order online for pick up or delivery</div>
+      <a href="https://order.toasttab.com/online/viasposito-redbank" target="_blank" rel="noopener" onClick="{{ dismissSpecials }}" class="lift" style="display:inline-block;padding:13px 26px;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:#4A1418;background:#F3E9D6;font-weight:500;" style-hover="background:#fff;">Order Red Bank</a>
+      <a href="https://order.toasttab.com/online/viasposito-oldbridge" target="_blank" rel="noopener" onClick="{{ dismissSpecials }}" class="lift" style="display:inline-block;padding:13px 26px;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:#4A1418;background:#F3E9D6;font-weight:500;" style-hover="background:#fff;">Order Old Bridge</a>
+    </div>
+  </div>
+</div>
+</sc-if>
 
 <!-- ============ POPUP ============ -->
 <div data-popup style="display:none;position:fixed;inset:0;z-index:300;align-items:center;justify-content:center;padding:20px;background:rgba(8,7,5,.74);backdrop-filter:blur(6px);animation:viaFade .4s both;" onClick="{{ dismissPopup }}">
@@ -818,9 +872,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <section id="redbank-specials" style="background:#F1E9D8;padding:clamp(64px,9vw,110px) clamp(20px,5vw,64px);">
     <div style="max-width:1160px;margin:0 auto;">
       <div style="text-align:center;margin-bottom:clamp(36px,5vw,56px);">
-        <div style="font-size:11.5px;letter-spacing:.34em;text-transform:uppercase;color:#8A6A2F;margin-bottom:14px;">Red Bank · Every Week</div>
+        <div style="font-size:11.5px;letter-spacing:.34em;text-transform:uppercase;color:#8A6A2F;margin-bottom:14px;">Red Bank &amp; Old Bridge · Every Week</div>
         <h2 style="font-size:clamp(34px,4.6vw,58px);color:#14110D;font-weight:500;">Weekly Specials</h2>
-        <p style="color:#6b6250;font-size:15px;max-width:520px;margin:16px auto 0;font-weight:300;">Great food. Great rewards. Only at Via Sposito Red Bank — for pickup or delivery.</p>
+        <p style="color:#6b6250;font-size:15px;max-width:520px;margin:16px auto 0;font-weight:300;">Great food. Great rewards. Only at Via Sposito Red Bank and Old Bridge — for pickup or delivery.</p>
+        <button onClick="{{ openSpecials }}" style="margin-top:18px;background:none;border:1px solid rgba(74,20,24,.4);color:#4A1418;padding:9px 16px;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;font-family:'Jost';cursor:pointer;" style-hover="background:rgba(74,20,24,.08);">View the flyer</button>
       </div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;">
         <div style="background:#FBF6EA;border:1px solid #D2C6AE;padding:34px 28px;display:flex;flex-direction:column;gap:14px;">
@@ -848,7 +903,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:center;margin-top:clamp(30px,4vw,44px);">
         <a href="https://order.toasttab.com/online/viasposito-redbank" target="_blank" rel="noopener" class="lift" style="padding:16px 32px;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:#14110D;background:#C6A15B;" style-hover="background:#d5b473;">Order Red Bank</a>
-        <span style="font-size:12px;letter-spacing:.08em;color:#8f8674;">20 Broad Street, Red Bank · Pickup or delivery</span>
+        <a href="https://order.toasttab.com/online/viasposito-oldbridge" target="_blank" rel="noopener" class="lift" style="padding:16px 32px;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:#14110D;background:#C6A15B;" style-hover="background:#d5b473;">Order Old Bridge</a>
+        <span style="font-size:12px;letter-spacing:.08em;color:#8f8674;">Pickup or delivery</span>
       </div>
     </div>
   </section>
@@ -2193,7 +2249,7 @@ class Component extends DCLogic {
       rd.readAsDataURL(file);
     } else finish();
   }; }
-  card(s,idx){ const l=this.LOC[s]; return { slug:s, hasSpecials:s==='red-bank', no:String(idx+1).padStart(2,'0'), name:l.name, status:l.status, byob:l.byob, address:l.address, short:l.short, phone:l.phone, phoneHref:l.phoneHref, reserveUrl:l.reserveUrl, orderUrl:l.orderUrl, reviewUrl:l.reviewUrl, mapUrl:l.mapUrl, tagline:l.tagline, note:l.note, hasNote:!!l.note, img:l.img, objPos:l.objPos||'center', badgeBg:l.byob?'#6E8B5E':'#B23A2E', locHref:'/locations/'+s, menuHref:'/menus/'+s, cateringHref:'/catering-private-events/'+s, contactHref:'/contact/'+s, hoursRows:l.hours.map(h=>({d:h[0],t:h[1]})) }; }
+  card(s,idx){ const l=this.LOC[s]; return { slug:s, hasSpecials:s==='red-bank'||s==='old-bridge', no:String(idx+1).padStart(2,'0'), name:l.name, status:l.status, byob:l.byob, address:l.address, short:l.short, phone:l.phone, phoneHref:l.phoneHref, reserveUrl:l.reserveUrl, orderUrl:l.orderUrl, reviewUrl:l.reviewUrl, mapUrl:l.mapUrl, tagline:l.tagline, note:l.note, hasNote:!!l.note, img:l.img, objPos:l.objPos||'center', badgeBg:l.byob?'#6E8B5E':'#B23A2E', locHref:'/locations/'+s, menuHref:'/menus/'+s, cateringHref:'/catering-private-events/'+s, contactHref:'/contact/'+s, hoursRows:l.hours.map(h=>({d:h[0],t:h[1]})) }; }
 
   sync(){
     const routeKeys = ['home','our-story','locations','reservations','order-online','menus','catering-private-events','events','gift-cards-awards','contact','join-team','collab-with-creators','thank-you-signup','thank-you'];
@@ -2207,7 +2263,8 @@ class Component extends DCLogic {
         break;
       }
     }
-    this.setState({route, loc, mobileOpen:false, openDrop:null});
+    const specialsOpen = route==='order-online';
+    this.setState({route, loc, mobileOpen:false, openDrop:null, specialsOpen});
     try{ this.state.route=route; this.state.loc=loc; this.applySeo(); }catch(e){}
     if(route!=='home'){ const root=this.el||document; const p=root&&root.querySelector&&root.querySelector('[data-popup]'); if(p) p.style.display='none'; }
     window.scrollTo(0,0);
@@ -2261,6 +2318,9 @@ class Component extends DCLogic {
       collabSrc:'https://collabwithcreators.com/apply?ref=via-sposito&redirectUrl=' + encodeURIComponent('https://viasposito.com/thank-you-signup'),
       isLocationsHub:r==='locations'&&!loc, isLocationDetail:r==='locations'&&!!loc,
       isReservations:r==='reservations', isOrder:r==='order-online',
+      showSpecials: r==='order-online' && !!this.state.specialsOpen && !this.state.mobileOpen,
+      openSpecials:()=>this.setState({specialsOpen:true}),
+      dismissSpecials:()=>{ try{ sessionStorage.setItem('viaSpecialsSeen','1'); }catch(e){} this.setState({specialsOpen:false}); },
       isMenusHub:r==='menus'&&!loc, isMenuDetail:r==='menus'&&!!loc,
       isCateringHub:r==='catering-private-events'&&!loc, isCateringDetail:r==='catering-private-events'&&!!loc,
       isEvents:r==='events', isGift:r==='gift-cards-awards',
