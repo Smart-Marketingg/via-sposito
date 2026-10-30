@@ -268,27 +268,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 <!-- ============ POPUP ============ -->
 <div data-popup style="display:none;position:fixed;inset:0;z-index:300;align-items:center;justify-content:center;padding:20px;background:rgba(8,7,5,.74);backdrop-filter:blur(6px);animation:viaFade .4s both;" onClick="{{ dismissPopup }}">
-  <div onClick="{{ stop }}" style="position:relative;width:min(430px,100%);background:#2A1A12;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.6);border:1px solid rgba(198,161,91,.4);animation:viaPop .5s cubic-bezier(.16,1,.3,1) both;">
-    <div style="position:absolute;inset:-40px;background:url('assets/home/cn-hero.jpg') center/cover;filter:blur(4px) saturate(1.25) sepia(.25);transform:scale(1.06);"></div>
-    <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,20,10,.7) 0%,rgba(60,28,12,.6) 45%,rgba(28,14,8,.88) 100%);"></div>
-    <button aria-label="Close" onClick="{{ dismissPopup }}" style="position:absolute;top:12px;right:14px;z-index:2;background:rgba(20,17,13,.55);color:#fff;border:none;width:30px;height:30px;border-radius:50%;font-size:18px;cursor:pointer;line-height:1;">×</button>
-    <div style="position:relative;padding:34px 30px 28px;text-align:center;color:#fff;">
-      <img src="assets/logo-white.png" alt="Via Sposito" style="height:40px;margin:0 auto 6px;">
-      <div style="font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:#F3E9DA;margin-bottom:22px;">Italian Restaurant</div>
-      <div style="font-family:'Cormorant Garamond',serif;font-size:60px;line-height:.85;letter-spacing:.02em;color:#F8F1E6;font-weight:500;">OCTOBER</div>
-      <div style="font-family:'Sacramento',cursive;font-size:64px;line-height:.7;color:#E07A2F;margin-top:-6px;transform:rotate(-4deg);">Feast</div>
-      <div style="display:flex;justify-content:center;align-items:center;gap:14px;margin:22px auto 0;padding:10px 16px;border:1px solid rgba(255,255,255,.75);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#fff;">
-        <span>Wednesday, October 28th</span><span style="width:1px;height:14px;background:rgba(255,255,255,.6);"></span><span>6PM</span>
-      </div>
-      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:24px 0 24px;">
-        <div style="display:flex;flex-direction:column;align-items:center;gap:8px;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><div style="font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:#fff;line-height:1.35;">Live<br>Music</div></div>
-        <div style="display:flex;flex-direction:column;align-items:center;gap:8px;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h18"/><path d="M4 17a8 8 0 0 1 16 0"/><path d="M12 9V7"/><circle cx="12" cy="6" r="1"/></svg><div style="font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:#fff;line-height:1.35;">Multi-Course<br>Fall Menu</div></div>
-        <div style="display:flex;flex-direction:column;align-items:center;gap:8px;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16l-8 9z"/><path d="M12 13v7"/><path d="M8 20h8"/></svg><div style="font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:#fff;line-height:1.35;">Cocktails</div></div>
-        <div style="display:flex;flex-direction:column;align-items:center;gap:8px;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 3 7 5 7 10a7 7 0 0 1-14 0c0-5 4-7 7-10z"/><path d="M12 13v8"/></svg><div style="font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:#fff;line-height:1.35;">Cigars<br>and More</div></div>
-      </div>
-      <a href="https://tables.toasttab.com/restaurants/b9334974-750a-4875-a274-af3c2fb11c47/findTime" target="_blank" rel="noopener" onClick="{{ dismissPopup }}" class="lift" style="display:block;padding:15px 18px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#fff;background:#D9731F;border:1px solid rgba(255,255,255,.7);font-weight:500;" style-hover="background:#e4852f;">Book Your Reservations Today</a>
-      <a href="/events" onClick="{{ popupToEvents }}" style="display:inline-block;margin-top:12px;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#F3E9DA;text-decoration:underline;text-underline-offset:3px;">View all events</a>
-      <div style="margin-top:14px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#F3E9DA;">323 Route 34, Colts Neck, 07722 · <a href="tel:+17328075700" style="color:#fff;">732.807.5700</a></div>
+  <div onClick="{{ stop }}" role="dialog" aria-label="Steak and Cigar Night" style="position:relative;display:flex;flex-direction:column;width:min(calc((100vh - 120px) * 0.8), 460px, 100%);background:#0E0B09;box-shadow:0 40px 90px rgba(0,0,0,.7);border:1px solid rgba(198,161,91,.35);animation:viaPop .5s cubic-bezier(.16,1,.3,1) both;">
+    <button aria-label="Close" onClick="{{ dismissPopup }}" style="position:absolute;top:10px;right:10px;z-index:2;background:rgba(14,11,9,.7);color:#fff;border:none;width:32px;height:32px;border-radius:50%;font-size:19px;cursor:pointer;line-height:1;">×</button>
+    <img src="assets/events/steak-cigar-night.png" alt="Steak and Cigar Night, Wednesday November 18 at 6pm in Colts Neck: 4 course dinner, select open bar, cigars by Perfect Ash, live music. $175 per person plus tax and gratuity. Sponsored by Bulleit Bourbon." style="display:block;width:100%;aspect-ratio:4/5;object-fit:cover;">
+    <div style="display:flex;gap:8px;padding:10px;background:#0E0B09;">
+      <a href="https://tables.toasttab.com/restaurants/b9334974-750a-4875-a274-af3c2fb11c47/findTime" target="_blank" rel="noopener" onClick="{{ dismissPopup }}" class="lift" style="flex:1;padding:13px 12px;text-align:center;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#fff;background:#C8363A;font-weight:500;" style-hover="background:#d9474b;">Book Your Reservation</a>
+      <a href="/events" onClick="{{ popupToEvents }}" class="lift" style="padding:13px 14px;text-align:center;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#F1E6D2;border:1px solid rgba(241,230,210,.45);" style-hover="border-color:#fff;color:#fff;">All Events</a>
     </div>
   </div>
 </div>
@@ -1291,6 +1276,27 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       <div><div style="font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:#C6A15B;">Full Bar</div><h2 style="font-size:clamp(28px,4vw,46px);color:#fff;">Colts Neck</h2></div>
     </div>
   </section>
+  <!-- STEAK & CIGAR NIGHT -->
+  <section style="background:#14110D;padding:0 clamp(20px,5vw,64px) clamp(24px,3vw,36px);">
+    <div class="rv" style="max-width:1160px;margin:0 auto;display:grid;gap:0;overflow:hidden;background:#17130E;border:1px solid rgba(198,161,91,.2);" data-splitgrid>
+      <div style="overflow:hidden;aspect-ratio:4/5;background:#0E0C09;"><img src="assets/events/steak-cigar-night.png" alt="Steak and Cigar Night, Wednesday November 18 at 6pm: 4 course dinner, select open bar, cigars by Perfect Ash, live music. $175 per person plus tax and gratuity. Sponsored by Bulleit Bourbon." loading="lazy" style="display:block;width:100%;height:100%;object-fit:cover;object-position:center top;"></div>
+      <div style="padding:clamp(30px,4vw,56px);display:flex;flex-direction:column;justify-content:center;">
+        <div style="font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#B23A2E;">Wednesday, November 18th · 6pm</div>
+        <h3 style="font-size:clamp(34px,4.4vw,52px);color:#fff;margin-top:8px;line-height:1;font-weight:500;">Steak &amp; Cigar <span style="font-style:italic;color:#C6A15B;">Night</span></h3>
+        <p style="color:#B0A890;font-size:15.5px;margin-top:16px;max-width:460px;">A four-course dinner with a select open bar, cigars by Perfect Ash and live music. Sponsored by Bulleit Bourbon.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:28px;margin-top:22px;padding-top:20px;border-top:1px solid rgba(255,255,255,.08);">
+          <div><div style="font-family:'Cormorant Garamond';font-size:22px;font-weight:600;color:#fff;">$175</div><div style="font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:#8f8674;">Per Person</div></div>
+          <div><div style="font-family:'Cormorant Garamond';font-size:22px;font-weight:600;color:#fff;">4 Course</div><div style="font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:#8f8674;">Dinner</div></div>
+          <div><div style="font-family:'Cormorant Garamond';font-size:22px;font-weight:600;color:#fff;">Open Bar</div><div style="font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:#8f8674;">Select</div></div>
+          <div><div style="font-family:'Cormorant Garamond';font-size:22px;font-weight:600;color:#fff;">Live</div><div style="font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:#8f8674;">Music</div></div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:11px;margin-top:26px;">
+          <a href="https://tables.toasttab.com/restaurants/b9334974-750a-4875-a274-af3c2fb11c47/findTime" target="_blank" rel="noopener" class="lift" style="padding:14px 24px;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#14110D;background:#C6A15B;font-weight:500;" style-hover="background:#d5b473;">Book Your Reservation</a>
+        </div>
+        <div style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8f8674;margin-top:18px;">Plus tax &amp; gratuity · 323 Route 34, Colts Neck, NJ 07722</div>
+      </div>
+    </div>
+  </section>
   <!-- THURSDAY NIGHT VIBES -->
   <section style="background:#14110D;padding:0 clamp(20px,5vw,64px) clamp(24px,3vw,36px);">
     <div class="rv" style="max-width:1160px;margin:0 auto;display:grid;gap:0;overflow:hidden;background:#17130E;border:1px solid rgba(198,161,91,.2);" data-splitgrid>
@@ -1723,7 +1729,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;100%&quot;,&quot;height&quot;:760},&quot;popupExpires&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;2026-10-29T03:59:59Z&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Popup&quot;},&quot;popupEnabled&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Popup&quot;},&quot;popupDelay&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:2,&quot;min&quot;:0,&quot;max&quot;:10,&quot;step&quot;:1,&quot;unit&quot;:&quot;s&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Popup&quot;}}">
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;100%&quot;,&quot;height&quot;:760},&quot;popupExpires&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;2026-11-18T23:00:00Z&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Popup&quot;},&quot;popupEnabled&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Popup&quot;},&quot;popupDelay&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:2,&quot;min&quot;:0,&quot;max&quot;:10,&quot;step&quot;:1,&quot;unit&quot;:&quot;s&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Popup&quot;}}">
 class Component extends DCLogic {
   state = { route:'home', loc:null, scrolled:false, mobileOpen:false, openDrop:null, mobileAcc:null, popupOpen:false, menuTab:{}, menuKind:{}, submitted:{}, lightbox:null };
 
@@ -1862,12 +1868,12 @@ class Component extends DCLogic {
     }
     this.afterRender();
     // Popup auto-expires: hidden once the event date has passed (Eastern Time), no redeploy needed.
-    const expires = this.props.popupExpires || '2026-10-29T03:59:59Z';
+    const expires = this.props.popupExpires || '2026-11-18T23:00:00Z';
     const live = Date.now() < Date.parse(expires);
     const enabled = this.props.popupEnabled !== false && live;
-    if(enabled && !sessionStorage.getItem('viaPopupDismissed')){
+    if(enabled && !sessionStorage.getItem('viaPopupDismissed-steak')){
       this._pt = setTimeout(()=>{
-        if(sessionStorage.getItem('viaPopupDismissed')) return;
+        if(sessionStorage.getItem('viaPopupDismissed-steak')) return;
         this.setState({popupOpen:true});
         const root = this.el || document;
         const p = root.querySelector('[data-popup]');
@@ -2329,9 +2335,9 @@ class Component extends DCLogic {
       toggleMobile:()=>this.setState(s=>({mobileOpen:!s.mobileOpen})), closeMobile:()=>this.setState({mobileOpen:false}),
       mobShift:this.state.mobileOpen?'0':'100%', mobOverlayOpacity:this.state.mobileOpen?'1':'0', mobPointer:this.state.mobileOpen?'auto':'none', mobileGroups,
       showPopup:!!(this.state.popupOpen && r==='home'),
-      dismissPopup:()=>{ sessionStorage.setItem('viaPopupDismissed','1'); const root=this.el||document; const p=root.querySelector('[data-popup]'); if(p) p.style.display='none'; clearTimeout(this._pt); this.setState({popupOpen:false}); },
+      dismissPopup:()=>{ sessionStorage.setItem('viaPopupDismissed-steak','1'); const root=this.el||document; const p=root.querySelector('[data-popup]'); if(p) p.style.display='none'; clearTimeout(this._pt); this.setState({popupOpen:false}); },
       stop:(e)=>{ e.stopPropagation(); },
-      popupToEvents:(e)=>{ e.preventDefault(); e.stopPropagation(); sessionStorage.setItem('viaPopupDismissed','1'); clearTimeout(this._pt); const root=this.el||document; const p=root.querySelector('[data-popup]'); if(p) p.style.display='none'; this.state.popupOpen=false; this.navigate('/events'); },
+      popupToEvents:(e)=>{ e.preventDefault(); e.stopPropagation(); sessionStorage.setItem('viaPopupDismissed-steak','1'); clearTimeout(this._pt); const root=this.el||document; const p=root.querySelector('[data-popup]'); if(p) p.style.display='none'; this.state.popupOpen=false; this.navigate('/events'); },
       marquee:['Homemade Mozzarella','Coal-Fired Pizza','House-Made Pasta','Dry-Aged Steaks','Fresh Fish','Antipasto','Homemade Bread','Cannoli & Tiramisu'],
       highlights:[
         {no:'i',title:'Homemade Mozzarella',desc:'Pulled fresh by hand every morning.'},
