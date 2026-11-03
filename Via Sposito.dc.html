@@ -154,6 +154,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <a href="/catering-private-events/colts-neck" class="lift" style="display:block;padding:11px 14px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#D6CDBA;">Colts Neck</a>
         <a href="/catering-private-events/old-bridge" class="lift" style="display:block;padding:11px 14px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#D6CDBA;">Old Bridge</a>
         <a href="/catering-private-events/red-bank" class="lift" style="display:block;padding:11px 14px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#D6CDBA;">Red Bank</a>
+        <a href="/thanksgiving-catering" class="lift" style="display:block;padding:11px 14px;margin-top:4px;border-top:1px solid rgba(198,161,91,.25);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#C6A15B;">Thanksgiving Catering</a>
       </div>
     </div>
     <a href="/events" class="navln" style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#EDE6D6;font-weight:400;">Events</a>
@@ -183,7 +184,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 <!-- ============ MOBILE MENU ============ -->
 <div style="position:fixed;inset:0;z-index:200;background:rgba(8,7,5,.65);backdrop-filter:blur(4px);opacity:{{ mobOverlayOpacity }};pointer-events:{{ mobPointer }};transition:opacity .3s;" onClick="{{ closeMobile }}"></div>
-<aside style="position:fixed;top:0;right:0;bottom:0;z-index:210;width:min(90vw,390px);background:#18140F;transform:translateX({{ mobShift }});transition:transform .45s cubic-bezier(.16,1,.3,1);display:flex;flex-direction:column;box-shadow:-30px 0 60px rgba(0,0,0,.6);">
+<aside style="position:fixed;top:0;right:0;bottom:0;z-index:210;width:min(90vw,390px);background:#18140F;transform:translateX({{ mobShift }});transition:transform .45s cubic-bezier(.16,1,.3,1);display:flex;flex-direction:column;box-shadow:{{ mobShadow }};visibility:{{ mobVis }};">
   <div style="display:flex;align-items:center;justify-content:space-between;padding:20px 22px;border-bottom:1px solid rgba(255,255,255,.08);">
     <img src="assets/logo-white.png" alt="Via Sposito" style="height:32px;">
     <button aria-label="Close menu" onClick="{{ closeMobile }}" style="background:none;border:none;color:#fff;font-size:26px;line-height:1;cursor:pointer;">×</button>
@@ -820,6 +821,111 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           </div>
         </div>
       </sc-for>
+    </div>
+  </section>
+</div>
+</sc-if>
+
+<!-- ========= THANKSGIVING CATERING ========= -->
+<sc-if value="{{ isThanksgiving }}">
+<div style="background:#F4ECDF;color:#2A1A14;font-family:'Cormorant Garamond',serif;font-variant-numeric:lining-nums;">
+  <section style="padding:clamp(150px,19vh,220px) clamp(20px,5vw,64px) clamp(34px,5vw,56px);text-align:center;border-bottom:1px solid rgba(107,20,24,.35);">
+    <div style="max-width:980px;margin:0 auto;">
+      <div style="font-family:'Jost';font-size:11px;letter-spacing:.4em;text-transform:uppercase;color:#6E5A4C;">Via Sposito · Italian Restaurant</div>
+      <div style="display:flex;justify-content:center;margin:18px auto 22px;width:150px;height:5px;"><span style="flex:1;background:#4E6A43;"></span><span style="flex:1;background:#fff;border-top:1px solid #e5dccd;border-bottom:1px solid #e5dccd;"></span><span style="flex:1;background:#B23A2E;"></span></div>
+      <h1 style="font-weight:600;font-size:clamp(46px,9vw,108px);line-height:.92;letter-spacing:.01em;color:#6B1418;text-transform:uppercase;">Thanksgiving</h1>
+      <div style="font-weight:700;font-size:clamp(17px,2.6vw,30px);letter-spacing:.42em;text-transform:uppercase;color:#6B1418;margin-top:12px;text-indent:.42em;">Catering Package</div>
+      <p style="font-style:italic;font-size:clamp(19px,2.2vw,25px);color:#2A1A14;margin-top:16px;">Bring the Via Sposito tradition to your table this Thanksgiving</p>
+    </div>
+  </section>
+
+  <section style="padding:clamp(36px,5vw,64px) clamp(20px,5vw,64px);">
+    <div style="max-width:1080px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(24px,4vw,48px);align-items:stretch;">
+      <div style="background:#6B1418;color:#F7EEDF;padding:6px;">
+        <div style="border:1px solid rgba(247,238,223,.55);height:100%;padding:clamp(26px,4vw,40px) 20px;text-align:center;display:flex;flex-direction:column;justify-content:center;">
+          <div style="font-weight:700;font-size:16px;letter-spacing:.42em;text-transform:uppercase;text-indent:.42em;">Package</div>
+          <div style="font-weight:600;font-size:clamp(84px,12vw,132px);line-height:.9;margin-top:6px;">$395</div>
+          <div style="font-family:'Jost';font-size:12px;letter-spacing:.3em;text-transform:uppercase;margin-top:24px;">Serves 8 – 10 People</div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;justify-content:center;">
+        <div style="font-family:'Cormorant Garamond';font-weight:700;font-size:15px;letter-spacing:.34em;text-transform:uppercase;color:#6B1418;">Includes</div>
+        <ul style="list-style:none;padding:0;margin:12px 0 0;font-size:clamp(20px,2vw,23px);line-height:1.25;">
+          <li style="display:flex;gap:12px;align-items:baseline;padding:7px 0;"><span style="width:6px;height:6px;border-radius:50%;background:#6B1418;flex:none;transform:translateY(-3px);"></span><span>16 lb – 18 lb Free Range Turkey<br><em style="color:#6E5A4C;">(Uncooked, Oven Ready)</em></span></li>
+          <li style="display:flex;gap:12px;align-items:baseline;padding:7px 0;"><span style="width:6px;height:6px;border-radius:50%;background:#6B1418;flex:none;transform:translateY(-3px);"></span><span>Homemade Turkey Gravy</span></li>
+          <li style="display:flex;gap:12px;align-items:baseline;padding:7px 0;"><span style="width:6px;height:6px;border-radius:50%;background:#6B1418;flex:none;transform:translateY(-3px);"></span><span>House-Made Cranberry Sauce</span></li>
+          <li style="display:flex;gap:12px;align-items:baseline;padding:7px 0;"><span style="width:6px;height:6px;border-radius:50%;background:#6B1418;flex:none;transform:translateY(-3px);"></span><span>Fresh Baked Rolls</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding:0 clamp(20px,5vw,64px) clamp(40px,6vw,72px);">
+    <div style="max-width:1080px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(28px,4vw,48px);">
+      <div>
+        <div style="padding-bottom:10px;border-bottom:2px solid #6B1418;"><div style="font-family:'Cormorant Garamond';font-weight:700;font-size:15px;letter-spacing:.34em;text-transform:uppercase;color:#6B1418;">Pick 3 Half Trays</div></div>
+        <ul style="list-style:none;padding:0;margin:10px 0 0;font-size:clamp(19px,1.9vw,22px);line-height:1.25;">
+          <li style="display:flex;gap:12px;align-items:baseline;padding:7px 0;"><span style="width:6px;height:6px;border-radius:50%;background:#6B1418;flex:none;transform:translateY(-3px);"></span><span>Stuffing <em style="color:#6E5A4C;">(Mirepoix, Mushrooms, Rice, Sausage and Herbs)</em></span></li>
+          <li style="display:flex;gap:12px;align-items:baseline;padding:7px 0;"><span style="width:6px;height:6px;border-radius:50%;background:#6B1418;flex:none;transform:translateY(-3px);"></span><span>Cream of Spinach</span></li>
+          <li style="display:flex;gap:12px;align-items:baseline;padding:7px 0;"><span style="width:6px;height:6px;border-radius:50%;background:#6B1418;flex:none;transform:translateY(-3px);"></span><span>Brussels Sprouts Roasted</span></li>
+          <li style="display:flex;gap:12px;align-items:baseline;padding:7px 0;"><span style="width:6px;height:6px;border-radius:50%;background:#6B1418;flex:none;transform:translateY(-3px);"></span><span>Mac and Cheese</span></li>
+          <li style="display:flex;gap:12px;align-items:baseline;padding:7px 0;"><span style="width:6px;height:6px;border-radius:50%;background:#6B1418;flex:none;transform:translateY(-3px);"></span><span>Mashed Potatoes</span></li>
+          <li style="display:flex;gap:12px;align-items:baseline;padding:7px 0;"><span style="width:6px;height:6px;border-radius:50%;background:#6B1418;flex:none;transform:translateY(-3px);"></span><span>Dusty Potatoes</span></li>
+          <li style="display:flex;gap:12px;align-items:baseline;padding:7px 0;"><span style="width:6px;height:6px;border-radius:50%;background:#6B1418;flex:none;transform:translateY(-3px);"></span><span>Candied Sweet Potatoes</span></li>
+          <li style="display:flex;gap:12px;align-items:baseline;padding:7px 0;"><span style="width:6px;height:6px;border-radius:50%;background:#6B1418;flex:none;transform:translateY(-3px);"></span><span>Stuffed Mushrooms <em style="color:#6E5A4C;">(Sausage and Cheeses)</em></span></li>
+        </ul>
+      </div>
+      <div style="display:grid;gap:clamp(28px,4vw,40px);align-content:start;">
+        <div style="border:1px solid rgba(107,20,24,.35);">
+          <div style="background:#6B1418;color:#F7EEDF;text-align:center;padding:12px;font-weight:700;font-size:16px;letter-spacing:.36em;text-transform:uppercase;text-indent:.36em;">Pick 1 Dessert</div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);text-align:center;font-size:clamp(18px,1.8vw,21px);">
+            <div style="padding:18px 8px;">Pumpkin Pie</div>
+            <div style="padding:18px 8px;border-left:1px solid rgba(107,20,24,.35);border-right:1px solid rgba(107,20,24,.35);">Apple Pie</div>
+            <div style="padding:18px 8px;">Pecan Pie</div>
+          </div>
+        </div>
+        <div>
+          <div style="padding-bottom:10px;border-bottom:2px solid #6B1418;text-align:center;"><div style="font-family:'Cormorant Garamond';font-weight:700;font-size:15px;letter-spacing:.34em;text-transform:uppercase;color:#6B1418;">Premium Additions</div></div>
+          <div style="font-size:clamp(17px,1.7vw,20px);">
+            <div style="display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid rgba(107,20,24,.35);"><span>16 lb – 18 lb Turkey <em style="color:#6E5A4C;">(Uncooked, Oven Ready)</em></span><span style="font-weight:600;color:#6B1418;white-space:nowrap;">+ $100</span></div>
+            <div style="display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid rgba(107,20,24,.35);"><span>10 lb Spiral Ham</span><span style="font-weight:600;color:#6B1418;white-space:nowrap;">+ $80</span></div>
+            <div style="display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid rgba(107,20,24,.35);"><span>Half Tray Stuffed Artichoke</span><span style="font-weight:600;color:#6B1418;white-space:nowrap;">+ $100</span></div>
+            <div style="display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid rgba(107,20,24,.35);"><span>Any Additional Half Tray</span><span style="font-weight:600;color:#6B1418;white-space:nowrap;">+ $50</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:#6B1418;color:#F7EEDF;padding:clamp(26px,4vw,40px) clamp(20px,5vw,64px);">
+    <div style="max-width:1080px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;">
+      <div style="display:flex;align-items:center;gap:20px;">
+        <svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#F7EEDF" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/></svg>
+        <div><div style="font-family:'Jost';font-size:11px;letter-spacing:.3em;text-transform:uppercase;">Orders Due By</div><div style="font-weight:700;font-size:clamp(26px,3vw,34px);line-height:1.05;letter-spacing:.06em;text-transform:uppercase;margin-top:4px;">Sunday, November 22</div></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:20px;">
+        <svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#F7EEDF" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><path d="M21 8 12 3 3 8v8l9 5 9-5Z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg>
+        <div><div style="font-family:'Jost';font-size:11px;letter-spacing:.3em;text-transform:uppercase;">Pick Up</div><div style="font-weight:700;font-size:clamp(26px,3vw,34px);line-height:1.05;letter-spacing:.06em;text-transform:uppercase;margin-top:4px;">Wednesday, November 25</div><div style="font-style:italic;font-size:17px;letter-spacing:.12em;margin-top:4px;">(Cold to heat up)</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding:clamp(40px,6vw,72px) clamp(20px,5vw,64px);text-align:center;">
+    <div style="max-width:980px;margin:0 auto;">
+      <div style="font-family:'Cormorant Garamond';font-weight:700;font-size:15px;letter-spacing:.34em;text-transform:uppercase;color:#6B1418;">Place Your Order</div>
+      <p style="font-size:clamp(19px,2vw,22px);margin-top:10px;">Call your nearest Via Sposito by Sunday, November 22.</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin-top:24px;">
+        <sc-for list="{{ tgLocs }}" as="l" hint-placeholder-count="3">
+          <a href="{{ l.phoneHref }}" class="lift" style="display:block;padding:18px 16px;background:#fff;border:1px solid rgba(107,20,24,.35);color:#2A1A14;" style-hover="border-color:#6B1418;">
+            <div style="font-weight:700;font-size:22px;color:#6B1418;">{{ l.name }}</div>
+            <div style="font-family:'Jost';font-size:13px;letter-spacing:.12em;margin-top:4px;color:#2A1A14;">{{ l.phone }}</div>
+            <div style="font-family:'Jost';font-size:11.5px;color:#6E5A4C;margin-top:3px;">{{ l.short }}</div>
+          </a>
+        </sc-for>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:26px;">
+        <a href="/catering-private-events" class="lift" style="padding:15px 26px;font-family:'Jost';font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:#F7EEDF;background:#6B1418;font-weight:500;" style-hover="background:#7d1c21;">Additional Catering Options</a>
+      </div>
     </div>
   </section>
 </div>
@@ -1716,6 +1822,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       <a href="/reservations" class="navln" style="font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#B0A890;">Reservations</a>
       <a href="/order-online" class="navln" style="font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#B0A890;">Order Online</a>
       <a href="/catering-private-events" class="navln" style="font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#B0A890;">Catering &amp; Events</a>
+      <a href="/thanksgiving-catering" class="navln" style="font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#B0A890;">Thanksgiving Catering</a>
       <a href="/events" class="navln" style="font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#B0A890;">Events</a>
       <a href="/gift-cards-awards" class="navln" style="font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#B0A890;">Gift Cards &amp; Awards</a>
       <a href="/join-team" class="navln" style="font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#B0A890;">Join Our Team</a>
@@ -1977,6 +2084,8 @@ class Component extends DCLogic {
         d:'Browse Via Sposito menus by location: lunch, dinner and dessert, plus happy hour and wine & cocktails at Colts Neck. Coal-fired pizza, fresh pasta, steaks and seafood.' },
       'catering-private-events': { t:'Catering & Private Events'+B+' | Italian Catering in NJ',
         d:'Plan private events and catering with Via Sposito in Colts Neck, Old Bridge, and Red Bank. Scratch-made Italian menus for celebrations, parties, and corporate events.' },
+      'thanksgiving-catering': { t:'Thanksgiving Catering'+B+' | $395 Package, Serves 8-10',
+        d:'Via Sposito Thanksgiving catering package: free range turkey, gravy, cranberry sauce, rolls, 3 half trays and a pie for $395. Order by Nov 22, pick up Nov 25.' },
       'events': { t:'Events'+B+' | Live Music & Thursday Night Vibes in Colts Neck NJ',
         d:'Live music, themed nights and seasonal specials at Via Sposito. Join Thursday Night Vibes at our Colts Neck full bar with half-priced drinks and the patio open.' },
       'gift-cards-awards': { t:'Gift Cards & Rewards'+B+' | Italian Restaurant Gift Cards NJ',
@@ -2239,7 +2348,7 @@ class Component extends DCLogic {
   card(s,idx){ const l=this.LOC[s]; return { slug:s, hasSpecials:s==='red-bank'||s==='old-bridge', no:String(idx+1).padStart(2,'0'), name:l.name, status:l.status, byob:l.byob, address:l.address, short:l.short, phone:l.phone, phoneHref:l.phoneHref, reserveUrl:l.reserveUrl, orderUrl:l.orderUrl, reviewUrl:l.reviewUrl, mapUrl:l.mapUrl, tagline:l.tagline, note:l.note, hasNote:!!l.note, img:l.img, objPos:l.objPos||'center', badgeBg:l.byob?'#6E8B5E':'#B23A2E', locHref:'/locations/'+s, menuHref:'/menus/'+s, cateringHref:'/catering-private-events/'+s, contactHref:'/contact/'+s, hoursRows:l.hours.map(h=>({d:h[0],t:h[1]})) }; }
 
   sync(){
-    const routeKeys = ['home','our-story','locations','reservations','order-online','menus','catering-private-events','events','gift-cards-awards','contact','join-team','collab-with-creators','thank-you-signup','thank-you'];
+    const routeKeys = ['home','our-story','locations','reservations','order-online','menus','catering-private-events','events','gift-cards-awards','contact','join-team','collab-with-creators','thank-you-signup','thank-you','thanksgiving-catering'];
     const locSlugs = ['colts-neck','old-bridge','red-bank'];
     const parts = (location.pathname||'').split('/').filter(Boolean);
     let route = 'home', loc = null;
@@ -2294,7 +2403,7 @@ class Component extends DCLogic {
       {key:'reservations', label:'Reservations', items:this.order.map(s=>({label:this.LOC[s].name, href:this.LOC[s].reserveUrl, target:'_blank'}))},
       {key:'order', label:'Order Online', items:this.order.map(s=>({label:this.LOC[s].name, href:this.LOC[s].orderUrl, target:'_blank'}))},
       {key:'menus', label:'Menus', items:this.order.map(s=>({label:this.LOC[s].name, href:'/menus/'+s, target:'_self'}))},
-      {key:'catering', label:'Private Events', items:this.order.map(s=>({label:this.LOC[s].name, href:'/catering-private-events/'+s, target:'_self'}))},
+      {key:'catering', label:'Private Events', items:this.order.map(s=>({label:this.LOC[s].name, href:'/catering-private-events/'+s, target:'_self'})).concat([{label:'Thanksgiving Catering', href:'/thanksgiving-catering', target:'_self'}])},
       {key:'contact', label:'Contact', items:this.order.map(s=>({label:this.LOC[s].name, href:'/contact/'+s, target:'_self'})).concat([{label:'Collab with Us', href:'/collab-with-creators', target:'_self'}])},
     ].map(g=>({ ...g, open:this.state.mobileAcc===g.key?'block':'none', sign:this.state.mobileAcc===g.key?'–':'+', toggle:()=>this.setState(st=>({mobileAcc:st.mobileAcc===g.key?null:g.key})) }));
 
@@ -2304,7 +2413,8 @@ class Component extends DCLogic {
       isCollab:r==='collab-with-creators', isThankYouSignup:r==='thank-you-signup',
       collabSrc:'https://collabwithcreators.com/apply?ref=via-sposito&redirectUrl=' + encodeURIComponent('https://viasposito.com/thank-you-signup'),
       isLocationsHub:r==='locations'&&!loc, isLocationDetail:r==='locations'&&!!loc,
-      isReservations:r==='reservations', isOrder:r==='order-online',
+      isReservations:r==='reservations', isOrder:r==='order-online', isThanksgiving:r==='thanksgiving-catering',
+      tgLocs:this.order.map(s=>({name:this.LOC[s].name, phone:this.LOC[s].phone, phoneHref:this.LOC[s].phoneHref, short:this.LOC[s].short})),
       showSpecials: r==='order-online' && !!this.state.specialsOpen && !this.state.mobileOpen,
       openSpecials:()=>this.setState({specialsOpen:true}),
       dismissSpecials:()=>{ try{ sessionStorage.setItem('viaSpecialsSeen','1'); }catch(e){} this.setState({specialsOpen:false}); },
@@ -2335,7 +2445,7 @@ class Component extends DCLogic {
       closeDrop:()=>this.setState({openDrop:null}), closeAll:()=>this.setState({openDrop:null,mobileOpen:false}),
       ddLocations:dd('locations'), ddMenus:dd('menus'), ddCatering:dd('catering'), ddContact:dd('contact'),
       toggleMobile:()=>this.setState(s=>({mobileOpen:!s.mobileOpen})), closeMobile:()=>this.setState({mobileOpen:false}),
-      mobShift:this.state.mobileOpen?'0':'100%', mobOverlayOpacity:this.state.mobileOpen?'1':'0', mobPointer:this.state.mobileOpen?'auto':'none', mobileGroups,
+      mobShift:this.state.mobileOpen?'0':'100%', mobShadow:this.state.mobileOpen?'-30px 0 60px rgba(0,0,0,.6)':'none', mobVis:this.state.mobileOpen?'visible':'hidden', mobOverlayOpacity:this.state.mobileOpen?'1':'0', mobPointer:this.state.mobileOpen?'auto':'none', mobileGroups,
       showPopup:!!(this.state.popupOpen && r==='home'),
       dismissPopup:()=>{ sessionStorage.setItem('viaPopupDismissed-steak','1'); const root=this.el||document; const p=root.querySelector('[data-popup]'); if(p) p.style.display='none'; clearTimeout(this._pt); this.setState({popupOpen:false}); },
       stop:(e)=>{ e.stopPropagation(); },
