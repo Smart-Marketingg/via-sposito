@@ -125,8 +125,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </template>
 <div style="background:#14110D;min-height:100vh;overflow-x:hidden;">
 
+<!-- ============ HOLIDAY GIFT CARD BAR ============ -->
+<a href="/gift-cards-awards" style="position:fixed;top:0;left:0;right:0;z-index:121;height:36px;display:flex;align-items:center;justify-content:center;gap:10px;padding:0 14px;background:#6E1F1F;border-bottom:1px solid rgba(232,201,138,.45);color:#F3E9D6;font-size:clamp(10.5px,2.9vw,12px);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;overflow:hidden;font-variant-numeric:lining-nums;" style-hover="background:#7d2626;">
+  <span style="color:#E8C98A;font-weight:500;">Holiday Special</span>
+  <span style="overflow:hidden;text-overflow:ellipsis;">$10 off $100+ in gift cards · All 3 locations</span>
+  <span style="flex:none;text-decoration:underline;text-underline-offset:3px;">Shop</span>
+</a>
+
 <!-- ============ HEADER ============ -->
-<header style="position:fixed;top:0;left:0;right:0;z-index:120;padding:16px clamp(18px,4vw,54px);display:flex;align-items:center;gap:20px;">
+<header style="position:fixed;top:36px;left:0;right:0;z-index:120;padding:16px clamp(18px,4vw,54px);display:flex;align-items:center;gap:20px;">
   <div aria-hidden="true" style="position:absolute;inset:0;z-index:-1;transition:background .4s,box-shadow .4s;background:{{ hdrBg }};box-shadow:{{ hdrShadow }};"></div>
   <a href="/" onClick="{{ closeAll }}" style="flex:0 0 auto;display:block;line-height:0;">
     <img src="assets/logo-white.png" alt="Via Sposito" style="height:clamp(36px,4vw,50px);width:auto;">
@@ -159,7 +166,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       </div>
     </div>
     <a href="/events" class="navln" style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#EDE6D6;font-weight:400;">Events</a>
-    <a href="/gift-cards-awards" class="navln" style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#EDE6D6;font-weight:400;">Gift Cards</a>
+    <a href="/gift-cards-awards" class="navln" style="position:relative;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#EDE6D6;font-weight:400;">Gift Cards<span style="position:absolute;top:-13px;right:-18px;padding:1px 5px;font-size:8.5px;letter-spacing:.08em;background:#B23A2E;color:#fff;font-variant-numeric:lining-nums;">$10 OFF</span></a>
     <a href="/join-team" class="navln" style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#EDE6D6;font-weight:400;">Careers</a>
     <div style="position:relative;display:flex;align-items:center;" onMouseEnter="{{ openContact }}" onMouseLeave="{{ closeDrop }}">
       <a href="/contact" class="navln" style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#EDE6D6;font-weight:400;">Contact</a>
@@ -492,6 +499,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
   <!-- GIFT band -->
   <section style="background:#4E6A43;padding:clamp(56px,7vw,100px) clamp(20px,5vw,64px);">
+    <a href="/gift-cards-awards" class="lift rv" style="max-width:1080px;margin:0 auto clamp(30px,4vw,44px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;padding:14px 20px;background:#6E1F1F;border:1px solid rgba(232,201,138,.6);color:#F3E9D6;" style-hover="background:#7d2626;">
+      <span style="display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;"><span style="font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:#E8C98A;">Holiday Special</span><span style="font-family:'Cormorant Garamond';font-size:22px;color:#fff;font-variant-numeric:lining-nums;">$10 off when you buy $100+ in gift cards</span></span>
+      <span style="font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#F3E9D6;">All 3 locations →</span>
+    </a>
     <div style="max-width:1080px;margin:0 auto;display:grid;gap:36px;align-items:center;" data-splitgrid>
       <div class="rv">
         <div style="font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:#d6e2cc;margin-bottom:14px;">Gift Cards &amp; Rewards</div>
@@ -1562,6 +1573,20 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <div style="font-size:11.5px;letter-spacing:.34em;text-transform:uppercase;color:#C6A15B;margin-bottom:16px;">Gift Cards &amp; Awards</div>
     <h1 style="font-size:clamp(36px,5.4vw,72px);color:#fff;font-weight:500;">Share &amp; Be Rewarded</h1>
     <p style="color:#B0A890;font-size:16px;max-width:560px;margin:20px auto 0;font-weight:300;">Give the gift of scratch-made Italian dining, earn rewards on every visit, and see why guests keep coming back.</p>
+  </section>
+  <section id="holiday-gift-special" style="background:#14110D;padding:0 clamp(20px,5vw,64px) clamp(26px,3vw,40px);">
+    <div class="rv" style="max-width:1160px;margin:0 auto;position:relative;overflow:hidden;background:#6E1F1F;border:1px solid rgba(198,161,91,.55);display:flex;flex-wrap:wrap;align-items:center;gap:20px 34px;padding:clamp(22px,3vw,34px) clamp(24px,4vw,48px);">
+      <div aria-hidden="true" style="position:absolute;inset:0;background:radial-gradient(ellipse at 100% 0%,rgba(198,161,91,.28),transparent 55%);pointer-events:none;"></div>
+      <div style="position:relative;display:flex;align-items:baseline;gap:6px;flex:none;color:#F3E9D6;font-family:'Cormorant Garamond';font-variant-numeric:lining-nums;">
+        <span style="font-size:clamp(54px,7vw,78px);font-weight:600;line-height:.9;">$10</span><span style="font-size:20px;letter-spacing:.18em;text-transform:uppercase;">Off</span>
+      </div>
+      <div style="position:relative;flex:1 1 300px;min-width:0;">
+        <div style="font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:#E8C98A;">Holiday Gift Card Special</div>
+        <div style="font-family:'Cormorant Garamond';font-size:clamp(24px,2.8vw,32px);color:#fff;line-height:1.15;margin-top:6px;font-variant-numeric:lining-nums;">Buy $100 or more in gift cards, get $10 off.</div>
+        <div style="font-size:13px;color:#EAD9C2;margin-top:6px;">Valid at all three locations: Colts Neck, Old Bridge &amp; Red Bank.</div>
+      </div>
+      <a href="https://www.toasttab.com/viasposito-redbank/giftcards" target="_blank" rel="noopener" class="lift" style="position:relative;flex:none;padding:15px 26px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#4A1418;background:#F3E9D6;font-weight:500;" style-hover="background:#fff;">Shop Gift Cards</a>
+    </div>
   </section>
   <section style="background:#14110D;padding:0 clamp(20px,5vw,64px) clamp(30px,4vw,50px);">
     <div style="max-width:1160px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;">
