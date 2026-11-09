@@ -2098,7 +2098,7 @@ class Component extends DCLogic {
     clearTimeout(this._gt);
     if(this.giftBlocked()) return;
     this._gt = setTimeout(()=>{
-      if(this.giftBlocked() || this.state.popupOpen || this.state.mobileOpen || this.state.lightbox!=null) return;
+      if(this.giftBlocked() || (this.state.popupOpen && this.state.route==='home') || this.state.mobileOpen || this.state.lightbox!=null) return;
       this.setState({giftOpen:true});
       setTimeout(()=>{ const d = document.querySelector('[data-giftcard]'); if(d){ try{ d.focus({preventScroll:true}); }catch(e){} } }, 80);
     }, (this.props.giftPopupDelay!=null ? this.props.giftPopupDelay : 4)*1000);
