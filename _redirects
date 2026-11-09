@@ -35,3 +35,32 @@
 /thanksgiving-catering                /  200
 /thank-you                            /  200
 /thank-you-signup                     /  200
+
+# Trailing-slash versions (old WordPress links, and www, which still points at the
+# old WordPress host and adds a slash) go to the clean URL.
+/our-story/                          /our-story  301
+/locations/                          /locations  301
+/locations/colts-neck/               /locations/colts-neck  301
+/locations/old-bridge/               /locations/old-bridge  301
+/locations/red-bank/                 /locations/red-bank  301
+/reservations/                       /reservations  301
+/order-online/                       /order-online  301
+/menus/                              /menus  301
+/menus/colts-neck/                   /menus/colts-neck  301
+/menus/old-bridge/                   /menus/old-bridge  301
+/menus/red-bank/                     /menus/red-bank  301
+/catering-private-events/            /catering-private-events  301
+/catering-private-events/colts-neck/ /catering-private-events/colts-neck  301
+/catering-private-events/old-bridge/ /catering-private-events/old-bridge  301
+/catering-private-events/red-bank/   /catering-private-events/red-bank  301
+/events/                             /events  301
+/gift-cards-awards/                  /gift-cards-awards  301
+/contact/                            /contact  301
+/contact/colts-neck/                 /contact/colts-neck  301
+/contact/old-bridge/                 /contact/old-bridge  301
+/contact/red-bank/                   /contact/red-bank  301
+/join-team/                          /join-team  301
+/collab-with-creators/               /collab-with-creators  301
+/thanksgiving-catering/              /thanksgiving-catering  301
+/thank-you/                          /thank-you  301
+/thank-you-signup/                   /thank-you-signup  301
