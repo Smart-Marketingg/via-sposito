@@ -4,5 +4,34 @@
 /admin/        /crm 200
 /crm.html      /admin 301
 
-# Clean URLs for the single-page site (must stay last)
-/*    /index.html   200
+# Clean URLs for the single-page site: each real route serves the app with a 200.
+# Cloudflare Pages ignores "/* /index.html 200" (its target matches its own source,
+# so it is dropped as an infinite loop), which left every inner page returning 404.
+# So the routes are listed one by one. Anything not listed falls through to
+# 404.html with a real 404 status. Add new pages here when you add them to the site.
+/our-story                            /  200
+/locations                            /  200
+/locations/colts-neck                 /  200
+/locations/old-bridge                 /  200
+/locations/red-bank                   /  200
+/reservations                         /  200
+/order-online                         /  200
+/menus                                /  200
+/menus/colts-neck                     /  200
+/menus/old-bridge                     /  200
+/menus/red-bank                       /  200
+/catering-private-events              /  200
+/catering-private-events/colts-neck   /  200
+/catering-private-events/old-bridge   /  200
+/catering-private-events/red-bank     /  200
+/events                               /  200
+/gift-cards-awards                    /  200
+/contact                              /  200
+/contact/colts-neck                   /  200
+/contact/old-bridge                   /  200
+/contact/red-bank                     /  200
+/join-team                            /  200
+/collab-with-creators                 /  200
+/thanksgiving-catering                /  200
+/thank-you                            /  200
+/thank-you-signup                     /  200
