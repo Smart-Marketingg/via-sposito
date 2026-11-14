@@ -291,7 +291,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   </div>
 </div>
 
-<!-- ============ HOLIDAY GIFT CARD POPUP (all 3 locations · code GIFT10) ============ -->
+<!-- ============ HOLIDAY GIFT CARD POPUP (all 3 locations · code GCGIFT10) ============ -->
 <!-- Settings: giftPopupEnabled / giftPopupExpires / giftPopupDelay (Gift Card Popup section). Hides itself after giftPopupExpires. -->
 <sc-if value="{{ showGift }}">
 <div data-giftpop onClick="{{ dismissGift }}" style="position:fixed;inset:0;z-index:320;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(8,6,4,.78);backdrop-filter:blur(5px);animation:viaFade .4s both;">
@@ -311,9 +311,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       <div style="display:flex;align-items:stretch;max-width:300px;margin:20px auto 0;border:1px dashed #C6A15B;">
         <div style="flex:1;padding:10px 14px;text-align:left;">
           <div style="font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#B0A890;">Use code</div>
-          <div style="font-family:'Jost',sans-serif;font-weight:500;font-size:24px;letter-spacing:.16em;line-height:1.2;color:#C6A15B;font-variant-numeric:lining-nums;">GIFT10</div>
+          <div style="font-family:'Jost',sans-serif;font-weight:500;font-size:24px;letter-spacing:.16em;line-height:1.2;color:#C6A15B;font-variant-numeric:lining-nums;">GCGIFT10</div>
         </div>
-        <button onClick="{{ copyGiftCode }}" aria-label="Copy code GIFT10" style="min-width:88px;min-height:44px;border:none;border-left:1px dashed #C6A15B;background:rgba(198,161,91,.12);color:#EDE6D6;font-family:'Jost',sans-serif;font-size:11px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;">{{ giftCopyLabel }}</button>
+        <button onClick="{{ copyGiftCode }}" aria-label="Copy code GCGIFT10" style="min-width:88px;min-height:44px;border:none;border-left:1px dashed #C6A15B;background:rgba(198,161,91,.12);color:#EDE6D6;font-family:'Jost',sans-serif;font-size:11px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;">{{ giftCopyLabel }}</button>
       </div>
       <span aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;">{{ giftCopyMsg }}</span>
       <a href="https://www.toasttab.com/viasposito-redbank/giftcards" target="_blank" rel="noopener" onClick="{{ giftBuy }}" class="lift" style="display:block;margin-top:18px;padding:15px 20px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#14110D;background:#C6A15B;font-weight:500;" style-hover="background:#D5B473;color:#14110D;">Buy Gift Cards</a>
@@ -2110,7 +2110,7 @@ class Component extends DCLogic {
     this._giftKey = (e)=>{ if(e.key==='Escape' && this.state.giftOpen) this.dismissGift(); };
     document.addEventListener('keydown', this._giftKey);
   }
-  // ---- Holiday gift card popup (all 3 locations, code GIFT10) ----
+  // ---- Holiday gift card popup (all 3 locations, code GCGIFT10) ----
   // Hides itself after giftPopupExpires (Eastern Time, no redeploy needed) and shows once per session.
   // Never stacks on another popup: skips /order-online (Weekly Specials) and the thank-you/collab pages,
   // and waits on the home page while the Steak & Cigar popup is still due this session.
@@ -2592,13 +2592,13 @@ class Component extends DCLogic {
       stop:(e)=>{ e.stopPropagation(); },
       showGift: !!this.state.giftOpen && !this.state.mobileOpen && this.giftRouteOk(r),
       dismissGift:()=>this.dismissGift(),
-      giftBuy:()=>{ try{ if(typeof window.gtag==='function') window.gtag('event','gift_card_popup_click',{promo_code:'GIFT10'}); }catch(e){} this.dismissGift(); },
+      giftBuy:()=>{ try{ if(typeof window.gtag==='function') window.gtag('event','gift_card_popup_click',{promo_code:'GCGIFT10'}); }catch(e){} this.dismissGift(); },
       copyGiftCode:(e)=>{ if(e) e.stopPropagation();
         const ok=()=>{ this.setState({giftCopied:true}); clearTimeout(this._gct); this._gct=setTimeout(()=>this.setState({giftCopied:false}),2400); };
-        const legacy=()=>{ try{ const t=document.createElement('textarea'); t.value='GIFT10'; t.setAttribute('readonly',''); t.style.cssText='position:fixed;top:0;left:0;opacity:0;'; document.body.appendChild(t); t.select(); const done=document.execCommand('copy'); t.remove(); if(done) ok(); }catch(err){} };
-        try{ if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText('GIFT10').then(ok, legacy); } else { legacy(); } }catch(err){ legacy(); } },
+        const legacy=()=>{ try{ const t=document.createElement('textarea'); t.value='GCGIFT10'; t.setAttribute('readonly',''); t.style.cssText='position:fixed;top:0;left:0;opacity:0;'; document.body.appendChild(t); t.select(); const done=document.execCommand('copy'); t.remove(); if(done) ok(); }catch(err){} };
+        try{ if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText('GCGIFT10').then(ok, legacy); } else { legacy(); } }catch(err){ legacy(); } },
       giftCopyLabel: this.state.giftCopied ? 'Copied ✓' : 'Copy',
-      giftCopyMsg: this.state.giftCopied ? 'Code GIFT10 copied' : '',
+      giftCopyMsg: this.state.giftCopied ? 'Code GCGIFT10 copied' : '',
       popupToEvents:(e)=>{ e.preventDefault(); e.stopPropagation(); sessionStorage.setItem('viaPopupDismissed-steak','1'); clearTimeout(this._pt); const root=this.el||document; const p=root.querySelector('[data-popup]'); if(p) p.style.display='none'; this.state.popupOpen=false; this.navigate('/events'); },
       marquee:['Homemade Mozzarella','Coal-Fired Pizza','House-Made Pasta','Dry-Aged Steaks','Fresh Fish','Antipasto','Homemade Bread','Cannoli & Tiramisu'],
       highlights:[
