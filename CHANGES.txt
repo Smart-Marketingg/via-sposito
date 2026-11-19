@@ -1,0 +1,9 @@
+Via Sposito - changed files only (2026-11-19)
+
+Replace these 3 files in the repo root:
+  Via Sposito.dc.html  (source)
+  index.html           (live site)
+  404.html             (live site fallback)
+
+Change: removed the Steak & Cigar Night card from the Events page.
+No asset, _redirects, _headers, config or Apps Script changes.
