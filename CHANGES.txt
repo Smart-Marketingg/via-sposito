@@ -1,9 +1,18 @@
-Via Sposito - changed files only (2026-11-19)
+Via Sposito - changed files only (2026-11-24)
 
-Replace these 3 files in the repo root:
-  Via Sposito.dc.html  (source)
-  index.html           (live site)
-  404.html             (live site fallback)
+Upload these to the repo root (Smart-Marketingg/via-sposito, branch main),
+keeping the folder structure:
+  index.html                          (live site)
+  404.html                            (live site fallback)
+  Via Sposito.dc.html                 (source)
+  assets/events/santa-at-via.jpg      (NEW image)
 
-Change: removed the Steak & Cigar Night card from the Events page.
-No asset, _redirects, _headers, config or Apps Script changes.
+Changes:
+1. Events page: added "Santa is Coming" section (Colts Neck only),
+   Sun Dec 6 and Sat Dec 12, 12-2 PM. Reserve button goes to the
+   Colts Neck Toast booking page; call button 732.807.5700.
+2. index.html: replaced the fixed <base href="/"> with a small script.
+   On the live site it still sets "/" (no change); in previews it uses
+   the page's own folder so images load.
+
+No _redirects, _headers, config, menu data or Apps Script changes.
