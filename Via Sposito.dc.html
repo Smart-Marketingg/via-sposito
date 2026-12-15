@@ -158,7 +158,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <a href="/menus/colts-neck" class="lift" style="display:block;padding:11px 14px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#D6CDBA;">Colts Neck</a>
         <a href="/menus/old-bridge" class="lift" style="display:block;padding:11px 14px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#D6CDBA;">Old Bridge</a>
         <a href="/menus/red-bank" class="lift" style="display:block;padding:11px 14px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#D6CDBA;">Red Bank</a>
-        <a href="/thanksgiving-catering" class="lift" style="display:block;padding:11px 14px;margin-top:4px;border-top:1px solid rgba(198,161,91,.25);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#C6A15B;">Thanksgiving Catering</a>
+        <a href="/events" class="lift" style="display:block;padding:11px 14px;margin-top:4px;border-top:1px solid rgba(198,161,91,.25);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#C6A15B;">Holiday Catering</a>
       </div>
     </div>
     <div style="position:relative;display:flex;align-items:center;" onMouseEnter="{{ openCatering }}" onMouseLeave="{{ closeDrop }}">
@@ -292,11 +292,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   </div>
 </div>
 
-<!-- ============ SANTA IS COMING POPUP (Colts Neck · Dec 6 & 12) ============ -->
-<!-- Settings: giftPopupEnabled / giftPopupExpires / giftPopupDelay (Santa Popup section). Hides itself after giftPopupExpires. -->
+<!-- ============ HOLIDAY CATERING POPUP (all 3 locations · Christmas & New Year's) ============ -->
+<!-- Settings: giftPopupEnabled / giftPopupExpires / giftPopupDelay (Holiday Popup section). Hides itself after giftPopupExpires. -->
 <sc-if value="{{ showGift }}">
 <div data-giftpop onClick="{{ dismissGift }}" style="position:fixed;inset:0;z-index:320;display:flex;align-items:center;justify-content:center;padding:12px;background:rgba(8,6,4,.78);backdrop-filter:blur(5px);animation:viaFade .4s both;">
-  <div data-giftcard tabindex="-1" onClick="{{ stop }}" role="dialog" aria-modal="true" aria-labelledby="santapop-title" aria-describedby="santapop-desc" style="position:relative;width:min(440px,100%);max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow:auto;background:#F7F1E6 url('assets/catering/imgi_50_6P2A9475.jpg') center/cover;border:1px solid rgba(198,161,91,.6);box-shadow:0 40px 90px rgba(0,0,0,.7);text-align:center;animation:viaPop .5s cubic-bezier(.16,1,.3,1) both;">
+  <div data-giftcard tabindex="-1" onClick="{{ stop }}" role="dialog" aria-modal="true" aria-labelledby="holidaypop-title" aria-describedby="holidaypop-desc" style="position:relative;width:min(440px,100%);max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow:auto;background:#F7F1E6 url('assets/catering/imgi_50_6P2A9475.jpg') center/cover;border:1px solid rgba(198,161,91,.6);box-shadow:0 40px 90px rgba(0,0,0,.7);text-align:center;animation:viaPop .5s cubic-bezier(.16,1,.3,1) both;">
     <div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(247,241,230,.62) 0%,rgba(247,241,230,.88) 45%,rgba(247,241,230,.95) 100%);"></div>
     <button aria-label="Close" onClick="{{ dismissGift }}" style="position:absolute;top:8px;right:8px;z-index:3;background:rgba(20,17,13,.72);color:#fff;border:none;width:44px;height:44px;border-radius:50%;font-size:22px;cursor:pointer;line-height:1;">×</button>
     <div style="position:relative;padding:clamp(10px,2.6vh,26px) clamp(12px,3vw,18px) clamp(8px,2.2vh,18px);">
@@ -308,21 +308,22 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <line x1="368" y1="0" x2="368" y2="8" stroke="#D5B473" stroke-width="1"/><circle cx="368" cy="17" r="9" fill="#C42026"/><circle cx="365" cy="14" r="2.4" fill="#fff" opacity=".55"/>
       </svg>
       <div style="position:relative;">
-        <img src="assets/events/santa-peek.webp" width="600" height="349" alt="" aria-hidden="true" style="display:block;height:clamp(54px,calc(28vh - 50px),156px);width:auto;margin:0 auto calc(clamp(54px,calc(28vh - 50px),156px) * -.13);position:relative;z-index:2;">
-        <div style="position:relative;z-index:1;background:rgba(255,252,246,.95);border:1px solid #D9C49A;box-shadow:0 18px 40px rgba(60,40,20,.18);padding:6px;">
-          <div style="border:1px solid #D9C49A;padding:calc(clamp(54px,calc(28vh - 50px),156px) * .2) clamp(12px,4vw,20px) clamp(12px,2.4vh,22px);">
+        
+        <div style="position:relative;z-index:1;margin-top:clamp(30px,6.5vh,64px);background:rgba(255,252,246,.95);border:1px solid #D9C49A;box-shadow:0 18px 40px rgba(60,40,20,.18);padding:6px;">
+          <div style="border:1px solid #D9C49A;padding:clamp(14px,3vh,28px) clamp(12px,4vw,20px) clamp(12px,2.4vh,22px);">
             <img src="assets/logo-color.png" alt="Via Sposito" style="height:clamp(16px,3.4vh,28px);width:auto;margin:0 auto;">
-            <h2 id="santapop-title" style="margin-top:clamp(4px,1.2vh,12px);font-weight:400;line-height:1;">
-              <span style="display:block;font-family:'Sacramento',cursive;font-size:min(12.5vw,7.6vh,58px);white-space:nowrap;color:#2F4A33;">Santa is coming</span>
-              <span style="display:block;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:min(8.5vw,5vh,38px);color:#9E1B1F;margin-top:2px;">to Via Sposito</span>
+            <h2 id="holidaypop-title" style="margin-top:clamp(4px,1.2vh,12px);font-weight:400;line-height:1;">
+              <span style="display:block;font-family:'Sacramento',cursive;font-size:min(10.5vw,7vh,52px);white-space:nowrap;color:#2F4A33;">the Holiday Table</span>
+              <span style="display:block;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:min(5.4vw,3.4vh,26px);white-space:nowrap;color:#9E1B1F;margin-top:4px;">Christmas &amp; New Year's Catering</span>
             </h2>
-            <div id="santapop-desc" style="margin:clamp(8px,1.8vh,18px) auto 0;max-width:340px;display:grid;gap:2px;">
-              <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:0 12px;padding:clamp(4px,1vh,9px) 2px;border-bottom:1px solid rgba(158,27,31,.18);"><span style="font-family:'Cormorant Garamond',serif;font-size:clamp(15px,2.8vh,21px);font-weight:600;color:#2A1A14;white-space:nowrap;">Sunday, December 6</span><span style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(13px,2.4vh,18px);color:#4B4237;white-space:nowrap;font-variant-numeric:lining-nums;">12 – 2 PM</span></div>
-              <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:0 12px;padding:clamp(4px,1vh,9px) 2px;border-bottom:1px solid rgba(158,27,31,.18);"><span style="font-family:'Cormorant Garamond',serif;font-size:clamp(15px,2.8vh,21px);font-weight:600;color:#2A1A14;white-space:nowrap;">Saturday, December 12</span><span style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(13px,2.4vh,18px);color:#4B4237;white-space:nowrap;font-variant-numeric:lining-nums;">12 – 2 PM</span></div>
+            <div id="holidaypop-desc" style="margin:clamp(8px,1.8vh,18px) auto 0;max-width:340px;display:grid;gap:2px;">
+              <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:0 10px;padding:clamp(4px,1vh,9px) 2px;border-bottom:1px solid rgba(158,27,31,.18);"><span style="font-family:'Cormorant Garamond',serif;font-size:clamp(15px,2.8vh,21px);font-weight:600;color:#2A1A14;white-space:nowrap;">Christmas</span><span style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(13px,2.4vh,17px);color:#4B4237;white-space:nowrap;font-variant-numeric:lining-nums;">order by Dec 19 · pick up by Dec 23</span></div>
+              <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:0 10px;padding:clamp(4px,1vh,9px) 2px;border-bottom:1px solid rgba(158,27,31,.18);"><span style="font-family:'Cormorant Garamond',serif;font-size:clamp(15px,2.8vh,21px);font-weight:600;color:#2A1A14;white-space:nowrap;">New Year's</span><span style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(13px,2.4vh,17px);color:#4B4237;white-space:nowrap;font-variant-numeric:lining-nums;">order by Dec 27 · pick up Dec 31, 12–4pm</span></div>
             </div>
-            <div style="display:flex;align-items:center;justify-content:center;gap:7px;margin-top:clamp(8px,1.4vh,14px);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#4B4237;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#9E1B1F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Colts Neck · 323 Route 34</div>
-            <a href="https://tables.toasttab.com/restaurants/b9334974-750a-4875-a274-af3c2fb11c47/findTime" target="_blank" rel="noopener" onClick="{{ santaReserve }}" class="lift" style="display:block;margin-top:clamp(10px,1.8vh,18px);padding:clamp(9px,1.8vh,15px) 20px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#fff;background:#9E1B1F;font-weight:500;" style-hover="background:#B52428;color:#fff;">Reserve Your Table</a>
-            <a href="/events" onClick="{{ santaToEvents }}" style="display:inline-block;margin-top:clamp(4px,1vh,12px);padding:6px 4px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#2F4A33;border-bottom:1px solid rgba(47,74,51,.45);" style-hover="color:#9E1B1F;border-color:#9E1B1F;">Event Details</a>
+            <div style="display:flex;align-items:center;justify-content:center;gap:7px;margin-top:clamp(8px,1.4vh,14px);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#4B4237;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#9E1B1F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Available at all 3 locations</div>
+            <div style="margin-top:clamp(10px,1.8vh,18px);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:#4B4237;">Order online today</div>
+            <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:8px;"><sc-for list="{{ hcPopOrder }}" as="o" hint-placeholder-count="3"><a href="{{ o.url }}" target="_blank" rel="noopener" onClick="{{ o.click }}" class="lift" style="flex:1 1 0;min-width:0;padding:clamp(9px,1.6vh,13px) 4px;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:#9E1B1F;font-weight:500;white-space:nowrap;" style-hover="background:#B52428;color:#fff;">{{ o.name }}</a></sc-for></div>
+            <a href="/events" onClick="{{ holidayToEvents }}" style="display:inline-block;margin-top:clamp(4px,1vh,12px);padding:6px 4px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#2F4A33;border-bottom:1px solid rgba(47,74,51,.45);" style-hover="color:#9E1B1F;border-color:#9E1B1F;">See the Details</a>
           </div>
         </div>
       </div>
@@ -1434,29 +1435,48 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <p style="color:#B0A890;font-size:16px;max-width:560px;margin:20px auto 0;font-weight:300;">Live music, themed nights and seasonal specials across our three kitchens.</p>
   </section>
 
-  <!-- SANTA AT VIA -->
+  <!-- HOLIDAY CATERING (Christmas & New Year's) -->
   <section style="background:#14110D;padding:clamp(20px,3vw,40px) clamp(20px,5vw,64px) clamp(20px,3vw,28px);">
     <div style="max-width:1160px;margin:0 auto;display:flex;align-items:center;gap:16px;">
       <span style="width:34px;height:1px;background:#C6A15B;"></span>
-      <div><div style="font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:#C6A15B;">December 6 &amp; 12</div><h2 style="font-size:clamp(28px,4vw,46px);color:#fff;">Holidays at Via Sposito</h2></div>
+      <div><div style="font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:#C6A15B;">Christmas &amp; New Year's</div><h2 style="font-size:clamp(28px,4vw,46px);color:#fff;">The Holiday Table</h2></div>
     </div>
   </section>
-  <section id="santa" style="background:#14110D;padding:0 clamp(20px,5vw,64px) clamp(26px,4vw,54px);scroll-margin-top:100px;">
+  <section id="holiday-catering" style="background:#14110D;padding:0 clamp(20px,5vw,64px) clamp(26px,4vw,54px);scroll-margin-top:100px;">
     <div class="rv" style="max-width:1160px;margin:0 auto;display:grid;gap:0;overflow:hidden;background:#17130E;border:1px solid rgba(198,161,91,.2);" data-splitgrid>
-      <div style="overflow:hidden;aspect-ratio:4/5;background:#0E0C09;"><img src="assets/events/santa-at-via.jpg" alt="Santa is coming to Via Sposito: Sunday, December 6 and Saturday, December 12, 12 to 2 PM. Reserve your table at viasposito.com." loading="lazy" style="display:block;width:100%;height:100%;object-fit:cover;"></div>
+      <div role="region" aria-roledescription="carousel" aria-label="Holiday catering slides" onMouseEnter="{{ hcPause }}" onMouseLeave="{{ hcResume }}" onFocus="{{ hcPause }}" onBlur="{{ hcResume }}" onTouchStart="{{ hcTouchStart }}" onTouchEnd="{{ hcTouchEnd }}" style="position:relative;overflow:hidden;aspect-ratio:4/5;background:#0E0C09;">
+        <sc-for list="{{ hcSlides }}" as="s" hint-placeholder-count="3"><img src="{{ s.src }}" alt="{{ s.alt }}" aria-hidden="{{ s.hidden }}" loading="lazy" style="position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;opacity:{{ s.op }};transition:opacity .8s ease;"></sc-for>
+        <div style="position:absolute;left:0;right:0;bottom:12px;display:flex;align-items:center;justify-content:center;gap:6px;">
+          <button type="button" onClick="{{ hcPrev }}" aria-label="Previous slide" style="width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(14,11,9,.6);color:#fff;font-size:20px;line-height:1;cursor:pointer;">&#8249;</button>
+          <sc-for list="{{ hcDots }}" as="d" hint-placeholder-count="3"><button type="button" onClick="{{ d.go }}" aria-label="{{ d.label }}" aria-current="{{ d.current }}" style="width:32px;height:32px;display:flex;align-items:center;justify-content:center;background:none;border:none;cursor:pointer;padding:0;"><span style="display:block;width:{{ d.w }};height:8px;border-radius:4px;background:{{ d.bg }};transition:width .3s,background .3s;"></span></button></sc-for>
+          <button type="button" onClick="{{ hcNext }}" aria-label="Next slide" style="width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(14,11,9,.6);color:#fff;font-size:20px;line-height:1;cursor:pointer;">&#8250;</button>
+        </div>
+      </div>
       <div style="padding:clamp(30px,4vw,56px);display:flex;flex-direction:column;justify-content:center;">
-        <div style="font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#B23A2E;">Two Dates · 12–2 PM · Colts Neck Only</div>
-        <h3 style="font-size:clamp(34px,4.4vw,52px);color:#fff;margin-top:8px;line-height:1;font-weight:500;">Santa is <span style="font-style:italic;color:#C6A15B;">Coming</span></h3>
-        <p style="color:#B0A890;font-size:15.5px;margin-top:16px;max-width:460px;">Santa is stopping by Via Sposito Colts Neck! Bring the family for a festive afternoon around our table. Seating is limited, so reserve your table early.</p>
-        <div style="display:flex;flex-wrap:wrap;gap:28px;margin-top:22px;padding-top:20px;border-top:1px solid rgba(255,255,255,.08);">
-          <div><div style="font-family:'Cormorant Garamond';font-size:22px;font-weight:600;color:#fff;font-variant-numeric:lining-nums;">Sun, Dec 6</div><div style="font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:#8f8674;">12 – 2 PM</div></div>
-          <div><div style="font-family:'Cormorant Garamond';font-size:22px;font-weight:600;color:#fff;font-variant-numeric:lining-nums;">Sat, Dec 12</div><div style="font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:#8f8674;">12 – 2 PM</div></div>
+        <div style="font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#B23A2E;">Available at all 3 locations</div>
+        <h3 style="font-size:clamp(34px,4.4vw,52px);color:#fff;margin-top:8px;line-height:1;font-weight:500;">Holiday <span style="font-style:italic;color:#C6A15B;">Catering</span></h3>
+        <p style="color:#B0A890;font-size:15.5px;margin-top:16px;max-width:460px;">Christmas and New Year's catering orders from Via Sposito, ready for pickup at Colts Neck, Old Bridge and Red Bank.</p>
+        <div style="margin-top:22px;padding-top:20px;border-top:1px solid rgba(255,255,255,.08);">
+          <div style="font-family:'Cormorant Garamond';font-size:24px;color:#fff;">Christmas</div>
+          <div style="display:flex;flex-wrap:wrap;gap:28px;margin-top:8px;">
+            <div><div style="font-family:'Cormorant Garamond';font-size:22px;font-weight:600;color:#fff;font-variant-numeric:lining-nums;">Dec 19</div><div style="font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:#8f8674;">Order by</div></div>
+            <div><div style="font-family:'Cormorant Garamond';font-size:22px;font-weight:600;color:#fff;font-variant-numeric:lining-nums;">Dec 23</div><div style="font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:#8f8674;">Pick up by</div></div>
+          </div>
+          <p style="color:#B0A890;font-size:13.5px;font-style:italic;margin-top:10px;">All orders are picked up cold with heating instructions included.</p>
         </div>
-        <div style="display:flex;flex-wrap:wrap;gap:11px;margin-top:26px;">
-          <a href="https://tables.toasttab.com/restaurants/b9334974-750a-4875-a274-af3c2fb11c47/findTime" target="_blank" rel="noopener" class="lift" style="padding:14px 24px;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#14110D;background:#C6A15B;font-weight:500;" style-hover="background:#d5b473;">Reserve Colts Neck</a>
-          <a href="tel:+17328075700" class="lift" style="padding:14px 24px;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#C6A15B;border:1px solid #C6A15B;" style-hover="background:#C6A15B;color:#14110D !important;">Call 732.807.5700</a>
+        <div style="margin-top:18px;padding-top:18px;border-top:1px solid rgba(255,255,255,.08);">
+          <div style="font-family:'Cormorant Garamond';font-size:24px;color:#fff;">New Year's</div>
+          <div style="display:flex;flex-wrap:wrap;gap:28px;margin-top:8px;">
+            <div><div style="font-family:'Cormorant Garamond';font-size:22px;font-weight:600;color:#fff;font-variant-numeric:lining-nums;">Dec 27</div><div style="font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:#8f8674;">Order by</div></div>
+            <div><div style="font-family:'Cormorant Garamond';font-size:22px;font-weight:600;color:#fff;font-variant-numeric:lining-nums;">Dec 31</div><div style="font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:#8f8674;">Pick up by</div></div>
+            <div><div style="font-family:'Cormorant Garamond';font-size:22px;font-weight:600;color:#fff;font-variant-numeric:lining-nums;">12 – 4pm</div><div style="font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:#8f8674;">Pickup window</div></div>
+          </div>
         </div>
-        <div style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8f8674;margin-top:18px;">323 Route 34, Colts Neck, NJ 07722</div>
+        <div style="font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#C6A15B;margin-top:26px;">Order online today</div>
+        <div style="display:flex;flex-wrap:wrap;gap:11px;margin-top:12px;">
+          <sc-for list="{{ hcOrder }}" as="o" hint-placeholder-count="3"><a href="{{ o.url }}" target="_blank" rel="noopener" class="lift" style="padding:14px 20px;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#14110D;background:#C6A15B;font-weight:500;" style-hover="background:#d5b473;">{{ o.name }}</a></sc-for>
+        </div>
+        <a href="/catering-private-events" style="align-self:flex-start;margin-top:16px;padding:6px 0;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#C6A15B;border-bottom:1px solid rgba(198,161,91,.5);" style-hover="color:#fff;border-color:#fff;">Catering Menus &amp; Questions</a>
       </div>
     </div>
   </section>
@@ -1896,7 +1916,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:14px 26px;margin-top:44px;padding-top:26px;border-top:1px solid rgba(255,255,255,.08);">
       <a href="/menus" class="navln" style="font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#B0A890;">Menus</a>
-      <a href="/thanksgiving-catering" class="navln" style="font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#B0A890;">Thanksgiving Catering</a>
+      <a href="/events" class="navln" style="font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#B0A890;">Holiday Catering</a>
       <a href="/reservations" class="navln" style="font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#B0A890;">Reservations</a>
       <a href="/order-online" class="navln" style="font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#B0A890;">Order Online</a>
       <a href="/catering-private-events" class="navln" style="font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#B0A890;">Catering &amp; Events</a>
@@ -1915,9 +1935,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;100%&quot;,&quot;height&quot;:760},&quot;popupExpires&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;2026-11-18T23:00:00Z&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Popup&quot;},&quot;popupEnabled&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Popup&quot;},&quot;popupDelay&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:2,&quot;min&quot;:0,&quot;max&quot;:10,&quot;step&quot;:1,&quot;unit&quot;:&quot;s&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Popup&quot;},&quot;giftPopupEnabled&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Santa Popup&quot;},&quot;giftPopupExpires&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;2026-12-12T19:00:00Z&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Santa Popup&quot;},&quot;giftPopupDelay&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:4,&quot;min&quot;:0,&quot;max&quot;:15,&quot;step&quot;:1,&quot;unit&quot;:&quot;s&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Santa Popup&quot;}}">
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;100%&quot;,&quot;height&quot;:760},&quot;popupExpires&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;2026-11-18T23:00:00Z&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Popup&quot;},&quot;popupEnabled&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Popup&quot;},&quot;popupDelay&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:2,&quot;min&quot;:0,&quot;max&quot;:10,&quot;step&quot;:1,&quot;unit&quot;:&quot;s&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Popup&quot;},&quot;giftPopupEnabled&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Holiday Popup&quot;},&quot;giftPopupExpires&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;2026-12-31T21:00:00Z&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Holiday Popup&quot;},&quot;giftPopupDelay&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:4,&quot;min&quot;:0,&quot;max&quot;:15,&quot;step&quot;:1,&quot;unit&quot;:&quot;s&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Holiday Popup&quot;}}">
 class Component extends DCLogic {
-  state = { route:'home', loc:null, scrolled:false, mobileOpen:false, openDrop:null, mobileAcc:null, popupOpen:false, giftOpen:false, giftCopied:false, menuTab:{}, menuKind:{}, submitted:{}, lightbox:null };
+  state = { hcSlide:0, route:'home', loc:null, scrolled:false, mobileOpen:false, openDrop:null, mobileAcc:null, popupOpen:false, giftOpen:false, giftCopied:false, menuTab:{}, menuKind:{}, submitted:{}, lightbox:null };
 
   LOC = {
     'colts-neck':{ slug:'colts-neck', name:'Colts Neck', status:'Full Bar', byob:false,
@@ -2027,7 +2047,14 @@ class Component extends DCLogic {
     ],
   };
 
+  // ---- Holiday catering carousel (Events page): slides advance every 6s; stop once someone uses the arrows or dots ----
+  HC_SLIDES = [
+    ['assets/events/holiday-table.jpg','Via Sposito, the Holiday Table: Christmas and New Year\u2019s catering, available at all locations.'],
+    ['assets/events/holiday-christmas.jpg','Christmas catering orders: order by December 19, pick up by December 23. All orders are picked up cold with heating instructions included. Available at all locations.'],
+    ['assets/events/holiday-new-years.jpg','New Year\u2019s catering orders: order by December 27, pick up by December 31, 12pm to 4pm. Available at all locations. Order online today.']
+  ];
   componentDidMount(){
+    try{ if(!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) this._hc=setInterval(()=>{ if(this.state.route==='events' && !this._hcStopped && !this._hcHover && !document.hidden) this.setState(s=>({hcSlide:(s.hcSlide+1)%this.HC_SLIDES.length})); },6000); }catch(e){}
     var cr=document.createElement('script');cr.type='text/javascript';
     cr.src='//cdn.callrail.com/companies/810798184/e72ef99bbc36bac1eca7/12/swap.js';
     document.body.appendChild(cr);
@@ -2066,16 +2093,16 @@ class Component extends DCLogic {
         if(p && this.state.route==='home') p.style.display='flex';
       }, (this.props.popupDelay!=null?this.props.popupDelay:2)*1000);
     }
-    // Santa popup: Esc closes it. sync() calls maybeGift() on every route change.
+    // Holiday catering popup: Esc closes it. sync() calls maybeGift() on every route change.
     this._giftKey = (e)=>{ if(e.key==='Escape' && this.state.giftOpen) this.dismissGift(); };
     document.addEventListener('keydown', this._giftKey);
   }
-  // ---- Santa is Coming popup (Colts Neck, Dec 6 & 12; reuses the giftPopup* settings) ----
+  // ---- Holiday catering popup (all 3 locations, until Dec 31 4pm ET; reuses the giftPopup* settings) ----
   // Hides itself after giftPopupExpires (Eastern Time, no redeploy needed) and shows once per session.
   // Never stacks on another popup: skips /order-online (Weekly Specials) and the thank-you/collab pages,
   // and waits on the home page while the Steak & Cigar popup is still due this session.
-  giftLive(){ const exp = this.props.giftPopupExpires || '2026-12-12T19:00:00Z'; return this.props.giftPopupEnabled !== false && Date.now() < Date.parse(exp); }
-  giftSeen(){ try{ return !!sessionStorage.getItem('viaPopupDismissed-santa'); }catch(e){ return false; } }
+  giftLive(){ const exp = this.props.giftPopupExpires || '2026-12-31T21:00:00Z'; return this.props.giftPopupEnabled !== false && Date.now() < Date.parse(exp); }
+  giftSeen(){ try{ return !!sessionStorage.getItem('viaPopupDismissed-holiday'); }catch(e){ return false; } }
   steakDue(){ let seen = false; try{ seen = !!sessionStorage.getItem('viaPopupDismissed-steak'); }catch(e){} return this.props.popupEnabled !== false && Date.now() < Date.parse(this.props.popupExpires || '2026-11-18T23:00:00Z') && !seen; }
   giftRouteOk(r){ return ['order-online','thank-you','thank-you-signup','collab-with-creators'].indexOf(r) < 0; }
   giftBlocked(){ const r = this.state.route; return this.state.giftOpen || !this.giftLive() || this.giftSeen() || !this.giftRouteOk(r) || (r==='home' && this.steakDue()); }
@@ -2088,10 +2115,10 @@ class Component extends DCLogic {
       setTimeout(()=>{ const d = document.querySelector('[data-giftcard]'); if(d){ try{ d.focus({preventScroll:true}); }catch(e){} } }, 80);
     }, (this.props.giftPopupDelay!=null ? this.props.giftPopupDelay : 4)*1000);
   }
-  dismissGift(){ try{ sessionStorage.setItem('viaPopupDismissed-santa','1'); }catch(e){} clearTimeout(this._gt); clearTimeout(this._gct); this.setState({giftOpen:false, giftCopied:false}); }
+  dismissGift(){ try{ sessionStorage.setItem('viaPopupDismissed-holiday','1'); }catch(e){} clearTimeout(this._gt); clearTimeout(this._gct); this.setState({giftOpen:false, giftCopied:false}); }
   navigate(path){ try{ if(location.pathname!==path) history.pushState({}, '', path); }catch(e){} this.sync(); }
   componentDidUpdate(){ this.afterRender(); }
-  componentWillUnmount(){ document.removeEventListener('keydown',this._giftKey); clearTimeout(this._gt); clearTimeout(this._gct); window.removeEventListener('popstate',this._pop); document.removeEventListener('click',this._click); window.removeEventListener('scroll',this._scroll); clearTimeout(this._pt); clearTimeout(this._rvfs); if(this._io) this._io.disconnect(); }
+  componentWillUnmount(){ clearInterval(this._hc); document.removeEventListener('keydown',this._giftKey); clearTimeout(this._gt); clearTimeout(this._gct); window.removeEventListener('popstate',this._pop); document.removeEventListener('click',this._click); window.removeEventListener('scroll',this._scroll); clearTimeout(this._pt); clearTimeout(this._rvfs); if(this._io) this._io.disconnect(); }
 
   afterRender(){
     clearTimeout(this._rt);
@@ -2502,7 +2529,7 @@ class Component extends DCLogic {
       {key:'locations', label:'Locations', items:this.order.map(s=>({label:this.LOC[s].name, href:'/locations/'+s, target:'_self'}))},
       {key:'reservations', label:'Reservations', items:this.order.map(s=>({label:this.LOC[s].name, href:this.LOC[s].reserveUrl, target:'_blank'}))},
       {key:'order', label:'Order Online', items:this.order.map(s=>({label:this.LOC[s].name, href:this.LOC[s].orderUrl, target:'_blank'}))},
-      {key:'menus', label:'Menus', items:this.order.map(s=>({label:this.LOC[s].name, href:'/menus/'+s, target:'_self'})).concat([{label:'Thanksgiving Catering', href:'/thanksgiving-catering', target:'_self'}])},
+      {key:'menus', label:'Menus', items:this.order.map(s=>({label:this.LOC[s].name, href:'/menus/'+s, target:'_self'})).concat([{label:'Holiday Catering', href:'/events', target:'_self'}])},
       {key:'catering', label:'Private Events', items:this.order.map(s=>({label:this.LOC[s].name, href:'/catering-private-events/'+s, target:'_self'}))},
       {key:'contact', label:'Contact', items:this.order.map(s=>({label:this.LOC[s].name, href:'/contact/'+s, target:'_self'})).concat([{label:'Collab with Us', href:'/collab-with-creators', target:'_self'}])},
     ].map(g=>({ ...g, open:this.state.mobileAcc===g.key?'block':'none', sign:this.state.mobileAcc===g.key?'–':'+', toggle:()=>this.setState(st=>({mobileAcc:st.mobileAcc===g.key?null:g.key})) }));
@@ -2516,6 +2543,14 @@ class Component extends DCLogic {
       isReservations:r==='reservations', isOrder:r==='order-online', isThanksgiving:r==='thanksgiving-catering',
       tgJump:(e)=>{ e.preventDefault(); e.stopPropagation(); const id=e.currentTarget.getAttribute('data-target'); const el=document.getElementById(id); if(el){ const y=el.getBoundingClientRect().top+window.pageYOffset-90; window.scrollTo({top:y,behavior:'smooth'}); } },
       tgLocs:this.order.map(s=>({name:this.LOC[s].name, phone:this.LOC[s].phone, phoneHref:this.LOC[s].phoneHref, short:this.LOC[s].short})),
+      hcSlides:this.HC_SLIDES.map((s,i)=>({src:s[0], alt:s[1], op:i===this.state.hcSlide?'1':'0', hidden:i===this.state.hcSlide?'false':'true'})),
+      hcDots:this.HC_SLIDES.map((s,i)=>({label:'Show slide '+(i+1)+' of '+this.HC_SLIDES.length, current:i===this.state.hcSlide?'true':'false', w:i===this.state.hcSlide?'22px':'8px', bg:i===this.state.hcSlide?'#C6A15B':'rgba(255,255,255,.55)', go:(e)=>{ if(e) e.stopPropagation(); this._hcStopped=true; this.setState({hcSlide:i}); }})),
+      hcPrev:(e)=>{ if(e) e.stopPropagation(); this._hcStopped=true; this.setState(s=>({hcSlide:(s.hcSlide+this.HC_SLIDES.length-1)%this.HC_SLIDES.length})); },
+      hcNext:(e)=>{ if(e) e.stopPropagation(); this._hcStopped=true; this.setState(s=>({hcSlide:(s.hcSlide+1)%this.HC_SLIDES.length})); },
+      hcPause:()=>{ this._hcHover=true; }, hcResume:()=>{ this._hcHover=false; },
+      hcTouchStart:(e)=>{ const t=e.touches&&e.touches[0]; this._hcX=t?t.clientX:null; },
+      hcTouchEnd:(e)=>{ const t=e.changedTouches&&e.changedTouches[0]; if(this._hcX==null||!t) return; const dx=t.clientX-this._hcX; this._hcX=null; if(Math.abs(dx)<40) return; this._hcStopped=true; const n=this.HC_SLIDES.length; this.setState(s=>({hcSlide:(s.hcSlide+(dx<0?1:n-1))%n})); },
+      hcOrder:this.order.map(s=>({name:'Order '+this.LOC[s].name, url:this.LOC[s].orderUrl})),
       showSpecials: r==='order-online' && !!this.state.specialsOpen && !this.state.mobileOpen,
       openSpecials:()=>this.setState({specialsOpen:true}),
       dismissSpecials:()=>{ try{ sessionStorage.setItem('viaSpecialsSeen','1'); }catch(e){} this.setState({specialsOpen:false}); },
@@ -2552,8 +2587,8 @@ class Component extends DCLogic {
       stop:(e)=>{ e.stopPropagation(); },
       showGift: !!this.state.giftOpen && !this.state.mobileOpen && this.giftRouteOk(r),
       dismissGift:()=>this.dismissGift(),
-      santaReserve:()=>{ try{ if(typeof window.gtag==='function') window.gtag('event','santa_popup_reserve_click',{location:'colts-neck'}); }catch(e){} this.dismissGift(); },
-      santaToEvents:(e)=>{ e.preventDefault(); e.stopPropagation(); this.dismissGift(); this.navigate('/events'); setTimeout(()=>{ const t=document.getElementById('santa'); if(t){ try{ t.scrollIntoView({behavior:'smooth',block:'start'}); }catch(err){ t.scrollIntoView(); } } }, 350); },
+      hcPopOrder:this.order.map(sl=>({name:this.LOC[sl].name, url:this.LOC[sl].orderUrl, click:()=>{ try{ if(typeof window.gtag==='function') window.gtag('event','holiday_catering_popup_order_click',{location:sl}); }catch(e){} this.dismissGift(); }})),
+      holidayToEvents:(e)=>{ e.preventDefault(); e.stopPropagation(); this.dismissGift(); this.navigate('/events'); setTimeout(()=>{ const t=document.getElementById('holiday-catering'); if(t){ try{ t.scrollIntoView({behavior:'smooth',block:'start'}); }catch(err){ t.scrollIntoView(); } } }, 350); },
       popupToEvents:(e)=>{ e.preventDefault(); e.stopPropagation(); sessionStorage.setItem('viaPopupDismissed-steak','1'); clearTimeout(this._pt); const root=this.el||document; const p=root.querySelector('[data-popup]'); if(p) p.style.display='none'; this.state.popupOpen=false; this.navigate('/events'); },
       marquee:['Homemade Mozzarella','Coal-Fired Pizza','House-Made Pasta','Dry-Aged Steaks','Fresh Fish','Antipasto','Homemade Bread','Cannoli & Tiramisu'],
       highlights:[
@@ -2566,7 +2601,7 @@ class Component extends DCLogic {
         {no:'vii',title:'Homemade Desserts',desc:'Cannoli, Tiramisu, Cheesecake & more.'},
       ],
       eventCards:[
-        {img:'assets/events/thanksgiving-catering.png?v=2',alt:'Thanksgiving catering package',tag:'All 3 Locations · Thanksgiving',title:'Thanksgiving Catering & Dine-In',desc:'$395 catering package for 8–10, or join us for dinner in Colts Neck.'},
+        {img:'assets/events/holiday-card.jpg',alt:'Via Sposito holiday catering spread with lasagna and festive ornaments',tag:'All 3 Locations · Holidays',title:'Holiday Catering',desc:'Christmas: order by Dec 19. New Year\u2019s: order by Dec 27, pick up Dec 31.'},
         {img:'assets/home/imgi_73_6P2A1396-2-Large.jpg',alt:'Evening wine and dining',tag:'Every Thursday · Colts Neck',title:'Thursday Night Vibes',desc:'Half-priced drinks, live music & the patio, 6–10pm.'},
         {img:'assets/home/imgi_66_6P2A1979-Large.jpg',alt:'Cocktails and dessert at the bar',tag:'Bar & Cocktails',title:'Live Music Nights',desc:'Craft cocktails and live music at the full bar.'},
         {img:'assets/catering/imgi_49_6P2A8842.jpg',alt:'Seasonal Italian specials',tag:'Seasonal',title:'Chef\u2019s Specials',desc:'Ever-changing specials that keep it exciting.'},
