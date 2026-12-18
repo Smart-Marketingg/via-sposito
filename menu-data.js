@@ -232,22 +232,25 @@
 
   // ---------- COLTS NECK WINE & COCKTAILS ----------
   const cnWine = [
-    S("Summer Signature Cocktails, $18", [
-      i("Strawberry Sunset", "18", "Tito's Handmade Vodka, pineapple juice, and a splash of grenadine for a vibrant tropical finish"),
-      i("Blood Orange Bellini", "18", "Blood orange liqueur topped with crisp Prosecco"),
-      i("CosmoCello", "18", "Ketel One Vodka, limoncello, Cointreau, and cranberry juice"),
-      i("Mezcal Mule", "18", "Casamigos Mezcal, fresh lime juice, and spicy ginger beer"),
-      i("Sapphire Summer", "18", "Bombay Sapphire Gin, St-Germain Elderflower Liqueur, white vermouth, and ginger ale"),
-      i("Strawberry Basil Smash", "18", "Angel's Envy Bourbon muddled with fresh strawberries and basil, finished with club soda"),
-      i("Italian Sea Breeze", "18", "Campari, cranberry juice, and pink grapefruit"),
-      i("Watermelon Paloma", "18", "Tequila Ocho Plata, fresh lime juice, muddled watermelon, and club soda"),
-      i("Florence Collins", "18", "Pomela Vodka, Nonino L'Aperitivo, fresh lemon juice, and club soda. Garnished with lemon"),
-      i("Passion Fruit Mojito Spritz", "18", "Bacardí White Rum, passion fruit liqueur, fresh lime juice, and Prosecco"),
-      i("Fit for a King", "40", "Dos Artes Extra Añejo Tequila, Grand Marnier, fresh lime juice, and agave nectar"),
+    S("Signature Holiday Cocktails, $17", [
+      i("Mistletoe Mule (Mule di Natale)", "17", "Tito's Handmade Vodka, Blood Orange Liqueur, Cranberry & Pomegranate Juice, Lime, Ginger Beer & Fresh Rosemary"),
+      i("Spiced Apple & Amaro Old Fashioned", "17", "Woodford Reserve Bourbon, Amaro Montenegro, Pear Nectar, House Spiced Apple Syrup, Angostura & Cinnamon Bitters"),
+      i("Italian Gingerbread Martini", "17", "Disaronno Amaretto, Three Olives Vanilla Vodka, Kahlúa, Heavy Cream, Allspice, finished with a Crushed Gingerbread Cookie Rim"),
+      i("Poinsettia Limoncello Spritz", "17", "Fabrizia Limoncello, Riondo Prosecco, Tart Pomegranate Juice, topped with Club Soda & Fresh Mint"),
+      i("Winter Sunset Spritz", "17", "Campari, Blood Orange Liqueur, Fresh Cranberry Juice, Riondo Prosecco, garnished with Dehydrated Orange & Rosemary"),
+      i("Naughty & Spice Margarita", "17", "Casamigos Blanco Tequila, Cointreau, Fresh Lime Juice, House Cranberry-Jalapeño Syrup, Tajín & Sugar Rim"),
+      i("Italian Coquito (Coquito Italiano)", "17", "Casamigos Reposado Tequila, Vanilla Liqueur, Cream of Coconut, Evaporated Milk, Sweetened Condensed Milk, Nutmeg & Cinnamon"),
     ]),
-    S("Mocktails, $10", [
-      i("Primavera Peach", "10", "Mionetto Non-Alcoholic Prosecco & peach syrup"),
-      i("Limonata Fresca", "10", "Mionetto Non-Alcoholic Aperitif, lemon juice and simple syrup"),
+    S("Reserve Cocktails, $20", [
+      i("Smoked Cedar & Amarena Cherry Old Fashioned", "20", "Angel's Envy Bourbon, Luxardo Amarena Cherry Syrup, Orange & Chocolate Bitters, Infused with Cedar Wood Smoke"),
+    ]),
+    S("Dessert & After-Dinner Cocktails, $17", [
+      i("Peppermint Bark & Fernet Martini", "17", "Three Olives Vanilla Vodka, Fernet-Branca, White Chocolate Liqueur, Baileys Irish Cream, crushed Candy Cane Rim"),
+      i("Chestnut & Espresso Martini", "17", "Grey Goose Vodka, Freshly Brewed Espresso, Frangelico Hazelnut Liqueur, Kahlúa, Roasted Chestnut Syrup"),
+    ]),
+    S("Zero-Proof & Festive Mocktails, $10", [
+      i("Merry Berry Sparkler", "10", "Mionetto Non-Alcoholic Prosecco, Cranberry Juice, Rosemary Simple Syrup, Fresh Lime Juice"),
+      i("Limonata di Natale", "10", "Mionetto Non-Alcoholic Aperitif, Fresh Lemon Juice, Cinnamon-Pear Syrup, topped with Club Soda"),
     ]),
     S("By the Glass · Sparkling / Rosé", [
       i("Riondo Prosecco", "10", "Italy"),
